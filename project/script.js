@@ -1,0 +1,24 @@
+// Keterangan per baris untuk narasi Helio (durasi dari voices/dur.json, total 37.60 d).
+// Waktu kata dibagi menurut panjang kata di dalam durasi barisnya.
+export const B = [0.0, 2.253, 4.132, 6.144, 7.903, 10.21, 12.318, 14.319, 16.241, 18.719, 21.252, 23.389, 25.162, 27.124, 29.506, 31.188, 33.043, 35.046, 36.568, 37.598];
+export const CAPTIONS = [
+  { t0: 0.0, t1: 2.253, words: [{ w: 'HP', t: 0.02 }, { w: 'kamu', t: 0.18 }, { w: 'panas', t: 0.44, key: true }, { w: 'waktu', t: 0.75 }, { w: 'dicas', t: 1.07, key: true }, { w: 'sambil', t: 1.38, nl: true }, { w: 'main', t: 1.75 }, { w: 'game?', t: 2.01 }] },  // s01 HP kamu panas waktu dicas sambil main game?
+  { t0: 2.253, t1: 4.132, words: [{ w: 'Yuk,', t: 2.27 }, { w: 'kita', t: 2.5 }, { w: 'bongkar', t: 2.79, key: true }, { w: 'isinya', t: 3.24 }, { w: 'sekarang.', t: 3.64 }] },  // s02 Yuk, kita bongkar isinya sekarang.
+  { t0: 4.132, t1: 6.144, words: [{ w: 'Di', t: 4.15 }, { w: 'balik', t: 4.35 }, { w: 'layar,', t: 4.76 }, { w: 'ada', t: 5.16 }, { w: 'chip', t: 5.43, key: true }, { w: 'kecil.', t: 5.76 }] },  // s03 Di balik layar, ada chip kecil.
+  { t0: 6.144, t1: 7.903, words: [{ w: 'Itulah', t: 6.16 }, { w: 'otak', t: 6.66, key: true }, { w: 'dari', t: 7.01 }, { w: 'HP', t: 7.36 }, { w: 'kamu.', t: 7.57 }] },  // s04 Itulah otak dari HP kamu.
+  { t0: 7.903, t1: 10.21, words: [{ w: 'Main', t: 7.92 }, { w: 'game', t: 8.27 }, { w: 'bikin', t: 8.62 }, { w: 'chip', t: 9.04 }, { w: 'kerja', t: 9.39, key: true }, { w: 'keras.', t: 9.81, key: true }] },  // s05 Main game bikin chip kerja keras.
+  { t0: 10.21, t1: 12.318, words: [{ w: 'Kerja', t: 10.23 }, { w: 'keras', t: 10.64 }, { w: 'artinya', t: 11.05 }, { w: 'panas', t: 11.59, key: true }, { w: 'naik.', t: 12.0 }] },  // s06 Kerja keras artinya panas naik.
+  { t0: 12.318, t1: 14.319, words: [{ w: 'Di', t: 12.34 }, { w: 'bawahnya', t: 12.53 }, { w: 'ada', t: 13.09 }, { w: 'baterai', t: 13.34, key: true }, { w: 'lithium.', t: 13.84 }] },  // s07 Di bawahnya ada baterai lithium.
+  { t0: 14.319, t1: 16.241, words: [{ w: 'Saat', t: 14.34 }, { w: 'dicas,', t: 14.61 }, { w: 'baterai', t: 14.94 }, { w: 'juga', t: 15.38 }, { w: 'ikut', t: 15.66 }, { w: 'panas.', t: 15.93, key: true }] },  // s08 Saat dicas, baterai juga ikut panas.
+  { t0: 16.241, t1: 18.719, words: [{ w: 'Dua', t: 16.26 }, { w: 'sumber', t: 16.54 }, { w: 'panas,', t: 17.04, key: true }, { w: 'ruang', t: 17.46 }, { w: 'setipis', t: 17.89 }, { w: 'ini.', t: 18.46 }] },  // s09 Dua sumber panas, ruang setipis ini.
+  { t0: 18.719, t1: 21.252, words: [{ w: 'Lembar', t: 18.74 }, { w: 'pendingin', t: 19.13, key: true }, { w: 'menyebarkan', t: 19.7 }, { w: 'panasnya', t: 20.37, key: true }, { w: 'keluar.', t: 20.88 }] },  // s10 Lembar pendingin menyebarkan panasnya keluar.
+  { t0: 21.252, t1: 23.389, words: [{ w: 'Tapi', t: 21.27 }, { w: 'casing', t: 21.55 }, { w: 'tebal', t: 21.93 }, { w: 'bikin', t: 22.26 }, { w: 'panas', t: 22.59 }, { w: 'terjebak.', t: 22.92, key: true }] },  // s11 Tapi casing tebal bikin panas terjebak.
+  { t0: 23.389, t1: 25.162, words: [{ w: 'Panas', t: 23.41 }, { w: 'bikin', t: 23.76 }, { w: 'baterai', t: 24.12 }, { w: 'cepat', t: 24.59 }, { w: 'tua.', t: 24.95, key: true }] },  // s12 Panas bikin baterai cepat tua.
+  { t0: 25.162, t1: 27.124, words: [{ w: 'Isi', t: 25.18 }, { w: 'cepat', t: 25.42 }, { w: 'aman', t: 25.78, key: true }, { w: 'dari', t: 26.07 }, { w: 'lima', t: 26.37, key: true }, { w: 'derajat.', t: 26.67 }] },  // s13 Isi cepat aman dari lima derajat.
+  { t0: 27.124, t1: 29.506, words: [{ w: 'Sampai', t: 27.14 }, { w: 'empat', t: 27.56 }, { w: 'puluh', t: 27.92 }, { w: 'lima', t: 28.28, key: true }, { w: 'derajat', t: 28.57 }, { w: 'Celsius.', t: 29.05 }] },  // s14 Sampai empat puluh lima derajat Celsius.
+  { t0: 29.506, t1: 31.188, words: [{ w: 'Jadi', t: 29.53 }, { w: 'lepas', t: 29.82 }, { w: 'casing', t: 30.16, key: true }, { w: 'saat', t: 30.57 }, { w: 'dicas.', t: 30.86 }] },  // s15 Jadi lepas casing saat dicas.
+  { t0: 31.188, t1: 33.043, words: [{ w: 'Jangan', t: 31.21 }, { w: 'main', t: 31.56 }, { w: 'game', t: 31.81 }, { w: 'berat', t: 32.06 }, { w: 'sambil', t: 32.36 }, { w: 'ngecas.', t: 32.71, key: true, nl: true }] },  // s16 Jangan main game berat sambil ngecas.
+  { t0: 33.043, t1: 35.046, words: [{ w: 'Jauhkan', t: 33.06 }, { w: 'dari', t: 33.55 }, { w: 'matahari', t: 33.85, key: true }, { w: 'dan', t: 34.4 }, { w: 'bantal.', t: 34.64, key: true }] },  // s17 Jauhkan dari matahari dan bantal.
+  { t0: 35.046, t1: 36.568, words: [{ w: 'Benda', t: 35.07 }, { w: 'apa', t: 35.35 }, { w: 'lagi', t: 35.54 }, { w: 'mau', t: 35.78 }, { w: 'kita', t: 35.97 }, { w: 'bongkar?', t: 36.21, key: true }] },  // s18 Benda apa lagi mau kita bongkar?
+  { t0: 36.568, t1: 37.598, words: [{ w: 'Tulis', t: 36.59 }, { w: 'di', t: 36.88 }, { w: 'komentar,', t: 37.03, key: true }, { w: 'ya.', t: 37.47 }] },  // s19 Tulis di komentar, ya.
+];
