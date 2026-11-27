@@ -1,0 +1,45 @@
+name: bench-render
+
+on:
+  workflow_dispatch:
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - name: Checkout repo ini
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone engine lemo-opuscar
+        run: git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git lemo-opuscar
+
+      - name: Install dependensi engine
+        run: cd lemo-opuscar && npm install --no-audit --no-fund
+
+      - name: Pastikan ffmpeg ada
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Info mesin
+        run: |
+          nproc
+          free -h
+          google-chrome --version || chromium --version || true
+          node --version
+
+      - name: Jalankan benchmark 60 frame
+        run: node bench.mjs
+
+      - name: Simpan segmen hasil sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bench-seg
+          path: project/out/bench/bench_seg.mp4
+          if-no-files-found: warn
