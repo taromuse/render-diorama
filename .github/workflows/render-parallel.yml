@@ -1,0 +1,95 @@
+# Render produksi paralel di GitHub Actions — pengganti InstaBox.
+#
+# Cara kerja: satu video (±900 frame) dipecah jadi potongan 60 frame.
+# Tiap potongan dirender job-nya sendiri secara BERSAMAAN (matriks 15 job),
+# lalu satu job stitch menggabung semua segmen jadi final_raw.mp4.
+# Didasarkan pada benchmark 2026-11-27: satu runner GitHub butuh 3,73 detik
+# per frame (6-7x lebih lambat dari InstaBox 0,56), tapi 15 runner paralel
+# menyelesaikan video penuh dalam ±5 menit dinding — setara InstaBox.
+#
+# Jalankan dari tab Actions repo taromuse/render-diorama -> "render-parallel"
+# -> Run workflow. Isi total frame video yang ada di ./project
+# (24 fps; contoh: hp-cepat-panas ±900 frame, petir 834 frame).
+# Video yang lebih pendek dari 15 potongan: chunk yang lewat total frame
+# otomatis dilewati, stitch hanya menggabung segmen yang ada.
+# Video yang LEBIH PANJANG dari 900 frame: tambah angka ke daftar matriks
+# di bawah (16, 17, ...) sebelum menjalankan.
+name: render-parallel
+
+on:
+  workflow_dispatch:
+    inputs:
+      total_frames:
+        description: 'Total frame video (24 fps; hp-cepat-panas ~900, petir 834)'
+        required: true
+        default: '900'
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      TOTAL_FRAMES: ${{ inputs.total_frames }}
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - name: Checkout repo ini
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Clone engine lemo-opuscar
+        run: git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar.git lemo-opuscar
+
+      - name: Install dependensi engine
+        run: cd lemo-opuscar && npm install --no-audit --no-fund
+
+      - name: Pastikan ffmpeg ada
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Render potongan ${{ matrix.chunk }}
+        run: node render-chunk.mjs ${{ matrix.chunk }}
+
+      - name: Simpan segmen sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.chunk }}
+          # Tiap runner baru hanya berisi satu segmen (chunk-nya sendiri),
+          # jadi glob ini selalu tepat satu file.
+          path: project/out/chunks/seg_*.mp4
+          if-no-files-found: error
+
+  stitch:
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Ambil semua segmen
+        uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          merge-multiple: true
+          path: segs
+
+      - name: Pastikan ffmpeg ada
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Gabung segmen jadi final_raw.mp4
+        working-directory: segs
+        run: |
+          ls seg_*.mp4 | sort | sed "s/^/file '/; s/$/'/" > segs.txt
+          cat segs.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i segs.txt -c copy ../final_raw.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 ../final_raw.mp4
+
+      - name: Simpan video gabungan
+        uses: actions/upload-artifact@v4
+        with:
+          name: final_raw
+          path: final_raw.mp4
