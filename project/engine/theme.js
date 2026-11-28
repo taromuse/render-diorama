@@ -64,13 +64,14 @@ const bongkar = {
       x.font = (act ? '900 ' : '700 ') + '34px ' + SANS; x.lineWidth = 8; x.strokeStyle = PAL.ink; x.strokeText(name, px + 26, py + 1); x.fillStyle = act ? PAL.mark : '#fff'; x.fillText(name, px + 26, py + 1); });
     x.restore();
   },
-  // caption besar: putih tebal, tepi tinta, kata kunci distabilo kuning miring (teks tinta). words: [{ w, t, key }]
+  // caption besar: putih tebal, tepi tinta. Kata kunci berteks tinta hitam (PAL.ink), dibungkus pil oranye lurus membulat di belakang kata (standar seri D sejak 2026-11-25; teks kata kunci HITAM mulai video setelah petir, instruksi pengguna 2026-11-26 — render D petir tetap teks putih). words: [{ w, t, key }]
   caption(x, words, t, { y = 1500, cx = 500, maxW = 860 } = {}) {
     x.save(); x.font = '900 68px ' + SANS; sp(x, 0); x.textBaseline = 'alphabetic'; x.lineJoin = 'round'; const sw = x.measureText(' ').width + 16, W = words.map(q => x.measureText(q.w).width);
     const lines = [[]]; let cur = 0; words.forEach((q, i) => { if ((q.nl || cur + W[i] > maxW) && lines[lines.length - 1].length) { lines.push([]); cur = 0; } lines[lines.length - 1].push(i); cur += W[i] + sw; });
     lines.forEach((ln, li) => { const tw = ln.reduce((s, i) => s + W[i] + sw, -sw); let px = cx - tw / 2; const by = y + li * 86;
       ln.forEach(i => { const q = words[i], al = cl((t - (q.t ?? i * .25)) / .15); x.globalAlpha = al;
-        if (q.key) { const k = cl((t - (q.t ?? i * .25)) / .25), hw = (W[i] + 22) * eo(k), sk = 16; x.fillStyle = PAL.mark; x.beginPath(); x.moveTo(px - 11 + sk, by - 62); x.lineTo(px - 11 + sk + hw, by - 62); x.lineTo(px - 11 + hw, by + 16); x.lineTo(px - 11, by + 16); x.closePath(); x.fill();
+        if (q.key) { const k = cl((t - (q.t ?? i * .25)) / .25), pw = W[i] + 40, ph = 82, pcx = px + W[i] / 2, pcy = by - 19, s = .7 + .3 * eob(k);
+          if (k > 0) { x.save(); x.translate(pcx, pcy); x.scale(s, s); x.beginPath(); x.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); x.fillStyle = PAL.orange; x.fill(); x.restore(); }
           x.fillStyle = PAL.ink; x.fillText(q.w, px, by); }
         else { x.lineWidth = 12; x.strokeStyle = PAL.ink; x.strokeText(q.w, px, by); x.fillStyle = '#fff'; x.fillText(q.w, px, by); }
         px += W[i] + sw; }); });
@@ -112,7 +113,7 @@ const bongkar = {
         x.translate(-w * (1 - k), 0); x.beginPath(); x.roundRect(-w / 2 + 8, -rh / 2 + 8, w, rh, 14); x.fillStyle = 'rgba(29,36,48,.5)'; x.fill(); x.beginPath(); x.roundRect(-w / 2, -rh / 2, w, rh, 14); x.fillStyle = PAL.mint; x.fill(); x.lineWidth = 6; x.strokeStyle = PAL.ink; x.stroke(); x.fillStyle = PAL.ink; x.textAlign = 'center'; x.fillText(text, 0, 22); x.restore(); x.restore(); } }
     x.restore();
   },
-  // JUDUL HOOK (komponen tema 'bongkar'): bawaan style 'B' (poster), opsi 'A' (stiker berlapis). Gaya judul, TIDAK BOLEH sama dengan caption; stabilo kuning khusus caption.
+  // JUDUL HOOK (komponen tema 'bongkar'): bawaan style 'B' (poster), opsi 'A' (stiker berlapis). Gaya judul, TIDAK BOLEH sama dengan caption; pil oranye lurus khusus caption.
   // Hk (B): { kicker:'KENAPA', title:['KAWAH','PUTIH'] (1-2 baris, kapital), ribbon:'bisa berubah warna?', times:[t_baris1,(t_baris2),t_pita], cx=470, cy=864, maxW=840, tOut, outDur=.45, scrim=.42 }
   hookTitle(x, Hk, t) { return Hk.style === 'A' ? bongkar.hookA(x, Hk, t) : bongkar.hookB(x, Hk, t); },
   // stempel fakta: lingkaran oranye bergerigi + angka besar + sumber kecil. F: { top, big, small, sub, src, cx, cy, r }
