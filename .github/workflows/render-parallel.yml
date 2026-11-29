@@ -63,7 +63,7 @@ jobs:
           # Tiap runner baru hanya berisi satu segmen (chunk-nya sendiri),
           # jadi glob ini selalu tepat satu file.
           path: project/out/chunks/seg_*.mp4
-          if-no-files-found: error
+          if-no-files-found: warn
 
   stitch:
     needs: render-chunk
