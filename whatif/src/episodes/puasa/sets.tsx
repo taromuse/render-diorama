@@ -128,7 +128,14 @@ export const TableFrontV: React.FC = () => (
   </g>
 );
 
-/** What's on the dining table: plates, glasses, the kurma plate at maghrib. */
+/** What's on the dining table: plates, glasses, the kurma plate at maghrib.
+ *  The glasses and pitcher stand with their bases on the tabletop line
+ *  (1236). The plates LIE on the slab: their centres sit at 1248, inside the
+ *  slab's band (1236-1276), so the whole disc rests on the table's top face
+ *  with its front rim at the slab's front edge, and a soft contact shadow
+ *  spills just under each rim. (They used to be centred at 1224, above the
+ *  tabletop line, with no shadow — the discs hung in mid-air in front of the
+ *  seated figures' bellies.) */
 export const TableFood: React.FC<{ t: number; mode: 'sahur' | 'maghrib' }> = ({ t, mode }) => (
   <g>
     {/* a glass pitcher and glasses */}
@@ -145,22 +152,24 @@ export const TableFood: React.FC<{ t: number; mode: 'sahur' | 'maghrib' }> = ({ 
     ))}
     {mode === 'sahur' ? (
       <g>
-        <g transform="translate(430 1224)">
+        <g transform="translate(430 1248)">
+          <ellipse cy={20} rx={114} ry={10} fill="#20130B" opacity={0.25} />
           <ellipse rx={104} ry={26} fill="#E9E2D2" />
           <ellipse rx={78} ry={19} fill="#FBF7EA" />
           <ellipse cx={-8} cy={-6} rx={52} ry={15} fill="#FFFFFF" />
         </g>
-        <g transform="translate(648 1224)">
+        <g transform="translate(648 1248)">
+          <ellipse cy={20} rx={102} ry={10} fill="#20130B" opacity={0.25} />
           <ellipse rx={92} ry={23} fill="#E9E2D2" />
           <ellipse rx={66} ry={16} fill="#FBF7EA" />
         </g>
-        <Steam x={430} y={1170} t={t} n={2} s={0.8} />
+        <Steam x={430} y={1192} t={t} n={2} s={0.8} />
       </g>
     ) : (
       <g>
         {/* the kurma plate, centre-front of the lead seat */}
-        <g transform="translate(430 1226)">
-          <ellipse rx={96} ry={25} fill="#E9E2D2" />
+        <g transform="translate(430 1248)">
+          <ellipse cy={20} rx={106} ry={10} fill="#20130B" opacity={0.25} />          <ellipse rx={96} ry={25} fill="#E9E2D2" />
           <ellipse rx={72} ry={18} fill="#FBF7EA" />
           {([[-38, -4], [-12, -10], [16, -8], [38, -2], [-24, 4], [4, 2], [28, 6]] as [number, number][]).map(([x, y], i) => (
             <g key={i} transform={`translate(${x} ${y}) rotate(${i * 37 - 60})`}>
@@ -169,7 +178,8 @@ export const TableFood: React.FC<{ t: number; mode: 'sahur' | 'maghrib' }> = ({ 
             </g>
           ))}
         </g>
-        <g transform="translate(660 1224)">
+        <g transform="translate(660 1248)">
+          <ellipse cy={20} rx={98} ry={10} fill="#20130B" opacity={0.25} />
           <ellipse rx={88} ry={22} fill="#E9E2D2" />
           <ellipse rx={62} ry={15} fill="#FBF7EA" />
           <ellipse cx={0} cy={-4} rx={40} ry={11} fill="#FFFFFF" />

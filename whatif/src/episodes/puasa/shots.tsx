@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   C, FONT, Dust, Foreground, SCH, SchLabel, Sparkle,
-  Pose, ShotProps, basePose, faceAt, walkPose, joints, toWorld, kf, clamp, lerp, backOut, settle, camV,
+  Pose, ShotProps, basePose, faceAt, walkPose, walkPhase, joints, toWorld, kf, clamp, lerp, easeInOut, backOut, settle, camV,
 } from '../../engine';
 import { Tokoh, UTAMA_PUTIH, TEMAN, NISA } from '../../engine/cast-islami';
 import { DiningRoomV, TableFrontV, TableFood, DawnHouseV, StreetV, WartegV, SchematicV, Steam } from './sets';
@@ -12,6 +12,45 @@ import { DiningRoomV, TableFrontV, TableFood, DawnHouseV, StreetV, WartegV, Sche
 
 const SKIN_U = '#E9BC8C';
 const MONO = 'monospace';
+
+/** The sarung gait — ROUND 6, the user's final word on it: "mending sarung didiemin ajah, tapi
+ *  kakinya jangan sampai keluar sarung" — freeze the sarung completely (cast-islami: the cloth
+ *  and its waistband now carry no transform at all) and make the LEGS fit the static tube,
+ *  with no accepted remainder: rounds 3–5 let the cloth chase the feet and still left the back
+ *  sandal's heel poking ≤5.2 units past the cloth's side line, and the user rejected residuals
+ *  outright. So the gait itself shrank until the every-frame harness (the real rig math, S1/S5/
+ *  S10, feet/shins/sandal heels measured against the STATIC cloth silhouette) cleared every
+ *  threshold with margin:
+ *   - the stride: 3.5° forward / 3° back of thigh swing (the house cycle is 25°; round 3's
+ *     11°/5° put the forward foot +10.8 units past a static hem in S10, whose tired 6° lean
+ *     rotates the rigid tube away from the stepping foot — the forward swing is what binds).
+ *   - the knee bend is damped to half (SARUNG_BEND): the cycle's knee-lift tucks the swinging
+ *     foot ~18 units back under the body at near-vertical thigh, and that tuck — not the
+ *     stride — was what pushed the trailing sandal's heel past the rear line (+2.9 units at
+ *     any stride). Halved, the foot shuffles low under the tube, which is how a sarung is
+ *     actually walked in: short steps, feet barely leaving the ground.
+ *   - travels are shortened to the new stride length (140 · (sin 3.5° + sin 3°) ≈ 15.9 units)
+ *     so the approved cadences hold: S1 ≈1.12, S5 ≈1.13, S10 ≈1.00 steps a second, every x
+ *     still on a LINEAR kf (constant speed = constant cadence).
+ *  Final harness numbers (worst over every frame): FOOT-B −6.8, SHIN-B −7.6, SANDAL-B −6.2
+ *  units — foot centre, shin and the whole sandal, heel included, inside the frozen cloth at
+ *  every frame of all three walks. */
+const SARUNG_AMP = 3.5;
+const SARUNG_AMP_B = 3;
+const SARUNG_BEND = 0.5;
+const LINEAR = (t: number) => t;
+
+/** A walk on the sarung gait: the house cycle on the short asymmetric stride, its knee bend
+ *  damped to half so the swinging foot shuffles under the frozen cloth instead of tucking
+ *  back out of it. `dist` is how far the body has travelled from the walk's start. */
+const sarungWalk = (x: number, dist: number, scale: number, extra: Partial<Pose>): Pose => {
+  const p = walkPose(x, walkPhase(dist, scale, SARUNG_AMP, SARUNG_AMP_B), 1500, scale, extra, 1, SARUNG_AMP, SARUNG_AMP_B);
+  return {
+    ...p,
+    legL: { a: p.legL.a, b: p.legL.b * SARUNG_BEND },
+    legR: { a: p.legR.a, b: p.legR.b * SARUNG_BEND },
+  };
+};
 
 const Frame: React.FC<{ cam: string; children: React.ReactNode }> = ({ cam, children }) => <g transform={cam}>{children}</g>;
 
@@ -28,6 +67,35 @@ const seatedAt = (x: number, extra: Partial<Pose>): Pose => ({
   armR: { a: 64, b: -44 },
   ...extra,
 });
+
+/** Blends two poses field by field (numbers and limb angles), for easing a walk into a stand. */
+const lerpPose = (A: Pose, B: Pose, t: number): Pose => {
+  const L = (a: number, b: number) => a + (b - a) * t;
+  const limb = (a: { a: number; b: number }, b: { a: number; b: number }) => ({ a: L(a.a, b.a), b: L(a.b, b.b) });
+  return {
+    ...B,
+    x: L(A.x, B.x),
+    y: L(A.y, B.y),
+    scale: L(A.scale, B.scale),
+    tilt: L(A.tilt, B.tilt),
+    spin: L(A.spin, B.spin),
+    headTilt: L(A.headTilt, B.headTilt),
+    armL: limb(A.armL, B.armL),
+    armR: limb(A.armR, B.armR),
+    legL: limb(A.legL, B.legL),
+    legR: limb(A.legR, B.legR),
+    blink: L(A.blink, B.blink),
+    look: L(A.look, B.look),
+    glasses: L(A.glasses, B.glasses),
+    yaw: L(A.yaw, B.yaw),
+    squash: L(A.squash, B.squash),
+    sway: L(A.sway, B.sway),
+    expr: t < 0.5 ? A.expr : B.expr,
+    facing: B.facing,
+    handL: B.handL,
+    handR: B.handR,
+  };
+};
 
 /** The lead's arm drawn big for an insert (the rig's own hand can't be scaled up): white koko sleeve,
  *  a cuff band, a plain mitten hand. The hand sits at the group's origin. */
@@ -93,8 +161,27 @@ const Aroma: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
 
 // ---------------------------------------------------------------- S1: sahur, he comes to the table
 const S1: React.FC<ShotProps> = ({ t, f, len }) => {
-  const x = kf(t, [[0, 120], [len, 380]]);
-  const pose = { ...walkPose(x, kf(t, [[0, 0], [len, 34]]), 1500, 1.5, { yaw: 0.72, armL: { a: 18, b: -14 }, armR: { a: 18, b: -14 } }), ...faceAt(t, [[0, 'neutral']]) };
+  // He walks in from the left and STOPS at the table. The phase follows the distance covered (feet
+  // grip, no skating) on the round-6 sarung gait, at a constant ≈1.12 steps a second (linear x;
+  // the gait's stride is so short now that the walk-in starts at 288, already in frame, to arrive
+  // at the same standing spot), and the last frames blend the stride away into a true standing
+  // pose — feet planted side by side at x 338, clear of the table's leg (x 196-222). The old cut
+  // walked him the whole shot and froze him mid-stride on top of that leg.
+  const wx = kf(t, [[0, 288], [56, 338], [len, 338]], LINEAR);
+  const wp = sarungWalk(wx, wx - 288, 1.5, { yaw: 0.72 });
+  const stand: Pose = {
+    ...basePose,
+    x: 338,
+    y: 1290,
+    scale: 1.5,
+    yaw: 0.72,
+    legL: { a: 4, b: -2 },
+    legR: { a: -4, b: -2 },
+    armL: { a: 14, b: -10 },
+    armR: { a: 14, b: -10 },
+  };
+  const b = easeInOut(clamp((t - 50) / 18));
+  const pose = { ...(b <= 0 ? wp : b >= 1 ? stand : lerpPose(wp, stand, b)), ...faceAt(t, [[0, 'neutral']]) };
   return (
     <Frame cam={camV(540, 1000, 1.04)}>
       <DiningRoomV t={t} id="s1" mode="sahur" />
@@ -135,12 +222,27 @@ const S2b: React.FC<ShotProps> = ({ t }) => {
       <ellipse cx={580} cy={900} rx={520} ry={420} fill="#FFC978" opacity={0.16} />
       <rect x={-700} y={1180} width={2500} height={820} fill="#5B4038" />
       <g transform={`translate(0 ${-lift})`}>
-        <KokoArm x={486} y={920} rot={4} len={700} />
+        {/* the palm tucks behind the glass's left edge (the glass is drawn over it); what reads is the grip */}
+        <KokoArm x={508} y={952} rot={6} len={700} />
         <WaterGlass x={618} y={1146} s={1.9} />
-        <g fill={SKIN_U} stroke={C.ink} strokeWidth={4}>
-          <ellipse cx={526} cy={862} rx={17} ry={30} transform="rotate(-14 526 862)" />
-          <ellipse cx={530} cy={924} rx={16} ry={29} transform="rotate(-8 530 924)" />
-          <ellipse cx={534} cy={984} rx={15} ry={27} transform="rotate(-3 534 984)" />
+        {/* the grip, drawn over the glass: four fingers curling round its front from the palm side —
+            curved capsules in the same flat style, fanned a little, the middle finger reaching furthest
+            — and the thumb bracing the lower front from the palm's heel. (The old cut floated three
+            loose ovals beside a bare mitten circle.) */}
+        <g fill="none" strokeLinecap="round">
+          {[0, 1, 2, 3].map((i) => {
+            const y = 872 + i * 63;
+            const tip = [626, 640, 624, 598][i];
+            const d = `M 492 ${y + 20} Q 552 ${y - 16} ${tip} ${y - 4}`;
+            return (
+              <g key={i}>
+                <path d={d} stroke={C.ink} strokeWidth={41} />
+                <path d={d} stroke={SKIN_U} strokeWidth={31} />
+              </g>
+            );
+          })}
+          <path d="M 516 1102 Q 580 1052 640 1032" stroke={C.ink} strokeWidth={40} />
+          <path d="M 516 1102 Q 580 1052 640 1032" stroke={SKIN_U} strokeWidth={30} />
         </g>
       </g>
       <rect x={-700} y={1290} width={2500} height={400} fill="#3A2826" />
@@ -225,8 +327,13 @@ const S4: React.FC<ShotProps> = ({ t }) => {
 
 // ---------------------------------------------------------------- S5: morning, still fresh
 const S5: React.FC<ShotProps> = ({ t, f, len }) => {
-  const x = kf(t, [[0, 190], [len, 800]]);
-  const pose = { ...walkPose(x, kf(t, [[0, 0], [len, 36]]), 1500, 1.45, { yaw: 0.75 }), ...faceAt(t, [[0, 'happy']]) };
+  const x = kf(t, [[0, 320], [len, 380]], LINEAR);
+  // the phase follows the distance covered on the round-6 sarung gait, and the x runs linear, so the
+  // cadence is a constant ≈1.13 steps a second the whole shot. (Round 1's geometry gave "~1.5 steps
+  // a second" only as an average — the eased x peaked at ~2.3 mid-shot, and at the old 25° stride his
+  // feet landed far in front of the sarung. He crosses less of the street now: a sarung walk is in
+  // no hurry, and he is still mid-stride, fresh, when the shot cuts.)
+  const pose = { ...sarungWalk(x, x - 320, 1.45, { yaw: 0.75 }), ...faceAt(t, [[0, 'happy']]) };
   return (
     <Frame cam={camV(540, 1020, 1.14)}>
       <StreetV t={t} id="s5" phase="pagi" />
@@ -407,20 +514,17 @@ const S9b: React.FC<ShotProps> = ({ t }) => {
 
 // ---------------------------------------------------------------- S10: afternoon, the energy dips
 const S10: React.FC<ShotProps> = ({ t, len }) => {
-  const sw = Math.sin(t * 0.13);
+  // The tired walk home runs on the same distance-tied sarung cycle as the fresh morning walk (S5),
+  // just slower over the ground — a constant ≈1.0 steps a second — head and shoulders down, arms
+  // barely swinging. (The old cut hand-rolled its own cycle whose knee bend rotated the shin the
+  // wrong way — a forward kick, not a knee.)
+  const x = kf(t, [[0, 330], [len, 383]], LINEAR);
+  const wp = sarungWalk(x, x - 330, 1.45, { yaw: 0.6, tilt: 6, headTilt: 8 });
   const utama: Pose = {
-    ...basePose,
-    x: kf(t, [[0, 270], [len, 650]]),
-    y: 1297 - Math.abs(Math.cos(t * 0.13)) * 4,
-    scale: 1.45,
-    yaw: 0.6,
-    tilt: 3,
-    headTilt: 7,
+    ...wp,
     ...faceAt(t, [[0, 'tired']]),
-    legL: { a: sw * 13, b: Math.max(0, -sw) * 20 },
-    legR: { a: -sw * 13, b: Math.max(0, sw) * 20 },
-    armL: { a: 8 + sw * 4, b: -6 },
-    armR: { a: 8 - sw * 4, b: -6 },
+    armL: { a: wp.armL.a * 0.35, b: -6 },
+    armR: { a: wp.armR.a * 0.35, b: -6 },
   };
   return (
     <Frame cam={camV(540, 1020, 1.18)}>
