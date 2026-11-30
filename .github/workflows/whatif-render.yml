@@ -1,0 +1,118 @@
+# Render produksi What If di GitHub Actions — pola yang sama dengan
+# render-parallel Diorama yang sudah terbukti: frame dipecah jadi potongan,
+# tiap potongan dirender job matriksnya sendiri secara bersamaan, lalu satu
+# job stitch menggabung + mastering.
+#
+# Bedanya dari Diorama: mesinnya Remotion. Potongan dirender SENYAP (--muted)
+# dan audio TIDAK diambil dari potongan — concat -c copy menumpuk padding AAC
+# ±43 ms per sambungan dan menggeser onset narasi. Job stitch membangun audio
+# sekali dari tiga stem (public/<slug>/voice|sfx|music.wav) pada volume
+# timeline.json, memberi pra-master loudnorm, lalu master dua tahap ke
+# -14 LUFS / TP <= -1 dBTP (meniru scripts/master.py + ADAPTASI-SUARA.md).
+#
+# Jalankan dari tab Actions repo taromuse/render-diorama -> "whatif-render"
+# -> Run workflow. Folder proyeknya ./whatif (bukan ./project milik Diorama).
+# Matriks 20 job = batas konkurensi GitHub free; dengan potongan 80 frame
+# itu menutup video sampai 1600 frame. Potongan yang melewati total frame
+# keluar 0 tanpa file dan dilewati stitch.
+name: whatif-render
+
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Slug episode di whatif/src/episodes/'
+        required: true
+        default: 'tembus-dinding'
+      total_frames:
+        description: 'Total frame episode (tembus-dinding: 776 @30fps)'
+        required: true
+        default: '776'
+      chunk_frames:
+        description: 'Frame per potongan'
+        required: true
+        default: '80'
+
+jobs:
+  render-chunk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SLUG: ${{ inputs.slug }}
+      TOTAL_FRAMES: ${{ inputs.total_frames }}
+      CHUNK_FRAMES: ${{ inputs.chunk_frames }}
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - name: Checkout repo ini
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependensi studio
+        working-directory: whatif
+        run: npm ci --no-audit --no-fund
+
+      - name: Pastikan ffmpeg ada
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Unduh browser Remotion (Chrome Headless Shell)
+        working-directory: whatif
+        run: npx remotion browser ensure
+
+      - name: Render potongan ${{ matrix.chunk }}
+        working-directory: whatif
+        run: node render-chunk.mjs ${{ matrix.chunk }}
+
+      - name: Simpan potongan sebagai artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ inputs.slug }}-${{ matrix.chunk }}
+          # Tiap runner hanya berisi satu potongan (chunk-nya sendiri).
+          # Potongan di luar total frame tidak menghasilkan file -> warn.
+          path: whatif/out/chunks/chunk_*.mp4
+          if-no-files-found: warn
+
+  stitch:
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SLUG: ${{ inputs.slug }}
+      TOTAL_FRAMES: ${{ inputs.total_frames }}
+    steps:
+      - name: Checkout repo ini
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ambil semua potongan
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-${{ inputs.slug }}-*
+          merge-multiple: true
+          path: whatif/out/chunks
+
+      - name: Pastikan ffmpeg ada
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Gabung + master
+        working-directory: whatif
+        run: node stitch-master.mjs ${{ inputs.slug }}
+
+      - name: Simpan final + laporan
+        uses: actions/upload-artifact@v4
+        with:
+          name: whatif-final
+          path: |
+            whatif/out/${{ inputs.slug }}/final.mp4
+            whatif/out/${{ inputs.slug }}/report.json
+          if-no-files-found: error
