@@ -450,28 +450,65 @@ export const Hero: React.FC<{ pose: Pose; shadow?: number; rimId?: string; look?
 /** A character is the rig in a costume: <Actor> is the same as <Hero>, named for scenes with more than one person. */
 export const Actor = Hero;
 
+/** The thigh swing of the house walk cycle, in degrees. Callers advance the phase from the distance
+ *  travelled (see walkPhase) so the feet grip the ground instead of skating. */
+export const WALK_AMP = 25;
+
+/** The walk phase for a body that has travelled `dist` world units at `scale`: one step (half a cycle,
+ *  π of phase) covers one stride length, leg · (sin ampF + sin ampB) — so a foot planted on the ground
+ *  stays planted while the body passes over it. A natural cadence falls out of the geometry: at an
+ *  ordinary screen speed this works out near 1.5 steps a second. (Advancing the phase on a fixed fast
+ *  clock — the old habit, ~0.5 a frame — is what made walks read frantic and slidey.) Pass a smaller
+ *  `amp` (degrees of thigh swing) for a shorter stride: a sarung walk, say — the phase then advances
+ *  faster per unit travelled, so callers must also slow the body down to keep the cadence calm.
+ *  `ampB` is the BACK swing when it differs from the forward swing (a sarung's trailing step is
+ *  shorter than its forward step — see walkPose); it defaults to the forward swing. */
+export const walkPhase = (dist: number, scale: number, amp: number = WALK_AMP, ampB: number = amp) =>
+  (dist * Math.PI) / (LEG_LEN * scale * (Math.sin((amp * Math.PI) / 180) + Math.sin((ampB * Math.PI) / 180)));
+
 /**
- * A walk in profile. `phase` advances about 0.6 a frame for a normal walk; `ground` is the floor height under the hips
- * (a number, or a function of x for stairs and slopes). Leans into the step, bobs the head, bends the elbows, swings
- * loose things (the drawstrings) a beat behind the body.
+ * A walk in profile. `phase` is a distance, not a clock: advance it with walkPhase(distance travelled).
+ * `ground` is the floor height under the hips (a number, or a function of x for stairs and slopes).
+ * Everything moves on smooth sinusoids: each knee lifts on a raised-sine window as its leg swings
+ * through (easing in and out, never snapping), the body bobs twice a cycle on a cosine (no cusp at the
+ * bottom of the step), the arms counter-swing gently against their own legs, and loose things (the
+ * drawstrings, a sarung hem) trail a beat behind the body. `ampB` (optional, defaults to `amp`) makes
+ * the BACK swing shorter than the forward swing — the sarung gait; pass it to walkPhase too, so the
+ * phase still tracks the true stride length.
  */
-export const walkPose = (x: number, phase: number, ground: number | ((x: number) => number), scale = 0.9, extra: Partial<Pose> = {}, facing: 1 | -1 = 1): Pose => {
-  const s = Math.sin(phase);
+export const walkPose = (x: number, phase: number, ground: number | ((x: number) => number), scale = 0.9, extra: Partial<Pose> = {}, facing: 1 | -1 = 1, amp: number = WALK_AMP, ampB: number = amp): Pose => {
   const g = typeof ground === 'number' ? ground : ground(x);
+  // the knee lift: a raised sine (power > 1, so it eases in and out) peaking just after the leg passes
+  // under the body on its way forward — the foot clears the ground mid-swing and plants flat either side
+  const lift = (ph: number) => Math.pow(Math.max(0, Math.sin(ph)), 1.4);
+  // the thigh swing, asymmetric when ampB < amp: the forward swing reaches `amp`, the backward swing
+  // only `ampB`. A leg wrapped in a sarung really walks like this — the foot steps forward out of the
+  // cloth, but the trailing foot lifts and sets down close under the body instead of extending a
+  // straight leg behind the tube, where the shin pokes out of the silhouette like a stick.
+  const sw = (ph: number) => {
+    const s = Math.sin(ph);
+    return s >= 0 ? amp * s : ampB * s;
+  };
+  // the arms ride the same (possibly asymmetric) swing shape, normalised back to a −1..1 signal
+  const s = sw(phase) / amp;
+  // a shorter stride (smaller amp) scales the whole gait down with it: less knee lift, a gentler arm
+  // swing, a smaller bob — a sarung's short shuffle, not a trouser stride played at half size
+  const k = amp / WALK_AMP;
+  const liftAmp = 38 * Math.max(0.45, k);
   return {
     ...basePose,
     x,
-    y: g - LEG_LEN * scale - Math.abs(Math.cos(phase)) * 7,
+    y: g - LEG_LEN * scale - (0.5 + 0.5 * Math.cos(phase * 2)) * 6 * (0.5 + 0.5 * k),
     scale,
     facing,
     yaw: facing,
-    tilt: 5 * facing,
-    headTilt: 2 * Math.sin(phase * 2),
-    sway: 10 * Math.sin(phase + 0.8),
-    legL: { a: 28 * s, b: -Math.max(0, 40 * Math.sin(phase + 1.2)) },
-    legR: { a: -28 * s, b: -Math.max(0, 40 * Math.sin(phase + 1.2 + Math.PI)) },
-    armL: { a: 24 * s, b: 12 + 14 * Math.abs(s) },
-    armR: { a: 24 * s, b: 12 + 14 * Math.abs(s) },
+    tilt: 4 * facing,
+    headTilt: 1.6 * Math.sin(phase * 2 + 0.6),
+    sway: 8 * Math.sin(phase + 0.8),
+    legL: { a: sw(phase), b: -liftAmp * lift(phase + 1.3) },
+    legR: { a: sw(phase + Math.PI), b: -liftAmp * lift(phase + 1.3 + Math.PI) },
+    armL: { a: 19 * k * s, b: k * (10 + 10 * Math.sin(phase) ** 2) },
+    armR: { a: 19 * k * s, b: k * (10 + 10 * Math.sin(phase) ** 2) },
     ...extra,
   };
 };

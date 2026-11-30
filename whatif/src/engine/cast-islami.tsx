@@ -188,6 +188,20 @@ export const Tokoh: React.FC<{ pose: Pose; look: IslamiLook; shadow?: number; ri
                 <stop offset="100%" stopColor="#000000" stopOpacity={0} />
               </linearGradient>
             </defs>
+            {/* the cloth itself — ROUND 6: FROZEN, at the user's final word ("mending sarung
+                didiemin ajah, tapi kakinya jangan sampai keluar sarung"). Rounds 3–5 gave the cloth
+                dynamics (counter-lean, a sway rotation so the hem chased the stepping foot, a small
+                sideways shift); every one of them kept moving a leg or the waistband somewhere the
+                user could see, and after five rounds he closed the question: the sarung does not
+                move, full stop. So the cloth group now carries NO transform at all — no sway
+                rotation, no shift, no counter-lean, no lag. The tube hangs rigidly as part of the
+                torso drawing, moving only with the body's own position/tilt/squash, exactly like
+                the tunic above it. All the work of keeping the legs inside moved to the gait
+                itself (shots.tsx, round 6: a 3.5°/3° stride with damped knee bend, measured on
+                every frame against this static silhouette — feet, shins and sandal heels all
+                inside with margin). At sway 0 the old transform was the identity, so standing
+                and seated frames are byte-identical to rounds 3–5. */}
+            <g>
             <g clipPath={`url(#${sgClip})`}>
               <path d={sgShape} fill={`url(#${sgId})`} />
               {/* a gentle cylindrical shade on the right, softer than v2's wedge */}
@@ -212,6 +226,15 @@ export const Tokoh: React.FC<{ pose: Pose; look: IslamiLook; shadow?: number; ri
               <rect x={-48} y={52} width={96} height={15} fill={`url(#${sgRoll})`} />
             </g>
             <path d={sgShape} fill="none" stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
+            </g>
+            {/* the rolled waistband — round 5 locked it to the body (a wrapped sarung's waist is
+                TIGHT: no motion of its own), and round 6 freezes it completely along with the cloth
+                below it: the group now carries NO transform at all, not even the old -tilt base
+                orientation. The band is simply part of the rigid torso drawing and moves only with
+                the body's own transforms (position, torso tilt, squash). At sway 0 and tilt 0 —
+                every standing and seated pose — this is exactly what rounds 3–5 produced, so those
+                frames are unchanged. */}
+            <g>
             {/* the rolled waistband: the folded-over top of the wrap, a thick dark roll with a lit top edge and
                 small fold ticks, emerging from under the tunic hem */}
             <path d="M -48 36 Q 0 29 48 36 L 47 53 Q 0 46 -47 53 Z" fill={L.sarungDark} stroke={L.line} strokeWidth={3.5} strokeLinejoin="round" />
@@ -219,6 +242,7 @@ export const Tokoh: React.FC<{ pose: Pose; look: IslamiLook; shadow?: number; ri
             {[-28, -4, 20].map((x) => (
               <path key={x} d={`M ${x} 39 L ${x - 1} 50`} stroke="#000000" strokeWidth={2.4} opacity={0.22} strokeLinecap="round" />
             ))}
+            </g>
             {/* the koko tunic over the sarung's waist, ending around mid-thigh */}
             <path d="M -47 -112 Q 0 -126 47 -112 L 44 26 Q 0 38 -44 26 Z" fill={L.top} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
             {/* soft side shading, so the tunic is not one flat field: a lit wedge on the right, a whisper on the left */}
@@ -296,15 +320,49 @@ export const Tokoh: React.FC<{ pose: Pose; look: IslamiLook; shadow?: number; ri
       <circle cx={HEAD.x} cy={HEAD.y} r={HEAD.r} fill={L.skin} stroke={L.line} strokeWidth={4} />
       <path d={`M ${HEAD.x + 14} ${HEAD.y + 58} A ${HEAD.r} ${HEAD.r} 0 0 0 ${HEAD.x + 60} ${HEAD.y + 14} A 70 70 0 0 1 ${HEAD.x + 14} ${HEAD.y + 58} Z`} fill={L.skinShade} />
       {L.outfit === 'koko' ? (
-        // the peci: a black songkok, flat-topped with slightly slanted sides, sitting on the crown
+        // the peci, round 3: the FULL size of the original songkok is back (the round-2 shrink to a
+        // ±45 narrow dome is what the user rejected — "makin jelek klo kecil kayak gitu") — base ±48,
+        // sides flaring to ±50.5, dome peak -244, the same generous footprint as the approved design
+        // still. What changed is only the FIT, which was the original's real defect (measured off the
+        // shipped final's S9 close-up): the old edge was a straight chord sitting at ≈-193 over the
+        // brows, ~9.5 units BELOW the raised "oops" brow tops (-202.5), so the brow strokes drew
+        // across the black cap as stray dashes. Now the base sits ON the head's contact line (the
+        // circle is ±48.9 wide at y -214, the path ends at ±48 — no overhang, no gap), and the lower
+        // edge is one smooth arc following the skull's curvature: -210 at the centre, ≈-210.7 over
+        // the brow peaks (x ±21) — clearing the oops brows by ≈8 units and the tired brows (≈-203.5)
+        // by ≈7, a visible forehead band in every expression Utama wears. The only mark on its face
+        // is a soft sheen following the dome — light on the shell, not a stray dash.
         <g transform={`translate(${-pose.yaw * 10} 0)`}>
-          <path d={`M -52 -202 L -46 -236 Q 0 -245 46 -236 L 52 -202 Q 26 -193 0 -193 Q -26 -193 -52 -202 Z`} fill={L.peci} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
-          <path d={`M -38 -230 Q -20 -236 -2 -237`} stroke="#FFFFFF" strokeWidth={5} strokeLinecap="round" fill="none" opacity={0.16} />
+          <path d={`M -48 -214 L -50.5 -228 Q -49 -240 0 -244 Q 49 -240 50.5 -228 L 48 -214 Q 0 -206 -48 -214 Z`} fill={L.peci} stroke={L.line} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M -24 -234.5 Q 0 -239.5 24 -234.5`} stroke="#FFFFFF" strokeWidth={4.5} strokeLinecap="round" fill="none" opacity={0.13} />
         </g>
       ) : null}
       {L.outfit === 'tee' ? (
-        // a side-swept fringe, his own silhouette (not Pip's tuft, not Mo's curls)
-        <path transform={`translate(${-pose.yaw * 14} 0)`} d={`M -60 -188 Q -64 -242 0 -244 Q 64 -242 60 -188 Q 44 -209 8 -207 Q -34 -205 -60 -188 Z`} fill={L.hair} />
+        // Teman's hair, round 5 — the user's own pick from the four-design options sheet
+        // (src/RambutOpsi.tsx): C, "Cepak rapi". Three rounds of assistant-designed fringes were
+        // rejected (beak tip, invisible change, helmet bowl), so the user chose from variants and
+        // this is that exact HairC drawing ported into the rig: a short even crop band following
+        // the skull — the hairline an arc parallel to the crown (high on the forehead, ≈-213 at
+        // the centre, well clear of every brow Teman wears), temples tapered, no fringe, no
+        // sideburns, two faint crop-texture sheen lines. Containment is by construction, as on the
+        // sheet: the whole drawing is clipped to a circle of r 61 on the head's own centre (skin
+        // r 62, outline r 64) and the clip does NOT slide, so the hair can never cross the skull
+        // outline at any yaw; inside the clip the paths keep the old -yaw·4 turn cue (their own
+        // max radius is ≈60.5, so the slide never reaches the clip edge and nothing is cut).
+        <g>
+          <defs>
+            <clipPath id="tmnCepakClip">
+              <circle cx={HEAD.x} cy={HEAD.y} r={61} />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#tmnCepakClip)">
+            <g transform={`translate(${-pose.yaw * 4} 0)`}>
+              <path d="M -48 -188 A 60.5 60.5 0 1 1 48 -188 Q 0 -238 -48 -188 Z" fill={L.hair} />
+              <path d="M -32 -224 Q 0 -231 32 -224" stroke="#4A3428" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.4} />
+              <path d="M -40 -208 Q 0 -217 40 -208" stroke="#4A3428" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.3} />
+            </g>
+          </g>
+        </g>
       ) : null}
       <Face expr={pose.expr} blink={pose.blink} look={pose.look} glasses={pose.glasses} yaw={pose.yaw} ink={L.face} glint={pose.glint} glintColor={pose.glintColor} />
       {L.outfit === 'dress' ? (
