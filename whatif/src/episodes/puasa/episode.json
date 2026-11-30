@@ -503,13 +503,6 @@
   },
   "events": [
    [
-    "f:0",
-    "room_tone",
-    0.12,
-    "onset",
-    "Apa"
-   ],
-   [
     "S2+8",
     "clink",
     0.24
@@ -630,18 +623,6 @@
     "nyata+20",
     "sparkle",
     0.28
-   ],
-   [
-    "S18",
-    "room_tone",
-    0.12,
-    "onset",
-    "Jadi"
-   ],
-   [
-    "Jadi",
-    "room_tone",
-    0.1
    ],
    [
     "Kurma+5",

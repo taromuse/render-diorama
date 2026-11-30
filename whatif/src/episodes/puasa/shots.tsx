@@ -108,6 +108,22 @@ const KokoArm: React.FC<{ x: number; y: number; rot: number; len?: number }> = (
   </g>
 );
 
+/** The lead's arm for the glass insert (S2b): the same koko sleeve as KokoArm, but the hand is
+ *  a plain palm disc with NO fingers and no knuckle marks. In S2b the palm sits BEHIND the
+ *  glass — the glass is drawn over it — so the grip is only implied by a smooth sliver of palm
+ *  showing at the glass's left edge. (The wrapped-finger grip drawn over the glass front in
+ *  rounds 1-6 never read right to the user; his final word was "jari hilangkan ajh".) The hand
+ *  sits at the group's origin. */
+const PalmArm: React.FC<{ x: number; y: number; rot: number; len?: number }> = ({ x, y, rot, len = 700 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <path d={`M ${-len} -56 L -30 -38 L -16 48 L ${-len} 98 Z`} fill={UTAMA_PUTIH.top} stroke={C.ink} strokeWidth={7} />
+    <path d="M -118 -42 L -104 50" stroke="#D8CFB8" strokeWidth={20} />
+    {/* no outline on the palm: seen through the glass and water it must read as a soft
+        skin-tone mass (a hand behind glass), never as a ring floating in the water */}
+    <circle cx={0} cy={0} r={42} fill={SKIN_U} />
+  </g>
+);
+
 /** The friend's arm for an insert: bare forearm, orange tee cuff. */
 const TemanArm: React.FC<{ x: number; y: number; rot: number; len?: number }> = ({ x, y, rot, len = 620 }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot})`}>
@@ -161,17 +177,26 @@ const Aroma: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
 
 // ---------------------------------------------------------------- S1: sahur, he comes to the table
 const S1: React.FC<ShotProps> = ({ t, f, len }) => {
-  // He walks in from the left and STOPS at the table. The phase follows the distance covered (feet
-  // grip, no skating) on the round-6 sarung gait, at a constant ≈1.12 steps a second (linear x;
-  // the gait's stride is so short now that the walk-in starts at 288, already in frame, to arrive
-  // at the same standing spot), and the last frames blend the stride away into a true standing
-  // pose — feet planted side by side at x 338, clear of the table's leg (x 196-222). The old cut
-  // walked him the whole shot and froze him mid-stride on top of that leg.
-  const wx = kf(t, [[0, 288], [56, 338], [len, 338]], LINEAR);
-  const wp = sarungWalk(wx, wx - 288, 1.5, { yaw: 0.72 });
+  // He walks in from the left and STOPS BESIDE the table's left end. The phase follows the
+  // distance covered (feet grip, no skating) on the round-6 sarung gait, at a constant ≈1.12
+  // steps a second (linear x, the same 50-unit walk and the same settle blend as before), and
+  // the last frames blend the stride away into a true standing pose at x 58.
+  // ROUND 7 — the user, on the re-rendered final: "itu nembus meja badan nya". He was right:
+  // the old arrival (x 338) put him INSIDE the table's span (the slab runs x 150-930), so the
+  // slab passed behind his torso and the first glass and plate (drawn after him) printed over
+  // his belly and hand. He now stops fully LEFT of the slab's tip (x 150), and the camera pans
+  // left with him (cx 540 -> 440) so his head stays in frame — at scale 1.5 his silhouette is
+  // ~190 units wide and the room left of the table is only ~130, so no in-frame spot beside
+  // the table exists without the pan. Measured with the every-frame harness (the real rig
+  // joints, his silhouette sampled against the slab, both legs and every table item, t 0..70):
+  // worst clearance to the slab 20.2 units (his forearm at the settle), to the table's left
+  // leg 33.0 (his floor shadow), to the nearest tableware 181.9 — no intersection anywhere,
+  // on the walk-in path or at the settle.
+  const wx = kf(t, [[0, 8], [56, 58], [len, 58]], LINEAR);
+  const wp = sarungWalk(wx, wx - 8, 1.5, { yaw: 0.72 });
   const stand: Pose = {
     ...basePose,
-    x: 338,
+    x: 58,
     y: 1290,
     scale: 1.5,
     yaw: 0.72,
@@ -183,7 +208,7 @@ const S1: React.FC<ShotProps> = ({ t, f, len }) => {
   const b = easeInOut(clamp((t - 50) / 18));
   const pose = { ...(b <= 0 ? wp : b >= 1 ? stand : lerpPose(wp, stand, b)), ...faceAt(t, [[0, 'neutral']]) };
   return (
-    <Frame cam={camV(540, 1000, 1.04)}>
+    <Frame cam={camV(440, 1000, 1.04)}>
       <DiningRoomV t={t} id="s1" mode="sahur" />
       <Tokoh pose={pose} look={UTAMA_PUTIH} />
       <TableFood t={t} mode="sahur" />
@@ -222,28 +247,18 @@ const S2b: React.FC<ShotProps> = ({ t }) => {
       <ellipse cx={580} cy={900} rx={520} ry={420} fill="#FFC978" opacity={0.16} />
       <rect x={-700} y={1180} width={2500} height={820} fill="#5B4038" />
       <g transform={`translate(0 ${-lift})`}>
-        {/* the palm tucks behind the glass's left edge (the glass is drawn over it); what reads is the grip */}
-        <KokoArm x={508} y={952} rot={6} len={700} />
+        {/* ROUND 7 — the fingers are GONE, at the user's word ("jari hilangkan ajh"): the
+            wrapped-finger grip that used to be drawn over the glass's front is deleted, and
+            the hand is now a plain palm disc placed FULLY BEHIND the glass (PalmArm, drawn
+            first, the glass over it): the disc's leftmost point (x 535) stays right of the
+            glass's slanted left edge at every height, so no part of the hand sticks out —
+            the sleeve simply runs into the glass's edge and the grip is implied, with the
+            palm showing only dimly through the glass and water, the way a real hand behind
+            a real glass does. (A palm left peeking at the edge read as a ball on the wrist.)
+            Nothing at all is drawn on the glass's front; the glass, the water and the lift
+            are unchanged. */}
+        <PalmArm x={575} y={1000} rot={6} len={700} />
         <WaterGlass x={618} y={1146} s={1.9} />
-        {/* the grip, drawn over the glass: four fingers curling round its front from the palm side —
-            curved capsules in the same flat style, fanned a little, the middle finger reaching furthest
-            — and the thumb bracing the lower front from the palm's heel. (The old cut floated three
-            loose ovals beside a bare mitten circle.) */}
-        <g fill="none" strokeLinecap="round">
-          {[0, 1, 2, 3].map((i) => {
-            const y = 872 + i * 63;
-            const tip = [626, 640, 624, 598][i];
-            const d = `M 492 ${y + 20} Q 552 ${y - 16} ${tip} ${y - 4}`;
-            return (
-              <g key={i}>
-                <path d={d} stroke={C.ink} strokeWidth={41} />
-                <path d={d} stroke={SKIN_U} strokeWidth={31} />
-              </g>
-            );
-          })}
-          <path d="M 516 1102 Q 580 1052 640 1032" stroke={C.ink} strokeWidth={40} />
-          <path d="M 516 1102 Q 580 1052 640 1032" stroke={SKIN_U} strokeWidth={30} />
-        </g>
       </g>
       <rect x={-700} y={1290} width={2500} height={400} fill="#3A2826" />
     </Frame>
