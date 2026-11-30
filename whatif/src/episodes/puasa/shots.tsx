@@ -42,9 +42,12 @@ const LINEAR = (t: number) => t;
 
 /** A walk on the sarung gait: the house cycle on the short asymmetric stride, its knee bend
  *  damped to half so the swinging foot shuffles under the frozen cloth instead of tucking
- *  back out of it. `dist` is how far the body has travelled from the walk's start. */
-const sarungWalk = (x: number, dist: number, scale: number, extra: Partial<Pose>): Pose => {
-  const p = walkPose(x, walkPhase(dist, scale, SARUNG_AMP, SARUNG_AMP_B), 1500, scale, extra, 1, SARUNG_AMP, SARUNG_AMP_B);
+ *  back out of it. `dist` is how far the body has travelled from the walk's start. `ground`
+ *  is the floor the feet plant on — 1500 on the street sets, whose road band runs 1440-1560,
+ *  but the indoor sets floor at 1560, so an indoor walk must pass its own ground or the feet
+ *  plant 60 units above the floorboards (round 8, see S1). */
+const sarungWalk = (x: number, dist: number, scale: number, extra: Partial<Pose>, ground = 1500): Pose => {
+  const p = walkPose(x, walkPhase(dist, scale, SARUNG_AMP, SARUNG_AMP_B), ground, scale, extra, 1, SARUNG_AMP, SARUNG_AMP_B);
   return {
     ...p,
     legL: { a: p.legL.a, b: p.legL.b * SARUNG_BEND },
@@ -192,12 +195,24 @@ const S1: React.FC<ShotProps> = ({ t, f, len }) => {
   // worst clearance to the slab 20.2 units (his forearm at the settle), to the table's left
   // leg 33.0 (his floor shadow), to the nearest tableware 181.9 — no intersection anywhere,
   // on the walk-in path or at the settle.
+  // ROUND 8 — grounding. The user, on final v3: "kaki melayang" (in S8, but the audit below
+  // found the same fault here). This shot's walk and stand were authored on ground 1500 —
+  // the STREET sets' ground — but the dining room floors at 1560 (the table legs, the
+  // sideboard and their shadows all land there). Measured with the rig's own joints math:
+  // his planted sandal bottom sat at 1519-1522 and his contact shadow at 1510, a full 50
+  // units above the floor line, the shadow pooling on the WALL. The grounded reference is
+  // S4 (never flagged): sandal bottom = floor + 12, shadow on the floor. So the walk's
+  // ground is now 1550 (planted sandal 1569-1572 across all 70 frames) and the stand pose
+  // drops 50 to y 1340: sandal bottom 1572, contact shadow at y + 140·scale + 10 = 1560,
+  // exactly on the floor line. The x path, the settle timing and the round-7 table clearance
+  // are untouched — the move is purely vertical, and the settle frame was re-checked
+  // against the slab after the drop.
   const wx = kf(t, [[0, 8], [56, 58], [len, 58]], LINEAR);
-  const wp = sarungWalk(wx, wx - 8, 1.5, { yaw: 0.72 });
+  const wp = sarungWalk(wx, wx - 8, 1.5, { yaw: 0.72 }, 1550);
   const stand: Pose = {
     ...basePose,
     x: 58,
-    y: 1290,
+    y: 1340,
     scale: 1.5,
     yaw: 0.72,
     legL: { a: 4, b: -2 },
@@ -293,15 +308,49 @@ const S3: React.FC<ShotProps> = ({ t }) => {
 };
 
 // ---------------------------------------------------------------- S4: the title over the house at dawn
+/** 8-point star (khatam / Rub el Hizb geometry): two squares overlaid at 45° — outer
+ *  vertices on the circumradius R at every 45°, inner vertices at 0.765R on the bisectors
+ *  (the exact square-edge intersection radius). One vertex points up. */
+const star8 = (cx: number, cy: number, R: number): string => {
+  const rIn = R * 0.765;
+  const pts: string[] = [];
+  for (let i = 0; i < 16; i++) {
+    const ang = (Math.PI / 8) * i - Math.PI / 2;
+    const r = i % 2 === 0 ? R : rIn;
+    pts.push(`${i === 0 ? 'M' : 'L'} ${(cx + r * Math.cos(ang)).toFixed(1)} ${(cy + r * Math.sin(ang)).toFixed(1)}`);
+  }
+  return pts.join(' ') + ' Z';
+};
+
+const TITLE_EMERALD = '#0E7A4F';
+const TITLE_GOLD = '#F2C14E';
+
 const StackedTitle: React.FC<{ t: number }> = ({ t }) => {
-  const lines: { s: string; accent?: boolean }[] = [
-    { s: 'APA YANG TERJADI' },
-    { s: 'DI TUBUHMU' },
-    { s: 'SAAT PUASA?', accent: true },
-  ];
+  // ROUND 12 — the title's final form, picked by the user across rounds 8–11 ("Zamrud",
+  // JudulE3 in the JudulOpsi scratch, now ported here and the scratch deleted): lines 1–2
+  // plain white; the key line white on a deep emerald pill (#0E7A4F; width = measured ink
+  // 738 + 2×42 padding = 822, centred on x 540) with a tone-on-tone gold 8-point star
+  // lattice inside it — 14% opacity, tiled symmetrically about the text centre and
+  // radially faded toward the text, so it reads as texture at the pill's ends and never
+  // competes with the letters — plus a thin gold divider flourish under the pill (rule,
+  // small 8-point star at its centre, a diamond at each end). The gold crescent+star
+  // accent tried in E2 was cut in E3 at the user's word ("ada logo bulan aneh"). The
+  // entrance is the shipped one, unchanged: every line pops in with backOut on its own
+  // clock (t − 5 − i×8, opacity over 5); the pill, lattice and flourish live inside the
+  // key line's group, so they ride its pop exactly — nothing arrives out of sync.
+  const stars: React.ReactNode[] = [];
+  for (let row = 0; row < 2; row++) {
+    const cy = row === 0 ? 652 : 728;
+    const x0 = row === 0 ? 108 : 144;
+    for (let x = x0; x <= 972; x += 72) {
+      stars.push(<path key={`${row}-${x}`} d={star8(x, cy, 30)} />);
+    }
+  }
+  const keyLt = t - 5 - 2 * 8;
+  const keyS = backOut(clamp(keyLt / 10));
   return (
     <g>
-      {lines.map((L, i) => {
+      {['APA YANG TERJADI', 'DI TUBUHMU'].map((txt, i) => {
         const lt = t - 5 - i * 8;
         const s = backOut(clamp(lt / 10));
         if (s <= 0) return null;
@@ -314,17 +363,52 @@ const StackedTitle: React.FC<{ t: number }> = ({ t }) => {
             fontFamily={FONT.title}
             fontWeight={800}
             fontSize={112}
-            fill={L.accent ? '#FFB15A' : '#F6EFE3'}
+            fill="#FFFFFF"
             stroke="#1A1230"
             strokeWidth={9}
             paintOrder="stroke"
             opacity={clamp(lt / 5)}
             transform={`translate(540 ${452 + i * 138}) scale(${s}) translate(-540 ${-452 - i * 138})`}
           >
-            {L.s}
+            {txt}
           </text>
         );
       })}
+      {keyS > 0 && (
+        <g
+          opacity={clamp(keyLt / 5)}
+          transform={`translate(540 728) scale(${keyS}) translate(-540 -728)`}
+        >
+          <defs>
+            <clipPath id="s4pill">
+              <rect x={129} y={616} width={822} height={148} rx={74} />
+            </clipPath>
+            <radialGradient id="s4fade" gradientUnits="userSpaceOnUse" cx={540} cy={690} r={430}>
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity={0.08} />
+              <stop offset="45%" stopColor="#FFFFFF" stopOpacity={0.35} />
+              <stop offset="75%" stopColor="#FFFFFF" stopOpacity={0.8} />
+              <stop offset="100%" stopColor="#FFFFFF" stopOpacity={1} />
+            </radialGradient>
+            <mask id="s4mask" maskUnits="userSpaceOnUse" x={129} y={616} width={822} height={148}>
+              <rect x={129} y={616} width={822} height={148} fill="url(#s4fade)" />
+            </mask>
+          </defs>
+          <rect x={129} y={616} width={822} height={148} rx={74} fill={TITLE_EMERALD} />
+          <g clipPath="url(#s4pill)" mask="url(#s4mask)" fill={TITLE_GOLD} fillOpacity={0.14}>
+            {stars}
+          </g>
+          <text x={540} y={728} textAnchor="middle" fontFamily={FONT.title} fontWeight={800} fontSize={112} fill="#FFFFFF">
+            SAAT PUASA?
+          </text>
+          <g stroke={TITLE_GOLD} strokeWidth={3} strokeLinecap="round">
+            <line x1={330} y1={806} x2={498} y2={806} />
+            <line x1={582} y1={806} x2={750} y2={806} />
+          </g>
+          <path d={star8(540, 806, 17)} fill={TITLE_GOLD} />
+          <path d="M 318 799 L 325 806 L 318 813 L 311 806 Z" fill={TITLE_GOLD} />
+          <path d="M 762 799 L 769 806 L 762 813 L 755 806 Z" fill={TITLE_GOLD} />
+        </g>
+      )}
     </g>
   );
 };
@@ -410,7 +494,15 @@ const S8: React.FC<ShotProps> = ({ t }) => {
   };
   const j = joints(temanPose);
   const handL = toWorld(temanPose, j.armL.end);
-  const utama: Pose = { ...basePose, x: 320, y: 1297, scale: 1.45, yaw: 0.82, ...faceAt(t, [[0, 'neutral']]), look: 0.75, armL: { a: 14, b: -12 }, armR: { a: 18, b: -14 } };
+  // ROUND 8 — grounding, the shot the user flagged in final v3 ("kaki melayang"): he stood
+  // on y 1297, the street shots' hip height, so his sandal bottoms sat at 1521 and his
+  // contact shadow at 1510 — 39-50 units above the warteg's floor line (1560), the shadow
+  // pooling on the counter's front panel and the sandals hanging right beside the blue
+  // stool, reading as standing ON it. Now y 1348 (sandal bottom 1572 = floor + 12, the
+  // grounded S4 convention; shadow at 1561, on the floor) and x 320 -> 345, clear of the
+  // stool at 240 (its seat ends at x 292, its floor shadow at 306; his sandals land at
+  // ~338-363). Teman's seat is untouched.
+  const utama: Pose = { ...basePose, x: 345, y: 1348, scale: 1.45, yaw: 0.82, ...faceAt(t, [[0, 'neutral']]), look: 0.75, armL: { a: 14, b: -12 }, armR: { a: 18, b: -14 } };
   return (
     <Frame cam={camV(540, 1030, 1.15)}>
       <WartegV t={t} id="s8" />
@@ -491,10 +583,12 @@ const S9: React.FC<ShotProps> = ({ t }) => {
 
 // ---------------------------------------------------------------- S9b: he turns away and holds on
 const S9b: React.FC<ShotProps> = ({ t }) => {
+  // ROUND 8 — grounding: same warteg floor as S8, same 39-unit float (sandal 1521 vs floor
+  // 1560, shadow on the counter front). y 1297 -> 1348: sandal bottom 1572, shadow 1561.
   const utama: Pose = {
     ...basePose,
     x: 420,
-    y: 1297,
+    y: 1348,
     scale: 1.45,
     yaw: -0.72,
     headTilt: -5,
@@ -939,10 +1033,13 @@ const S20: React.FC<ShotProps> = ({ t }) => {
 
 // ---------------------------------------------------------------- S21: the calendar — Senin and Kamis
 const S21: React.FC<ShotProps> = ({ t }) => {
+  // ROUND 8 — grounding: this room's floor line is 1560 (the seam drawn below) but he stood
+  // at the street hip height, sandal bottom 1521, shadow at 1510 on the wall. y 1297 -> 1348:
+  // sandal bottom 1572 (floor + 12, the S4 convention), shadow at 1561 on the floor.
   const utama: Pose = {
     ...basePose,
     x: 348,
-    y: 1297,
+    y: 1348,
     scale: 1.45,
     yaw: 0.12,
     ...faceAt(t, [[0, 'happy']]),
