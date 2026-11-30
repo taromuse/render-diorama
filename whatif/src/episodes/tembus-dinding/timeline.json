@@ -1,0 +1,262 @@
+{
+ "slug": "tembus-dinding",
+ "title": "BAGAIMANA KALAU KAMU BISA TEMBUS DINDING?",
+ "fps": 30,
+ "total": 776,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 62,
+   "t0": 0,
+   "t1": 62,
+   "line": "Belanjaan penuh. Pintu tertutup."
+  },
+  {
+   "shot": "S2",
+   "a": 62,
+   "b": 105,
+   "t0": 0,
+   "t1": 43,
+   "line": "Tembus. Kamu masuk.",
+   "look": "tembus"
+  },
+  {
+   "shot": "S3",
+   "a": 105,
+   "b": 144,
+   "t0": 0,
+   "t1": 39,
+   "line": "Malas lewat pintu?",
+   "look": "tembus"
+  },
+  {
+   "shot": "S4",
+   "a": 144,
+   "b": 196,
+   "t0": 0,
+   "t1": 52,
+   "line": "Tembus. Langsung sampai.",
+   "look": "tembus"
+  },
+  {
+   "shot": "S5",
+   "a": 196,
+   "b": 251,
+   "t0": 0,
+   "t1": 55,
+   "line": "Lapar? Tembus.",
+   "look": "tembus"
+  },
+  {
+   "shot": "S6",
+   "a": 251,
+   "b": 297,
+   "t0": 0,
+   "t1": 46,
+   "line": "Tanganmu masuk kulkas.",
+   "look": "tembus"
+  },
+  {
+   "shot": "S7",
+   "a": 297,
+   "b": 371,
+   "t0": 0,
+   "t1": 74,
+   "line": "Bagaimana kalau kamu bisa tembus dinding?"
+  },
+  {
+   "shot": "S8",
+   "a": 371,
+   "b": 413,
+   "t0": 0,
+   "t1": 42,
+   "line": "Terdengar seru, kan?"
+  },
+  {
+   "shot": "S9",
+   "a": 413,
+   "b": 477,
+   "t0": 0,
+   "t1": 64,
+   "line": "Sampai kamu injak lantainya."
+  },
+  {
+   "shot": "S10",
+   "a": 477,
+   "b": 529,
+   "t0": 0,
+   "t1": 52,
+   "line": "Lantainya ikut tembus."
+  },
+  {
+   "shot": "S11",
+   "a": 529,
+   "b": 590,
+   "t0": 0,
+   "t1": 61,
+   "line": "Delapan miliar manusia tanpa ruang kosong"
+  },
+  {
+   "shot": "S12",
+   "a": 590,
+   "b": 679,
+   "t0": 0,
+   "t1": 89,
+   "line": "muat dalam satu gula batu. Itu nyata."
+  },
+  {
+   "shot": "S13",
+   "a": 679,
+   "b": 776,
+   "t0": 0,
+   "t1": 97,
+   "line": "Jadi, apa yang menghentikanmu jatuh?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 30,
+   "len": 62,
+   "first": 0,
+   "line": "Belanjaan penuh. Pintu tertutup.",
+   "note": "Pip walks up the path with grocery bags, the front door shut"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "key": 22,
+   "len": 43,
+   "first": 62,
+   "line": "Tembus. Kamu masuk.",
+   "note": "he phases through the door, smug, bags still in hand"
+  },
+  {
+   "id": "S3",
+   "size": "medium wide",
+   "key": 20,
+   "len": 39,
+   "first": 105,
+   "line": "Malas lewat pintu?",
+   "note": "at the bedroom wall, about to phase instead of using the door"
+  },
+  {
+   "id": "S4",
+   "size": "close-up",
+   "key": 26,
+   "len": 52,
+   "first": 144,
+   "line": "Tembus. Langsung sampai.",
+   "note": "he emerges through the wall; the cat wakes on the bed"
+  },
+  {
+   "id": "S5",
+   "size": "macro insert",
+   "key": 30,
+   "len": 55,
+   "first": 196,
+   "line": "Lapar? Tembus.",
+   "note": "his arm reaches for the fridge door and starts to phase in"
+  },
+  {
+   "id": "S6",
+   "size": "insert, inside the fridge",
+   "key": 24,
+   "len": 46,
+   "first": 251,
+   "line": "Tanganmu masuk kulkas.",
+   "note": "inside the fridge: his hand comes through and grabs a can"
+  },
+  {
+   "id": "S7",
+   "size": "title, wide",
+   "key": 40,
+   "len": 74,
+   "first": 297,
+   "line": "Bagaimana kalau kamu bisa tembus dinding?",
+   "note": "the stacked title over the house at dusk, Pip small on the porch"
+  },
+  {
+   "id": "S8",
+   "size": "low angle, medium",
+   "key": 20,
+   "len": 42,
+   "first": 371,
+   "line": "Terdengar seru, kan?",
+   "note": "arms crossed against the sunset: sounds amazing"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 30,
+   "len": 64,
+   "first": 413,
+   "line": "Sampai kamu injak lantainya.",
+   "note": "he steps forward across the living room floor"
+  },
+  {
+   "id": "S10",
+   "size": "medium close-up",
+   "key": 28,
+   "len": 52,
+   "first": 477,
+   "line": "Lantainya ikut tembus.",
+   "note": "the floor ripples and he sinks to his waist, shocked"
+  },
+  {
+   "id": "S11",
+   "size": "schematic",
+   "key": 34,
+   "len": 61,
+   "first": 529,
+   "line": "Delapan miliar manusia tanpa ruang kosong",
+   "note": "an atom drawn on the grid: 99,9999999999996% empty space"
+  },
+  {
+   "id": "S12",
+   "size": "schematic",
+   "key": 50,
+   "len": 89,
+   "first": 590,
+   "line": "muat dalam satu gula batu. Itu nyata.",
+   "note": "eight billion people shrink into one sugar cube"
+  },
+  {
+   "id": "S13",
+   "size": "high angle",
+   "key": 48,
+   "len": 97,
+   "first": 679,
+   "line": "Jadi, apa yang menghentikanmu jatuh?",
+   "note": "falling through the layers of the earth, still falling"
+  }
+ ],
+ "fx": [
+  {
+   "kind": "flash",
+   "color": "#FFF3DC",
+   "f": 297
+  },
+  {
+   "kind": "shake",
+   "len": 10,
+   "amp": 12,
+   "f": 489
+  },
+  {
+   "kind": "flash",
+   "color": "#FF3344",
+   "f": 679
+  }
+ ],
+ "audio": {
+  "voice": "tembus-dinding/voice.wav",
+  "sfx": "tembus-dinding/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.6282,
+  "music": "tembus-dinding/music.wav",
+  "musicVol": 0.1183
+ }
+}

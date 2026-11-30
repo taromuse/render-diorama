@@ -1,0 +1,495 @@
+{
+ "cast": [
+  "pipHood"
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Tembus",
+   "look": "tembus"
+  },
+  {
+   "shot": "S3",
+   "at": "Malas",
+   "look": "tembus"
+  },
+  {
+   "shot": "S4",
+   "at": "Tembus",
+   "look": "tembus"
+  },
+  {
+   "shot": "S5",
+   "at": "Lapar",
+   "look": "tembus"
+  },
+  {
+   "shot": "S6",
+   "at": "Tanganmu",
+   "look": "tembus"
+  },
+  {
+   "shot": "S7",
+   "at": "Bagaimana"
+  },
+  {
+   "shot": "S8",
+   "at": "Terdengar"
+  },
+  {
+   "shot": "S9",
+   "at": "Sampai"
+  },
+  {
+   "shot": "S10",
+   "at": "Lantainya#2"
+  },
+  {
+   "shot": "S11",
+   "at": "Delapan"
+  },
+  {
+   "shot": "S12",
+   "at": "muat"
+  },
+  {
+   "shot": "S13",
+   "at": "Jadi"
+  }
+ ],
+ "fx": [
+  {
+   "at": "S7",
+   "kind": "flash",
+   "color": "#FFF3DC"
+  },
+  {
+   "at": "S10+12",
+   "kind": "shake",
+   "len": 10,
+   "amp": 12
+  },
+  {
+   "at": "S13",
+   "kind": "flash",
+   "color": "#FF3344"
+  }
+ ],
+ "gaps": {
+  "word": 0.1,
+  "comma": 0.16,
+  "sentence": 0.24,
+  "question": 0.36,
+  "pairs": {
+   "Lapar|Tembus": 0.18,
+   "Tembus|Kamu": 0.42,
+   "Tembus|Langsung": 0.38,
+   "Tembus|Tanganmu": 0.38,
+   "dinding|Terdengar": 0.42,
+   "kan|Sampai": 0.48,
+   "nyata|Jadi": 0.4,
+   "pintu|Tembus": 0.18,
+   "tembus|Delapan": 0.42,
+   "tertutup|Tembus": 0.22
+  }
+ },
+ "id": "TembusDinding",
+ "science": [
+  {
+   "claim": "Delapan miliar manusia, tanpa ruang kosong, muat dalam satu gula batu.",
+   "source": "perhitungan kerapatan nuklir, diringkas di spacedaily.com; persen ruang kosong atom hidrogen dari perhitungan volume proton vs atom",
+   "working": "Atom hidrogen 99,9999999999996% ruang kosong menurut volume: inti (proton, r ≈ 0,84 fm) hanya ≈ 4×10^-15 dari volume atom (r ≈ 5,3×10^-11 m). Massa umat manusia ≈ 8×10^9 orang × 50 kg ≈ 4×10^11 kg (≈ 400 juta ton); pada kerapatan nuklir ≈ 2,3×10^17 kg/m³, volumenya ≈ 1,7 cm³ — kira-kira satu gula batu."
+  },
+  {
+   "claim": "Yang menghentikanmu di dinding adalah tolakan elektromagnetik antar elektron, bukan 'benda padat'.",
+   "source": "fisika atom dasar, model atom Rutherford",
+   "working": "Awan elektron di permukaan dinding dan di kulit bermuatan sama (negatif) dan saling menolak; tolakan inilah yang kita rasakan sebagai kepadatan benda."
+  }
+ ],
+ "script": [
+  {
+   "beat": "1 cold open, demo 1 (small and selfish): the front door",
+   "text": "Belanjaan penuh. Pintu tertutup. Tembus. Kamu masuk."
+  },
+  {
+   "beat": "1 cold open, demo 2 (useful): the bedroom wall",
+   "text": "Malas lewat pintu? Tembus. Langsung sampai."
+  },
+  {
+   "beat": "1 cold open, demo 3 (a little uncanny): the fridge",
+   "text": "Lapar? Tembus. Tanganmu masuk kulkas."
+  },
+  {
+   "beat": "2 the premise (title card)",
+   "text": "Bagaimana kalau kamu bisa tembus dinding?"
+  },
+  {
+   "beat": "3 the fun part, one line",
+   "text": "Terdengar seru, kan?"
+  },
+  {
+   "beat": "4 the turn begins: the floor",
+   "text": "Sampai kamu injak lantainya. Lantainya ikut tembus."
+  },
+  {
+   "beat": "4 the turn: the cost, one real fact",
+   "text": "Delapan miliar manusia tanpa ruang kosong muat dalam satu gula batu. Itu nyata."
+  },
+  {
+   "beat": "5-7 folded into a question (still falling)",
+   "text": "Jadi, apa yang menghentikanmu jatuh?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "set": "house front (vertical)",
+   "key": 30,
+   "note": "Pip walks up the path with grocery bags, the front door shut"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "set": "front door (vertical)",
+   "key": 22,
+   "note": "he phases through the door, smug, bags still in hand"
+  },
+  {
+   "id": "S3",
+   "size": "medium wide",
+   "set": "bedroom (vertical)",
+   "key": 20,
+   "note": "at the bedroom wall, about to phase instead of using the door"
+  },
+  {
+   "id": "S4",
+   "size": "close-up",
+   "set": "bedroom (vertical)",
+   "key": 26,
+   "note": "he emerges through the wall; the cat wakes on the bed"
+  },
+  {
+   "id": "S5",
+   "size": "macro insert",
+   "set": "fridge (vertical)",
+   "key": 30,
+   "note": "his arm reaches for the fridge door and starts to phase in"
+  },
+  {
+   "id": "S6",
+   "size": "insert, inside the fridge",
+   "set": "fridge interior (vertical)",
+   "key": 24,
+   "note": "inside the fridge: his hand comes through and grabs a can"
+  },
+  {
+   "id": "S7",
+   "size": "title, wide",
+   "set": "house front (vertical)",
+   "key": 40,
+   "note": "the stacked title over the house at dusk, Pip small on the porch"
+  },
+  {
+   "id": "S8",
+   "size": "low angle, medium",
+   "set": "porch sky (vertical)",
+   "key": 20,
+   "note": "arms crossed against the sunset: sounds amazing"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "set": "living room (vertical)",
+   "key": 30,
+   "note": "he steps forward across the living room floor"
+  },
+  {
+   "id": "S10",
+   "size": "medium close-up",
+   "set": "living room (vertical)",
+   "key": 28,
+   "note": "the floor ripples and he sinks to his waist, shocked"
+  },
+  {
+   "id": "S11",
+   "size": "schematic",
+   "set": "schematic (vertical)",
+   "key": 34,
+   "note": "an atom drawn on the grid: 99,9999999999996% empty space"
+  },
+  {
+   "id": "S12",
+   "size": "schematic",
+   "set": "schematic (vertical)",
+   "key": 50,
+   "note": "eight billion people shrink into one sugar cube"
+  },
+  {
+   "id": "S13",
+   "size": "high angle",
+   "set": "earth cut (vertical)",
+   "key": 48,
+   "note": "falling through the layers of the earth, still falling"
+  }
+ ],
+ "slug": "tembus-dinding",
+ "sound": {
+  "clips": {
+   "big_step": [
+    "a cartoon exaggerated careful tiptoe step, light airy whoosh",
+    0.7
+   ],
+   "cat_chirp": [
+    "a cat making a short curious chirp meow",
+    0.6
+   ],
+   "cat_yowl": [
+    "an angry cat yowl and hiss, short and startled",
+    0.9
+   ],
+   "catch": [
+    "a hand catching a ceramic mug mid-air, soft slap and thud",
+    0.5
+   ],
+   "counter_tick": [
+    "a fast mechanical counter ticking up rapidly, digits rolling over, getting faster",
+    1.6
+   ],
+   "crack": [
+    "glass cracking sharply, the crack spreading across a pane",
+    1.1
+   ],
+   "dizzy": [
+    "cartoon dizzy birds tweeting in a circle after a bonk",
+    1.4
+   ],
+   "drone_hit": [
+    "a dark ominous low drone hit, deep cinematic horror sting",
+    2.6
+   ],
+   "fall_whoosh": [
+    "a small object falling fast through the air, short soft whoosh",
+    0.6
+   ],
+   "gasp": [
+    "two young people gasping in surprise at the same moment, cartoon, short",
+    0.8
+   ],
+   "glitch": [
+    "a short digital glitch, an electric buzz and crackle flickering like an unstable hologram",
+    1.5
+   ],
+   "gulp": [
+    "a nervous cartoon gulp, short",
+    0.5
+   ],
+   "land": [
+    "a heavy body landing flat on a wooden floor, cartoon thud",
+    0.6
+   ],
+   "music": [
+    "playful quirky cartoon background music, pizzicato strings, glockenspiel and soft bass, light and curious, 110 bpm, no vocals",
+    17.0
+   ],
+   "paper_land": [
+    "a thick stack of paper sheets dropped flat on a wooden desk, a soft slap and rustle",
+    0.7
+   ],
+   "pop": [
+    "a cartoon speech bubble pop, short and bright",
+    0.5
+   ],
+   "power_down": [
+    "a whole city losing power, a deep electrical power-down whine dropping in pitch into silence",
+    2.5
+   ],
+   "roof_wind": [
+    "a gentle evening breeze on a city rooftop, distant traffic",
+    7.0
+   ],
+   "room_tone": [
+    "quiet indoor room tone in the evening, faint distant city hum, no voices",
+    12.5
+   ],
+   "select_draw": [
+    "a quick digital selection sound, a soft rising electronic shimmer as a box is drawn on screen, short",
+    0.6
+   ],
+   "sparkle": [
+    "a short bright magical sparkle twinkle, cartoon",
+    0.8
+   ],
+   "step": [
+    "a single sneaker footstep on a wooden stair, close",
+    0.5
+   ],
+   "title_boom": [
+    "a cinematic whoosh rising into a deep boom impact",
+    1.6
+   ]
+  },
+  "events": [
+   [
+    "f:0",
+    "roof_wind",
+    0.15,
+    "onset",
+    "S3"
+   ],
+   [
+    "S1+4",
+    "step",
+    0.3
+   ],
+   [
+    "S1+13",
+    "step",
+    0.28
+   ],
+   [
+    "Tembus+5",
+    "select_draw",
+    0.5,
+    "peak"
+   ],
+   [
+    "masuk+6",
+    "paper_land",
+    0.3
+   ],
+   [
+    "S3",
+    "room_tone",
+    0.1,
+    "onset",
+    "S7"
+   ],
+   [
+    "Tembus#2+5",
+    "select_draw",
+    0.5,
+    "peak"
+   ],
+   [
+    "S5-5",
+    "cat_chirp",
+    0.4
+   ],
+   [
+    "Tembus#3+5",
+    "select_draw",
+    0.5,
+    "peak"
+   ],
+   [
+    "Tembus#3+8",
+    "glitch",
+    0.22,
+    "onset",
+    "kulkas"
+   ],
+   [
+    "kulkas+3",
+    "pop",
+    0.4
+   ],
+   [
+    "kulkas+6",
+    "sparkle",
+    0.22
+   ],
+   [
+    "S7",
+    "roof_wind",
+    0.15,
+    "onset",
+    "S9"
+   ],
+   [
+    "S7",
+    "title_boom",
+    0.75,
+    "peak"
+   ],
+   [
+    "Terdengar+4",
+    "sparkle",
+    0.3
+   ],
+   [
+    "S9",
+    "room_tone",
+    0.1,
+    "onset",
+    "S11"
+   ],
+   [
+    "S9+1",
+    "step",
+    0.35
+   ],
+   [
+    "ikut+1",
+    "crack",
+    0.65
+   ],
+   [
+    "tembus#5+4",
+    "gasp",
+    0.5
+   ],
+   [
+    "S11",
+    "drone_hit",
+    0.8
+   ],
+   [
+    "S11+6",
+    "counter_tick",
+    0.3,
+    "onset",
+    "S11+44"
+   ],
+   [
+    "S13",
+    "fall_whoosh",
+    0.42,
+    "peak"
+   ],
+   [
+    "S13+4",
+    "power_down",
+    0.18,
+    "onset",
+    "S13+54"
+   ],
+   [
+    "S13+12",
+    "dizzy",
+    0.25
+   ]
+  ],
+  "levels": {
+   "music_lu": -9.5,
+   "sfx_lu": 0.5
+  },
+  "music": {
+   "clip": "music",
+   "until": "S9"
+  }
+ },
+ "tail": 1.2,
+ "title": [
+  "BAGAIMANA KALAU KAMU BISA",
+  "TEMBUS DINDING?"
+ ],
+ "topic": "What if you could walk through walls? (Indonesian, vertical 9:16 for YouTube Shorts)",
+ "voice": {
+  "note": "Muse TTS Enthused Chalkboard (avocado_v2:vg_id_m28), language id, via tools/voice_muse.py; no ElevenLabs"
+ }
+}
