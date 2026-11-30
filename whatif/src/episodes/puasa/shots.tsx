@@ -1,0 +1,886 @@
+import React from 'react';
+import {
+  C, FONT, Dust, Foreground, SCH, SchLabel, Sparkle,
+  Pose, ShotProps, basePose, faceAt, walkPose, joints, toWorld, kf, clamp, lerp, backOut, settle, camV,
+} from '../../engine';
+import { Tokoh, UTAMA_PUTIH, TEMAN, NISA } from '../../engine/cast-islami';
+import { DiningRoomV, TableFrontV, TableFood, DawnHouseV, StreetV, WartegV, SchematicV, Steam } from './sets';
+
+// "Apa yang terjadi di tubuhmu saat puasa?" — twenty-five shots in a 1080x1920 world, one day from sahur to
+// maghrib. The episode's motif (the clock + fuel chip) lives in the "hari" look's Overlay in index.tsx; the
+// shots themselves only draw the world. Every shot is a pure function of its own clock t.
+
+const SKIN_U = '#E9BC8C';
+const MONO = 'monospace';
+
+const Frame: React.FC<{ cam: string; children: React.ReactNode }> = ({ cam, children }) => <g transform={cam}>{children}</g>;
+
+/** A figure seated at the dining table: hips on the seat line, legs folded — the table's front panel,
+ *  drawn after him, covers the legs and sells the sitting. */
+const seatedAt = (x: number, extra: Partial<Pose>): Pose => ({
+  ...basePose,
+  x,
+  y: 1318,
+  scale: 1.45,
+  legL: { a: 80, b: -80 },
+  legR: { a: 80, b: -80 },
+  armL: { a: 58, b: -40 },
+  armR: { a: 64, b: -44 },
+  ...extra,
+});
+
+/** The lead's arm drawn big for an insert (the rig's own hand can't be scaled up): white koko sleeve,
+ *  a cuff band, a plain mitten hand. The hand sits at the group's origin. */
+const KokoArm: React.FC<{ x: number; y: number; rot: number; len?: number }> = ({ x, y, rot, len = 620 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <path d={`M ${-len} -56 L -30 -38 L -16 48 L ${-len} 98 Z`} fill={UTAMA_PUTIH.top} stroke={C.ink} strokeWidth={7} />
+    <path d="M -118 -42 L -104 50" stroke="#D8CFB8" strokeWidth={20} />
+    <circle cx={0} cy={0} r={37} fill={SKIN_U} stroke={C.ink} strokeWidth={5} />
+    <path d="M -30 -12 q 22 -16 40 -4" stroke={C.ink} strokeWidth={4} fill="none" opacity={0.5} />
+  </g>
+);
+
+/** The friend's arm for an insert: bare forearm, orange tee cuff. */
+const TemanArm: React.FC<{ x: number; y: number; rot: number; len?: number }> = ({ x, y, rot, len = 620 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <path d={`M ${-len} -50 L -30 -34 L -16 44 L ${-len} 88 Z`} fill="#C68850" stroke={C.ink} strokeWidth={7} />
+    <path d="M -150 -44 L -138 52" stroke={TEMAN.top} strokeWidth={52} />
+    <circle cx={0} cy={0} r={36} fill="#C68850" stroke={C.ink} strokeWidth={5} />
+  </g>
+);
+
+const Spoon: React.FC<{ x: number; y: number; rot: number; s?: number }> = ({ x, y, rot, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+    <rect x={-8} y={-5} width={118} height={10} rx={5} fill="#B9C1CC" />
+    <ellipse cx={128} cy={0} rx={30} ry={14} fill="#DDE3EA" stroke="#AEB9C6" strokeWidth={3} />
+  </g>
+);
+
+/** A plate of rice with a fried egg, drawn centred at (x, y) at scale s. */
+const RicePlate: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse rx={190} ry={62} fill="#DAD2BE" />
+    <ellipse rx={158} ry={50} fill="#FBF7EA" />
+    <path d="M -120 6 a 122 40 0 0 1 240 0 a 90 30 0 0 1 -40 14 a 70 24 0 0 1 -160 0 a 90 30 0 0 1 -40 -14 Z" fill="#FFFFFF" />
+    <g transform="translate(88 -6)">
+      <path d="M -52 10 a 54 30 0 1 1 108 0 a 54 26 0 1 1 -108 0" fill="#FFFFFF" stroke="#E4DCC8" strokeWidth={3} />
+      <circle r={21} fill="#F2A03C" />
+      <circle cx={-6} cy={-6} r={7} fill="#FFC978" />
+    </g>
+  </g>
+);
+
+/** A glass of water, drawn with its base at (x, y). */
+const WaterGlass: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -52 -190 L 52 -190 L 40 0 L -40 0 Z" fill="#BFE0EA" opacity={0.4} stroke="#EAF6FA" strokeWidth={6} />
+    <path d="M -47 -120 L 47 -120 L 40 0 L -40 0 Z" fill="#7FC4DE" opacity={0.6} />
+    <path d="M -34 -170 L -26 -20" stroke="#FFFFFF" strokeWidth={7} opacity={0.5} strokeLinecap="round" />
+  </g>
+);
+
+/** Wavy smell lines drifting in from (x, y) — the warteg's aroma reaching his nose. */
+const Aroma: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g fill="none" stroke="#FFE1A3" strokeLinecap="round">
+    {[0, 1, 2].map((i) => {
+      const ph = (t * 0.014 + i / 3) % 1;
+      const xx = x - ph * 300;
+      const yy = y + (i - 1) * 74 + Math.sin(ph * 6 + i * 2) * 12;
+      return <path key={i} d={`M ${xx} ${yy} q 26 -20 52 0 q 26 20 52 0`} strokeWidth={9} opacity={0.75 * Math.sin(ph * Math.PI)} />;
+    })}
+  </g>
+);
+
+// ---------------------------------------------------------------- S1: sahur, he comes to the table
+const S1: React.FC<ShotProps> = ({ t, f, len }) => {
+  const x = kf(t, [[0, 120], [len, 380]]);
+  const pose = { ...walkPose(x, kf(t, [[0, 0], [len, 34]]), 1500, 1.5, { yaw: 0.72, armL: { a: 18, b: -14 }, armR: { a: 18, b: -14 } }), ...faceAt(t, [[0, 'neutral']]) };
+  return (
+    <Frame cam={camV(540, 1000, 1.04)}>
+      <DiningRoomV t={t} id="s1" mode="sahur" />
+      <Tokoh pose={pose} look={UTAMA_PUTIH} />
+      <TableFood t={t} mode="sahur" />
+      <Dust t={t} seed={5} x0={-100} y0={150} w={1300} h={1500} n={26} o={0.5} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S2: the plate, close
+const S2: React.FC<ShotProps> = ({ t }) => {
+  const scoop = Math.sin(t * 0.16) * 7;
+  return (
+    <Frame cam={camV(560, 980, 1.55)}>
+      <rect x={-700} y={-500} width={2500} height={2500} fill="#7A5747" />
+      {[-200, 60, 320, 580, 840].map((y) => (
+        <line key={y} x1={-700} y1={y + 500} x2={1800} y2={y + 500} stroke="#5B4038" strokeWidth={6} opacity={0.6} />
+      ))}
+      <ellipse cx={520} cy={990} rx={560} ry={330} fill="#FFC978" opacity={0.13} />
+      <RicePlate x={520} y={1000} s={1.3} />
+      <WaterGlass x={872} y={1005} s={1.0} />
+      <Steam x={470} y={880} t={t} n={3} s={1.3} />
+      <g transform={`rotate(${scoop * 0.4} 420 950)`}>
+        <KokoArm x={398} y={946} rot={-12 + scoop * 0.3} len={760} />
+        <Spoon x={420} y={956} rot={18} s={1.05} />
+      </g>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S2b: the glass of water
+const S2b: React.FC<ShotProps> = ({ t }) => {
+  const lift = settle(t, 4, 12) * 14;
+  return (
+    <Frame cam={camV(560, 990, 1.9)}>
+      <rect x={-700} y={-500} width={2500} height={2500} fill="#2A2438" />
+      <ellipse cx={580} cy={900} rx={520} ry={420} fill="#FFC978" opacity={0.16} />
+      <rect x={-700} y={1180} width={2500} height={820} fill="#5B4038" />
+      <g transform={`translate(0 ${-lift})`}>
+        <KokoArm x={486} y={920} rot={4} len={700} />
+        <WaterGlass x={618} y={1146} s={1.9} />
+        <g fill={SKIN_U} stroke={C.ink} strokeWidth={4}>
+          <ellipse cx={526} cy={862} rx={17} ry={30} transform="rotate(-14 526 862)" />
+          <ellipse cx={530} cy={924} rx={16} ry={29} transform="rotate(-8 530 924)" />
+          <ellipse cx={534} cy={984} rx={15} ry={27} transform="rotate(-3 534 984)" />
+        </g>
+      </g>
+      <rect x={-700} y={1290} width={2500} height={400} fill="#3A2826" />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S3: at the table; the friend nods off
+const S3: React.FC<ShotProps> = ({ t }) => {
+  const nod = kf(t % 44, [[0, 3], [13, 15], [19, 5], [25, 15], [44, 3]]);
+  const scoop = 60 + Math.sin(t * 0.16) * 5;
+  const utama = seatedAt(415, { yaw: 0.5, ...faceAt(t, [[0, 'neutral']]), armR: { a: scoop, b: -46 } });
+  const teman = seatedAt(688, {
+    yaw: -0.35,
+    scale: 1.42,
+    headTilt: nod,
+    squash: 0.03,
+    ...faceAt(t, [[0, 'tired']]),
+    blink: 0.88,
+    armL: { a: 10, b: -8 },
+    armR: { a: 12, b: -10 },
+  });
+  return (
+    <Frame cam={camV(540, 1060, 1.28)}>
+      <DiningRoomV t={t} id="s3" mode="sahur" />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <Tokoh pose={teman} look={TEMAN} />
+      <TableFrontV />
+      <TableFood t={t} mode="sahur" />
+      <Dust t={t} seed={8} x0={-100} y0={150} w={1300} h={1500} n={26} o={0.5} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S4: the title over the house at dawn
+const StackedTitle: React.FC<{ t: number }> = ({ t }) => {
+  const lines: { s: string; accent?: boolean }[] = [
+    { s: 'APA YANG TERJADI' },
+    { s: 'DI TUBUHMU' },
+    { s: 'SAAT PUASA?', accent: true },
+  ];
+  return (
+    <g>
+      {lines.map((L, i) => {
+        const lt = t - 5 - i * 8;
+        const s = backOut(clamp(lt / 10));
+        if (s <= 0) return null;
+        return (
+          <text
+            key={i}
+            x={540}
+            y={452 + i * 138}
+            textAnchor="middle"
+            fontFamily={FONT.title}
+            fontWeight={800}
+            fontSize={112}
+            fill={L.accent ? '#FFB15A' : '#F6EFE3'}
+            stroke="#1A1230"
+            strokeWidth={9}
+            paintOrder="stroke"
+            opacity={clamp(lt / 5)}
+            transform={`translate(540 ${452 + i * 138}) scale(${s}) translate(-540 ${-452 - i * 138})`}
+          >
+            {L.s}
+          </text>
+        );
+      })}
+    </g>
+  );
+};
+
+const S4: React.FC<ShotProps> = ({ t }) => {
+  const utama: Pose = { ...basePose, x: 540, y: 1305, scale: 0.95, yaw: 0.1, headTilt: -7, ...faceAt(t, [[0, 'happy']]) };
+  return (
+    <Frame cam={camV(540, 960, 1.0)}>
+      <DawnHouseV t={t} id="s4" />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <StackedTitle t={t} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S5: morning, still fresh
+const S5: React.FC<ShotProps> = ({ t, f, len }) => {
+  const x = kf(t, [[0, 190], [len, 800]]);
+  const pose = { ...walkPose(x, kf(t, [[0, 0], [len, 36]]), 1500, 1.45, { yaw: 0.75 }), ...faceAt(t, [[0, 'happy']]) };
+  return (
+    <Frame cam={camV(540, 1020, 1.14)}>
+      <StreetV t={t} id="s5" phase="pagi" />
+      <Tokoh pose={pose} look={UTAMA_PUTIH} />
+      <g stroke="#3A3230" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.7}>
+        <path d={`M ${300 + t * 1.6} ${330 - Math.sin(t * 0.2) * 10} q 14 -12 28 0 q 14 -12 28 0`} />
+        <path d={`M ${420 + t * 1.6} ${260 - Math.cos(t * 0.17) * 8} q 11 -10 22 0 q 11 -10 22 0`} />
+      </g>
+      <Foreground blur={8}><g opacity={0.8}>
+        <ellipse cx={60} cy={1620} rx={260} ry={120} fill="#22301C" />
+        <ellipse cx={1010} cy={1640} rx={300} ry={130} fill="#22301C" />
+      </g></Foreground>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S7: midday, the stomach speaks
+const S7: React.FC<ShotProps> = ({ t }) => {
+  const utama: Pose = {
+    ...basePose,
+    x: 545,
+    y: 1290,
+    scale: 1.5,
+    yaw: 0.35,
+    headTilt: 9,
+    ...faceAt(t, [[0, 'oops']]),
+    look: 0.1,
+    armL: { a: 16, b: -14 },
+    armR: { a: 20, b: -18 },
+  };
+  const pulse = 0.6 + 0.4 * Math.sin(t * 0.55);
+  return (
+    <Frame cam={camV(550, 1000, 1.5)}>
+      <StreetV t={t} id="s7" phase="siang" />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <g transform="translate(676 1218)" fill="none" stroke="#FF8A3D" strokeLinecap="round" opacity={pulse}>
+        <path d="M 0 -34 q 26 34 0 68" strokeWidth={9} />
+        <path d="M 30 -52 q 40 52 0 104" strokeWidth={9} opacity={0.75} />
+        <path d="M 62 -70 q 54 70 0 140" strokeWidth={9} opacity={0.5} />
+      </g>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S8: the warteg; the friend eats
+const S8: React.FC<ShotProps> = ({ t }) => {
+  const temanPose: Pose = {
+    ...basePose,
+    x: 828,
+    y: 1422,
+    scale: 1.42,
+    yaw: 0.92,
+    facing: -1,
+    ...faceAt(t, [[0, 'happy']]),
+    legL: { a: 80, b: -80 },
+    legR: { a: 80, b: -80 },
+    armL: { a: 52, b: -30 },
+    armR: { a: 58 + Math.sin(t * 0.18) * 6, b: -52 },
+  };
+  const j = joints(temanPose);
+  const handL = toWorld(temanPose, j.armL.end);
+  const utama: Pose = { ...basePose, x: 320, y: 1297, scale: 1.45, yaw: 0.82, ...faceAt(t, [[0, 'neutral']]), look: 0.75, armL: { a: 14, b: -12 }, armR: { a: 18, b: -14 } };
+  return (
+    <Frame cam={camV(540, 1030, 1.15)}>
+      <WartegV t={t} id="s8" />
+      <Tokoh pose={temanPose} look={TEMAN} />
+      <g transform={`translate(${handL.x} ${handL.y + 16})`}>
+        <ellipse rx={86} ry={24} fill="#E9E2D2" />
+        <ellipse rx={62} ry={17} fill="#FFFFFF" />
+        <ellipse cx={-16} cy={-4} rx={20} ry={9} fill="#8A4A26" />
+        <ellipse cx={22} cy={-2} rx={14} ry={7} fill="#B3402A" />
+      </g>
+      <Steam x={handL.x} y={handL.y - 16} t={t} n={2} s={0.7} />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <Foreground blur={8}><g opacity={0.75}>
+        <path d="M 1050 -100 q 60 200 -10 330 q -90 -160 -40 -330 Z" fill="#1E2B18" />
+        <path d="M 980 -80 q 90 150 60 300 q -110 -120 -60 -300 Z" fill="#1E2B18" />
+      </g></Foreground>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S8b: the friend's plate, close
+const S8b: React.FC<ShotProps> = ({ t }) => {
+  const scoop = Math.sin(t * 0.2) * 8;
+  return (
+    <Frame cam={camV(540, 980, 1.85)}>
+      <rect x={-700} y={-500} width={2500} height={2500} fill="#8A6242" />
+      {[-100, 160, 420, 680].map((y) => (
+        <line key={y} x1={-700} y1={y + 500} x2={1800} y2={y + 500} stroke="#6B4A33" strokeWidth={7} opacity={0.6} />
+      ))}
+      <ellipse cx={540} cy={1000} rx={580} ry={340} fill="#FFD9A0" opacity={0.14} />
+      <g transform="translate(540 1010)">
+        <ellipse rx={330} ry={112} fill="#DAD2BE" />
+        <ellipse rx={282} ry={94} fill="#FBF7EA" />
+        <path d="M -190 8 a 195 62 0 0 1 390 0 a 130 40 0 0 1 -60 20 a 100 32 0 0 1 -270 0 a 130 40 0 0 1 -60 -20 Z" fill="#FFFFFF" stroke="#E4DCC8" strokeWidth={4} />
+        {/* rendang chunks, sambal, cucumber, egg half */}
+        <g fill="#6E3A1E">
+          <rect x={-58} y={-38} width={62} height={48} rx={14} transform="rotate(-12)" />
+          <rect x={16} y={-20} width={54} height={42} rx={13} transform="rotate(9)" />
+          <rect x={-20} y={18} width={48} height={38} rx={12} transform="rotate(-4)" />
+        </g>
+        <ellipse cx={128} cy={16} rx={42} ry={20} fill="#B3402A" />
+        <ellipse cx={120} cy={10} rx={24} ry={10} fill="#C94F33" />
+        <g>
+          <circle cx={-140} cy={26} r={27} fill="#7A9A4A" />
+          <circle cx={-140} cy={26} r={18} fill="#B9CC8E" />
+          <circle cx={-96} cy={40} r={24} fill="#7A9A4A" />
+          <circle cx={-96} cy={40} r={15} fill="#B9CC8E" />
+        </g>
+        <g transform="translate(168 -34)">
+          <path d="M -40 12 a 42 24 0 1 1 84 0 a 42 20 0 1 1 -84 0" fill="#FFFFFF" stroke="#E4DCC8" strokeWidth={3} />
+          <circle r={16} fill="#F2A03C" />
+        </g>
+      </g>
+      <Steam x={480} y={830} t={t} n={3} s={1.5} />
+      <Steam x={640} y={850} t={t + 7} n={2} s={1.2} />
+      <g transform={`rotate(${scoop * 0.35} 350 830)`}>
+        <TemanArm x={345} y={838} rot={-24 + scoop * 0.25} len={720} />
+        <Spoon x={368} y={850} rot={14} s={1.3} />
+      </g>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S9: his face, the gulp
+const S9: React.FC<ShotProps> = ({ t }) => {
+  const utama: Pose = { ...basePose, x: 495, y: 1420, scale: 3.1, yaw: 0.55, headTilt: 3, ...faceAt(t, [[0, 'oops']]), look: 0.85 };
+  return (
+    <Frame cam={camV(540, 990, 1.42)}>
+      <g opacity={0.5}>
+        <WartegV t={t} id="s9" />
+      </g>
+      <rect x={-700} y={-500} width={2500} height={2500} fill="#1A1426" opacity={0.3} />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <Aroma x={1010} y={830} t={t} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S9b: he turns away and holds on
+const S9b: React.FC<ShotProps> = ({ t }) => {
+  const utama: Pose = {
+    ...basePose,
+    x: 420,
+    y: 1297,
+    scale: 1.45,
+    yaw: -0.72,
+    headTilt: -5,
+    ...faceAt(t, [[0, 'neutral']]),
+    look: -0.5,
+    armL: { a: 36, b: -14 },
+    armR: { a: 36, b: -14 },
+  };
+  const temanPose: Pose = {
+    ...basePose,
+    x: 845,
+    y: 1422,
+    scale: 1.34,
+    yaw: 0.92,
+    facing: -1,
+    ...faceAt(t, [[0, 'happy']]),
+    legL: { a: 80, b: -80 },
+    legR: { a: 80, b: -80 },
+    armL: { a: 52, b: -30 },
+    armR: { a: 58, b: -52 },
+  };
+  return (
+    <Frame cam={camV(560, 1010, 1.22)}>
+      <WartegV t={t} id="s9b" />
+      <g opacity={0.88}>
+        <Tokoh pose={temanPose} look={TEMAN} />
+      </g>
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S10: afternoon, the energy dips
+const S10: React.FC<ShotProps> = ({ t, len }) => {
+  const sw = Math.sin(t * 0.13);
+  const utama: Pose = {
+    ...basePose,
+    x: kf(t, [[0, 270], [len, 650]]),
+    y: 1297 - Math.abs(Math.cos(t * 0.13)) * 4,
+    scale: 1.45,
+    yaw: 0.6,
+    tilt: 3,
+    headTilt: 7,
+    ...faceAt(t, [[0, 'tired']]),
+    legL: { a: sw * 13, b: Math.max(0, -sw) * 20 },
+    legR: { a: -sw * 13, b: Math.max(0, sw) * 20 },
+    armL: { a: 8 + sw * 4, b: -6 },
+    armR: { a: 8 - sw * 4, b: -6 },
+  };
+  return (
+    <Frame cam={camV(540, 1020, 1.18)}>
+      <StreetV t={t} id="s10" phase="sore" />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <Foreground blur={8}><g opacity={0.8}>
+        <ellipse cx={90} cy={1630} rx={280} ry={120} fill="#241A20" />
+      </g></Foreground>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- schematics: body, bars, cell
+/** The flat body icon for the inside-body schematics: peci on the head, a stomach window in the torso.
+ *  With `burn`, the fat stores at the belly glow and sparks rise off them. */
+const BodySilhouette: React.FC<{ t: number; burn?: boolean }> = ({ t, burn }) => (
+  <g>
+    <circle cx={540} cy={428} r={96} fill="#16233A" stroke={SCH.line} strokeWidth={5} />
+    <rect x={456} y={322} width={168} height={54} rx={14} fill="#0D1524" stroke={SCH.line} strokeWidth={4} />
+    <rect x={448} y={518} width={184} height={472} rx={70} fill="#16233A" stroke={SCH.line} strokeWidth={5} />
+    <path d="M 452 580 L 384 892" stroke="#16233A" strokeWidth={42} strokeLinecap="round" />
+    <path d="M 628 580 L 696 892" stroke="#16233A" strokeWidth={42} strokeLinecap="round" />
+    <rect x={460} y={978} width={68} height={428} rx={26} fill="#16233A" stroke={SCH.line} strokeWidth={5} />
+    <rect x={552} y={978} width={68} height={428} rx={26} fill="#16233A" stroke={SCH.line} strokeWidth={5} />
+    <ellipse cx={540} cy={742} rx={58} ry={76} fill="none" stroke={SCH.dim} strokeWidth={4} />
+    {burn ? (
+      <g>
+        <ellipse cx={540} cy={862} rx={88} ry={118} fill={SCH.live} opacity={0.16} />
+        <ellipse cx={540} cy={862} rx={56} ry={82} fill={SCH.live} opacity={0.3 + 0.12 * Math.sin(t * 0.3)} />
+        {Array.from({ length: 8 }).map((_, i) => {
+          const ph = (t * 0.016 + i / 8) % 1;
+          return <circle key={i} cx={492 + ((i * 53) % 110) + Math.sin(ph * 5 + i) * 8} cy={905 - ph * 275} r={7} fill={SCH.glow} opacity={0.9 * (1 - ph)} />;
+        })}
+      </g>
+    ) : (
+      <g fill={SCH.glow}>
+        <circle cx={518} cy={716} r={11} />
+        <circle cx={556} cy={748} r={9} />
+        <circle cx={524} cy={776} r={8} />
+      </g>
+    )}
+  </g>
+);
+
+const FuelBar: React.FC<{ t: number; y: number; fill: number; label: string; color: string }> = ({ t, y, fill, label, color }) => (
+  <g>
+    <SchLabel x={540} y={y - 46} t={t} text={label} size={42} />
+    <rect x={215} y={y} width={650} height={66} rx={16} fill="none" stroke={SCH.line} strokeWidth={5} />
+    <rect x={228} y={y + 13} width={624 * clamp(fill)} height={40} rx={10} fill={color} />
+    {[0.25, 0.5, 0.75].map((q) => (
+      <line key={q} x1={215 + 650 * q} y1={y + 6} x2={215 + 650 * q} y2={y + 60} stroke={SCH.ground} strokeWidth={4} opacity={0.6} />
+    ))}
+  </g>
+);
+
+// ---------------------------------------------------------------- S6: the fuel is still sugar
+const S6: React.FC<ShotProps> = ({ t }) => (
+  <Frame cam={camV(540, 960, 1.0)}>
+    <SchematicV t={t} id="s6" />
+    <BodySilhouette t={t} />
+    <SchLabel x={700} y={742} t={t} text="GULA DARI SAHUR" size={30} color={SCH.dim} anchor="start" />
+    <line x1={606} y1={742} x2={688} y2={742} stroke={SCH.dim} strokeWidth={3} />
+    <FuelBar t={t} y={1530} fill={0.92} label="BAHAN BAKAR: GLUKOSA" color="#5BE08A" />
+  </Frame>
+);
+
+// ---------------------------------------------------------------- S11: the gauge, nearly empty
+const S11: React.FC<ShotProps> = ({ t }) => {
+  const fillX = 170 + 740 * 0.06;
+  return (
+    <Frame cam={camV(540, 960, 1.04)}>
+      <SchematicV t={t} id="s11" />
+      <SchLabel x={540} y={600} t={t} text="GLUKOSA" size={72} />
+      <g>
+        <rect x={170} y={820} width={740} height={128} rx={20} fill="#16233A" stroke={SCH.line} strokeWidth={6} />
+        <rect x={182} y={832} width={740 * 0.14 - 12} height={104} fill="#FF5A4A" opacity={0.22} />
+        {Array.from({ length: 9 }).map((_, i) => (
+          <line key={i} x1={182 + i * 30} y1={940} x2={182 + i * 30 + 18} y2={838} stroke="#FF5A4A" strokeWidth={4} opacity={0.4} />
+        ))}
+        <rect x={182} y={832} width={740 * 0.06 - 12} height={104} fill="#FF5A4A" />
+        {Array.from({ length: 11 }).map((_, i) => (
+          <line key={i} x1={170 + i * 74} y1={796} x2={170 + i * 74} y2={820} stroke={SCH.dim} strokeWidth={4} />
+        ))}
+        <path d={`M ${fillX - 20} 742 L ${fillX + 20} 742 L ${fillX} 792 Z`} fill="#FF5A4A" />
+        <text x={196} y={1030} fontFamily={FONT.ui} fontSize={40} fill="#FF5A4A">E</text>
+        <text x={862} y={1030} fontFamily={FONT.ui} fontSize={40} fill={SCH.dim}>F</text>
+      </g>
+      <g opacity={0.55 + 0.45 * Math.sin(t * 0.4)}>
+        <path d="M 540 1108 L 612 1236 L 468 1236 Z" fill="none" stroke="#FF5A4A" strokeWidth={9} strokeLinejoin="round" />
+        <text x={540} y={1214} textAnchor="middle" fontFamily={FONT.ui} fontSize={64} fill="#FF5A4A">!</text>
+      </g>
+      <text x={540} y={1360} textAnchor="middle" fontFamily={MONO} fontSize={43} fill={SCH.live} letterSpacing={2}>
+        CADANGAN GULA: HAMPIR HABIS
+      </text>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S12: the switch flips to fat
+const S12: React.FC<ShotProps> = ({ t, len }) => {
+  const p = clamp(t / len);
+  const lever = lerp(-42, 42, clamp(p / 0.35));
+  const lemakFill = 0.12 + 0.68 * (1 - Math.pow(1 - clamp((p - 0.3) / 0.7), 3));
+  const sparkT = t - Math.round(0.34 * len);
+  return (
+    <Frame cam={camV(540, 960, 1.0)}>
+      <SchematicV t={t} id="s12" />
+      <SchLabel x={215} y={520} t={t} text="GLUKOSA" size={40} color={SCH.dim} anchor="start" />
+      <rect x={215} y={548} width={650} height={58} rx={14} fill="none" stroke={SCH.dim} strokeWidth={5} />
+      <rect x={226} y={559} width={624 * 0.03} height={36} rx={8} fill={SCH.dim} />
+      <text x={892} y={592} fontFamily={MONO} fontSize={34} fill={SCH.dim}>0%</text>
+      {/* the switch box */}
+      <rect x={428} y={712} width={224} height={176} rx={18} fill="#1E3050" stroke={SCH.line} strokeWidth={5} />
+      <g transform={`translate(540 800) rotate(${lever})`}>
+        <line x1={0} y1={30} x2={0} y2={-58} stroke={SCH.line} strokeWidth={13} strokeLinecap="round" />
+        <circle cx={0} cy={-66} r={21} fill={SCH.live} stroke={SCH.line} strokeWidth={4} />
+      </g>
+      <circle cx={540} cy={800} r={15} fill={SCH.dim} />
+      <path d="M 300 660 L 300 800 L 412 800" fill="none" stroke={SCH.dim} strokeWidth={4} strokeDasharray="8 9" />
+      <path d="M 668 800 L 780 800 L 780 950" fill="none" stroke={SCH.live} strokeWidth={4} strokeDasharray="8 9" />
+      {sparkT > 0 && sparkT < 18 ? <Sparkle x={618} y={726} t={sparkT} s={1.1} /> : null}
+      <SchLabel x={215} y={986} t={t} text="LEMAK" size={40} color={SCH.live} anchor="start" />
+      <rect x={215} y={1014} width={650} height={58} rx={14} fill="none" stroke={SCH.line} strokeWidth={5} />
+      <rect x={226} y={1025} width={624 * lemakFill} height={36} rx={8} fill={SCH.live} />
+      <text x={540} y={1210} textAnchor="middle" fontFamily={MONO} fontSize={42} fill={SCH.live} letterSpacing={2}>
+        SAKLAR BAHAN BAKAR: LEMAK
+      </text>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S13: fat burns
+const S13: React.FC<ShotProps> = ({ t }) => (
+  <Frame cam={camV(540, 960, 1.0)}>
+    <SchematicV t={t} id="s13" />
+    <BodySilhouette t={t} burn />
+    <FuelBar t={t} y={1530} fill={0.78} label="BAHAN BAKAR: LEMAK" color={SCH.live} />
+  </Frame>
+);
+
+// ---------------------------------------------------------------- S14: twelve hours in
+const S14: React.FC<ShotProps> = ({ t }) => {
+  const C14 = 2 * Math.PI * 292;
+  return (
+    <Frame cam={camV(540, 960, 1.0)}>
+      <SchematicV t={t} id="s14" />
+      <g>
+        <circle cx={540} cy={712} r={292} fill="#16233A" stroke={SCH.line} strokeWidth={7} />
+        <circle cx={540} cy={712} r={292} fill="none" stroke={SCH.live} strokeWidth={15} strokeDasharray={`${C14 * 0.83} ${C14}`} transform="rotate(-90 540 712)" strokeLinecap="round" />
+        {Array.from({ length: 12 }).map((_, i) => {
+          const a = (i * Math.PI) / 6;
+          const x1 = 540 + Math.sin(a) * 252;
+          const y1 = 712 - Math.cos(a) * 252;
+          const x2 = 540 + Math.sin(a) * 276;
+          const y2 = 712 - Math.cos(a) * 276;
+          return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={SCH.dim} strokeWidth={i % 3 === 0 ? 8 : 4} />;
+        })}
+        <line x1={540} y1={712} x2={540 + Math.sin(2.36) * 158} y2={712 - Math.cos(2.36) * 158} stroke={SCH.line} strokeWidth={17} strokeLinecap="round" />
+        <line x1={540} y1={712} x2={540} y2={712 + 228} stroke={SCH.line} strokeWidth={12} strokeLinecap="round" />
+        <circle cx={540} cy={712} r={17} fill={SCH.live} />
+      </g>
+      <text x={540} y={1212} textAnchor="middle" fontFamily={MONO} fontSize={57} fill={SCH.line} letterSpacing={2}>
+        ±12 JAM TANPA MAKAN
+      </text>
+      <text x={540} y={1296} textAnchor="middle" fontFamily={MONO} fontSize={39} fill={SCH.live} letterSpacing={2}>
+        KETON 0,2–0,5 mM
+      </text>
+      <g>
+        <rect x={215} y={1408} width={650} height={26} rx={13} fill="none" stroke={SCH.dim} strokeWidth={4} />
+        <rect x={221} y={1414} width={638 * 0.889} height={14} rx={7} fill={SCH.dim} />
+        <path d="M 782 1372 L 796 1396 L 768 1396 Z" fill={SCH.live} />
+        <text x={782} y={1352} textAnchor="middle" fontFamily={MONO} fontSize={30} fill={SCH.live}>16.30</text>
+        <text x={215} y={1484} fontFamily={MONO} fontSize={29} fill={SCH.dim}>SAHUR 04.30</text>
+        <text x={865} y={1484} textAnchor="end" fontFamily={MONO} fontSize={29} fill={SCH.dim}>MAGRIB 18.00</text>
+      </g>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- the cell and its damaged parts
+const GearPart: React.FC<{ x: number; y: number; s?: number; bright?: boolean }> = ({ x, y, s = 1, bright }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`} opacity={bright ? 1 : 0.85}>
+    {Array.from({ length: 8 }).map((_, i) => (
+      <rect key={i} x={-11} y={-74} width={22} height={30} rx={5} fill={bright ? '#33507E' : '#22355A'} stroke={bright ? SCH.line : SCH.dim} strokeWidth={4} transform={`rotate(${i * 45})`} />
+    ))}
+    <circle r={52} fill={bright ? '#33507E' : '#22355A'} stroke={bright ? SCH.line : SCH.dim} strokeWidth={5} />
+    <circle r={19} fill="#141F36" stroke={bright ? SCH.line : SCH.dim} strokeWidth={4} />
+    {!bright && <path d="M -38 -30 L -8 2 L -20 26 L 12 52" fill="none" stroke="#0D1524" strokeWidth={6} />}
+  </g>
+);
+
+const SpringPart: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <path d={`M ${x - 62} ${y} l 18 -34 l 20 56 l 20 -62 l 20 50 l 18 -28`} fill="none" stroke={SCH.dim} strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+);
+
+const BatteryPart: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`} opacity={0.85}>
+    <rect x={-58} y={-34} width={116} height={68} rx={10} fill="#22355A" stroke={SCH.dim} strokeWidth={5} />
+    <rect x={58} y={-13} width={14} height={26} fill={SCH.dim} />
+    <path d="M -20 -34 L -4 0 L -18 34" fill="none" stroke="#0D1524" strokeWidth={6} />
+    <line x1={-40} y1={0} x2={-26} y2={0} stroke={SCH.dim} strokeWidth={5} />
+  </g>
+);
+
+const CellBase: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+  <g>
+    <circle cx={540} cy={930} r={445} fill="#141F36" stroke={SCH.line} strokeWidth={6} />
+    <circle cx={540} cy={930} r={410} fill="none" stroke={SCH.dim} strokeWidth={3} strokeDasharray="10 12" opacity={0.55} />
+    <circle cx={392} cy={800} r={146} fill="#1E3050" stroke={SCH.dim} strokeWidth={5} />
+    <circle cx={392} cy={800} r={56} fill="#263B5E" />
+    <g fill="#2A4066">
+      <circle cx={362} cy={772} r={10} />
+      <circle cx={424} cy={826} r={8} />
+      <circle cx={398} cy={756} r={6} />
+    </g>
+    <g transform="translate(760 640) rotate(24)" opacity={0.7}>
+      <ellipse rx={74} ry={34} fill="none" stroke={SCH.dim} strokeWidth={5} />
+      <path d="M -44 0 q 22 -16 44 0 q 22 16 44 0" fill="none" stroke={SCH.dim} strokeWidth={4} />
+    </g>
+    {children}
+  </g>
+);
+
+// ---------------------------------------------------------------- S15: inside the cell
+const S15: React.FC<ShotProps> = ({ t }) => (
+  <Frame cam={camV(540, 960, 1.0)}>
+    <SchematicV t={t} id="s15" />
+    <SchLabel x={540} y={330} t={t} text="DI DALAM SATU SEL" size={44} />
+    <CellBase>
+      <GearPart x={712} y={952} />
+      <SpringPart x={560} y={1140} />
+      <BatteryPart x={836} y={1120} />
+      <circle cx={712} cy={952} r={104} fill="none" stroke={SCH.live} strokeWidth={4} strokeDasharray="12 12" opacity={0.4 + 0.3 * Math.sin(t * 0.3)} />
+    </CellBase>
+  </Frame>
+);
+
+// ---------------------------------------------------------------- S16: the bubble wraps a damaged part
+const S16: React.FC<ShotProps> = ({ t, len }) => {
+  const p = clamp(t / len);
+  const r = 44 + 62 * (1 - Math.pow(1 - clamp(p * 1.2), 3));
+  return (
+    <Frame cam={camV(620, 950, 1.16)}>
+      <SchematicV t={t} id="s16" />
+      <CellBase>
+        <g opacity={0.45}>
+          <SpringPart x={520} y={1150} />
+          <BatteryPart x={850} y={1130} />
+        </g>
+        <GearPart x={712} y={952} />
+        <circle cx={712} cy={952} r={r} fill={SCH.live} opacity={0.1} />
+        <circle cx={712} cy={952} r={r} fill="none" stroke={SCH.live} strokeWidth={6} />
+        <circle cx={712} cy={952} r={r * 0.86} fill="none" stroke={SCH.glow} strokeWidth={3} opacity={0.7} />
+      </CellBase>
+      <line x1={712} y1={952 - r - 8} x2={712} y2={600} stroke={SCH.live} strokeWidth={3} strokeDasharray="7 8" />
+      <SchLabel x={712} y={566} t={t} text="DIBUNGKUS MEMBRAN" size={36} color={SCH.live} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S16b: recycled, back as new
+const S16b: React.FC<ShotProps> = ({ t }) => (
+  <Frame cam={camV(600, 950, 1.42)}>
+    <SchematicV t={t} id="s16b" />
+    <SchLabel x={600} y={430} t={t} text="AUTOFAGI" size={58} color={SCH.live} />
+    <text x={600} y={492} textAnchor="middle" fontFamily={MONO} fontSize={27} fill={SCH.dim}>
+      auto = diri sendiri · phagein = makan
+    </text>
+    {/* the recycling sac */}
+    <circle cx={825} cy={1005} r={138} fill="#233457" stroke={SCH.live} strokeWidth={5} />
+    <circle cx={825} cy={1005} r={104} fill="none" stroke={SCH.dim} strokeWidth={3} strokeDasharray="8 10" opacity={0.6} />
+    {/* the bubble, fused with the sac, its part dissolving */}
+    <circle cx={630} cy={920} r={106} fill={SCH.live} opacity={0.1} />
+    <circle cx={630} cy={920} r={106} fill="none" stroke={SCH.live} strokeWidth={6} />
+    <g opacity={0.45}>
+      <GearPart x={630} y={920} s={0.92} />
+    </g>
+    {/* the same part, back as new */}
+    <GearPart x={345} y={875} s={1.05} bright />
+    <path d="M 345 757 l 7 20 20 7 -20 7 -7 20 -7 -20 -20 -7 20 -7 Z" fill="#FFE27A" opacity={0.7 + 0.3 * Math.sin(t * 0.4)} />
+    <path d="M 443 947 l 5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 Z" fill="#FFE27A" opacity={0.6 + 0.3 * Math.cos(t * 0.35)} />
+    {/* recycled building blocks */}
+    <g fill={SCH.live}>
+      <rect x={500} y={1216} width={52} height={52} rx={10} opacity={0.9} />
+      <rect x={572} y={1216} width={52} height={52} rx={10} opacity={0.7} />
+      <rect x={644} y={1216} width={52} height={52} rx={10} opacity={0.5} />
+    </g>
+    <SchLabel x={598} y={1330} t={t} text="BAHAN BAKU BARU" size={30} color={SCH.dim} />
+  </Frame>
+);
+
+// ---------------------------------------------------------------- S17: the Nobel readout
+const S17: React.FC<ShotProps> = ({ t }) => (
+  <Frame cam={camV(540, 960, 1.0)}>
+    <SchematicV t={t} id="s17" />
+    <SchLabel x={540} y={298} t={t} text="AUTOFAGI" size={46} color={SCH.dim} />
+    <g transform="translate(0 68)">
+      <path d="M 486 268 L 540 268 L 540 520 L 470 520 Z" fill="#2E4A7A" />
+      <path d="M 594 268 L 540 268 L 540 520 L 610 520 Z" fill="#7A2E3A" />
+      <rect x={486} y={268} width={108} height={26} fill="#C8A165" />
+      <circle cx={540} cy={540} r={27} fill="none" stroke="#C9973F" strokeWidth={9} />
+      <circle cx={540} cy={712} r={152} fill="#D9A94F" stroke="#8A6A3E" strokeWidth={6} />
+      <circle cx={540} cy={712} r={152} fill="none" stroke="#F2CE7A" strokeWidth={26} opacity={0.35} />
+      <circle cx={540} cy={712} r={116} fill="none" stroke="#8A6A3E" strokeWidth={5} />
+      <circle cx={540} cy={712} r={44} fill="#C9973F" stroke="#8A6A3E" strokeWidth={4} />
+      {Array.from({ length: 8 }).map((_, i) => {
+        const a = (i * Math.PI) / 4 + 0.39;
+        return <line key={i} x1={540 + Math.sin(a) * 56} y1={712 - Math.cos(a) * 56} x2={540 + Math.sin(a) * 96} y2={712 - Math.cos(a) * 96} stroke="#8A6A3E" strokeWidth={7} strokeLinecap="round" />;
+      })}
+      {([[330, 580], [756, 620], [648, 906]] as [number, number][]).map(([x, y], i) => (
+        <path key={i} d={`M ${x} ${y - 26} l 6 20 20 6 -20 6 -6 20 -6 -20 -20 -6 20 -6 Z`} fill="#FFE27A" opacity={0.55 + 0.3 * Math.sin(t * 0.35 + i * 2)} />
+      ))}
+    </g>
+    <text x={540} y={1096} textAnchor="middle" fontFamily={MONO} fontSize={53} fill={SCH.line} letterSpacing={2}>
+      NOBEL KEDOKTERAN 2016
+    </text>
+    <text x={540} y={1178} textAnchor="middle" fontFamily={MONO} fontSize={38} fill={SCH.glow} letterSpacing={3}>
+      YOSHINORI OHSUMI
+    </text>
+    <text x={540} y={1252} textAnchor="middle" fontFamily={MONO} fontSize={29} fill={SCH.dim}>
+      PENEMU MEKANISME AUTOFAGI
+    </text>
+  </Frame>
+);
+
+// ---------------------------------------------------------------- S18: maghrib, everyone at the table
+const S18: React.FC<ShotProps> = ({ t }) => {
+  const utama = seatedAt(330, { yaw: 0.35, ...faceAt(t, [[0, 'happy']]) });
+  const teman = seatedAt(562, { yaw: -0.2, scale: 1.42, ...faceAt(t, [[0, 'happy']]), armR: { a: 34, b: -64 } });
+  const nisa = seatedAt(786, { facing: -1, yaw: 0.4, scale: 1.4, ...faceAt(t, [[0, 'happy']]), armL: { a: 60, b: -42 }, armR: { a: 60, b: -42 } });
+  return (
+    <Frame cam={camV(540, 1050, 1.14)}>
+      <DiningRoomV t={t} id="s18" mode="maghrib" />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <Tokoh pose={teman} look={TEMAN} />
+      <Tokoh pose={nisa} look={NISA} />
+      <TableFrontV />
+      <TableFood t={t} mode="maghrib" />
+      <Dust t={t} seed={11} x0={-100} y0={150} w={1300} h={1500} n={26} o={0.5} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S19: a hand takes a kurma
+const S19: React.FC<ShotProps> = ({ t }) => {
+  const lift = settle(t, 6, 14) * 16;
+  return (
+    <Frame cam={camV(560, 990, 1.8)}>
+      <rect x={-700} y={-500} width={2500} height={2500} fill="#7A5747" />
+      {[-200, 60, 320, 580, 840].map((y) => (
+        <line key={y} x1={-700} y1={y + 500} x2={1800} y2={y + 500} stroke="#5B4038" strokeWidth={6} opacity={0.6} />
+      ))}
+      <ellipse cx={520} cy={990} rx={580} ry={340} fill="#FFC978" opacity={0.15} />
+      <g transform="translate(480 1040)">
+        <ellipse rx={300} ry={98} fill="#DAD2BE" />
+        <ellipse rx={252} ry={80} fill="#FBF7EA" />
+        {([[-120, -16], [-52, -30], [20, -34], [92, -20], [140, 4], [-88, 12], [-16, 2], [58, 14], [4, -64]] as [number, number][]).map(([x, y], i) => (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${i * 41 - 70})`}>
+            <ellipse rx={34} ry={20} fill="#7A4A26" />
+            <ellipse cx={-8} cy={-6} rx={13} ry={6} fill="#A9743F" />
+          </g>
+        ))}
+      </g>
+      <WaterGlass x={795} y={1085} s={1.5} />
+      <g transform={`translate(0 ${-lift})`}>
+        <KokoArm x={425} y={905} rot={32} len={720} />
+        <g transform="translate(455 948) rotate(28)">
+          <ellipse rx={30} ry={18} fill="#7A4A26" />
+          <ellipse cx={-7} cy={-5} rx={11} ry={5.5} fill="#A9743F" />
+        </g>
+      </g>
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S20: the first bite
+const S20: React.FC<ShotProps> = ({ t }) => {
+  const utama = seatedAt(430, { yaw: 0.3, headTilt: -3, ...faceAt(t, [[0, 'happy']]), blink: 0.92, armR: { a: 118, b: -64 } });
+  const j = joints(utama);
+  const hand = toWorld(utama, j.armR.end);
+  const teman = seatedAt(772, { yaw: -0.3, scale: 1.42, ...faceAt(t, [[0, 'happy']]) });
+  return (
+    <Frame cam={camV(450, 1030, 1.5)}>
+      <DiningRoomV t={t} id="s20" mode="maghrib" />
+      <Tokoh pose={teman} look={TEMAN} />
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+      <g transform={`translate(${hand.x} ${hand.y}) rotate(24)`}>
+        <ellipse rx={26} ry={16} fill="#7A4A26" />
+        <ellipse cx={-6} cy={-5} rx={10} ry={5} fill="#A9743F" />
+      </g>
+      <TableFrontV />
+      <TableFood t={t} mode="maghrib" />
+      <path d="M 308 936 l 6 19 19 6 -19 6 -6 19 -6 -19 -19 -6 19 -6 Z" fill="#FFE27A" opacity={0.6 + 0.3 * Math.sin(t * 0.4)} />
+    </Frame>
+  );
+};
+
+// ---------------------------------------------------------------- S21: the calendar — Senin and Kamis
+const S21: React.FC<ShotProps> = ({ t }) => {
+  const utama: Pose = {
+    ...basePose,
+    x: 348,
+    y: 1297,
+    scale: 1.45,
+    yaw: 0.12,
+    ...faceAt(t, [[0, 'happy']]),
+    armR: { a: 76, b: -10 },
+    handR: 'point',
+    armL: { a: 12, b: -10 },
+  };
+  const circled: Record<string, string> = { '0,0': 'SENIN', '0,3': 'KAMIS' };
+  return (
+    <Frame cam={camV(540, 990, 1.1)}>
+      <rect x={-700} y={-500} width={2500} height={2060} fill="#3A2A33" />
+      <rect x={-700} y={1560} width={2500} height={900} fill="#2E2228" />
+      <line x1={-700} y1={1560} x2={1800} y2={1560} stroke="#1D1420" strokeWidth={8} />
+      <g transform="translate(175 325)">
+        <rect x={-70} y={-52} width={140} height={104} rx={6} fill="#31473C" stroke="#241A20" strokeWidth={8} />
+        <path d="M -70 22 L -24 -14 L 8 8 L 34 -20 L 70 16 L 70 52 L -70 52 Z" fill="#47685A" />
+      </g>
+      {/* the wall calendar */}
+      <g transform="translate(762 596)">
+        <rect x={-196} y={-236} width={392} height={472} rx={14} fill="#EFE9DA" stroke="#241A20" strokeWidth={8} />
+        <rect x={-196} y={-236} width={392} height={62} fill="#C65F2E" />
+        {[-90, 0, 90].map((x) => (
+          <circle key={x} cx={x} cy={-205} r={9} fill="#EFE9DA" />
+        ))}
+        {['S', 'S', 'R', 'K', 'J', 'S', 'M'].map((d, j) => (
+          <text key={j} x={-164 + j * 54.5 + 23} y={-128} textAnchor="middle" fontFamily={FONT.ui} fontSize={25} fill="#8A7A66">
+            {d}
+          </text>
+        ))}
+        {Array.from({ length: 5 }).map((_, i) =>
+          Array.from({ length: 7 }).map((_, j) => {
+            const cx = -164 + j * 54.5;
+            const cy = -104 + i * 62;
+            const hit = circled[`${i},${j}`];
+            return (
+              <g key={`${i}-${j}`}>
+                <rect x={cx} y={cy} width={47} height={54} rx={7} fill={hit ? '#FFE3C2' : '#FFFFFF'} stroke="#D8CFB8" strokeWidth={2.5} />
+                <circle cx={cx + 23} cy={cy + 27} r={7} fill="#C9BBA0" opacity={0.8} />
+                {hit && <ellipse cx={cx + 23} cy={cy + 27} rx={31} ry={35} fill="none" stroke="#FF8A3D" strokeWidth={7} />}
+              </g>
+            );
+          }),
+        )}
+        {Object.entries(circled).map(([k, label]) => {
+          const [i, j] = k.split(',').map(Number);
+          return (
+            <text key={k} x={-164 + j * 54.5 + 23} y={282} textAnchor="middle" fontFamily={FONT.ui} fontSize={31} fill="#FF8A3D" letterSpacing={2}>
+              {label}
+            </text>
+          );
+        })}
+      </g>
+      <Tokoh pose={utama} look={UTAMA_PUTIH} />
+    </Frame>
+  );
+};
+
+export const shots: Record<string, React.FC<ShotProps>> = {
+  S1, S2, S2b, S3, S4, S5, S6, S7, S8, S8b, S9, S9b, S10, S11, S12, S13, S14, S15, S16, S16b, S17, S18, S19, S20, S21,
+};

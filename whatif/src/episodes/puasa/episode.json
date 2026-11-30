@@ -1,0 +1,701 @@
+{
+ "cast": [
+  "utamaPutih",
+  "teman",
+  "nisa"
+ ],
+ "edit": [
+  {
+   "at": "f:0",
+   "look": "hari",
+   "shot": "S1"
+  },
+  {
+   "at": "Nasi",
+   "look": "hari",
+   "shot": "S2"
+  },
+  {
+   "shot": "S2b",
+   "at": "segelas",
+   "look": "hari"
+  },
+  {
+   "at": "Temanmu",
+   "look": "hari",
+   "shot": "S3"
+  },
+  {
+   "at": "Apa",
+   "shot": "S4"
+  },
+  {
+   "at": "Pagi",
+   "look": "hari",
+   "shot": "S5"
+  },
+  {
+   "at": "Bahan",
+   "shot": "S6"
+  },
+  {
+   "at": "Siang",
+   "look": "hari",
+   "shot": "S7"
+  },
+  {
+   "at": "Di",
+   "look": "hari",
+   "shot": "S8"
+  },
+  {
+   "at": "makan",
+   "look": "hari",
+   "shot": "S8b"
+  },
+  {
+   "at": "Kamu",
+   "look": "hari",
+   "shot": "S9"
+  },
+  {
+   "at": "Kamu",
+   "look": "hari",
+   "shot": "S9b"
+  },
+  {
+   "at": "Sore",
+   "look": "hari",
+   "shot": "S10"
+  },
+  {
+   "at": "Cadangan",
+   "shot": "S11"
+  },
+  {
+   "at": "Lalu",
+   "shot": "S12"
+  },
+  {
+   "at": "Lemak",
+   "shot": "S13"
+  },
+  {
+   "at": "Dua",
+   "shot": "S14"
+  },
+  {
+   "at": "Sel",
+   "shot": "S15"
+  },
+  {
+   "at": "Bagian",
+   "shot": "S16"
+  },
+  {
+   "at": "lalu",
+   "shot": "S16b"
+  },
+  {
+   "at": "Penemunya",
+   "shot": "S17"
+  },
+  {
+   "at": "Akhirnya",
+   "look": "hari",
+   "shot": "S18"
+  },
+  {
+   "at": "Kurma",
+   "look": "hari",
+   "shot": "S19"
+  },
+  {
+   "at": "Nikmatnya",
+   "look": "hari",
+   "shot": "S20"
+  },
+  {
+   "at": "Jadi",
+   "look": "hari",
+   "shot": "S21"
+  }
+ ],
+ "fx": [
+  {
+   "at": "S4",
+   "color": "#FFF3DC",
+   "kind": "flash"
+  },
+  {
+   "amp": 5,
+   "at": "berbunyi",
+   "kind": "shake",
+   "len": 8
+  },
+  {
+   "at": "S12",
+   "color": "#FFE27A",
+   "kind": "flash"
+  },
+  {
+   "at": "S18",
+   "color": "#FFD9A0",
+   "kind": "flash"
+  }
+ ],
+ "gaps": {
+  "comma": 0.16,
+  "pairs": {
+   "bakarnya|Lemak": 0.22,
+   "bertahan|Sore": 0.3,
+   "biasa|Jadi": 0.4,
+   "habis|Lalu": 0.3,
+   "lahap|Kamu": 0.2,
+   "makan|Sel": 0.28,
+   "meja|Apa": 0.45,
+   "nyata|Akhirnya": 0.42,
+   "puasa|Pagi": 0.42,
+   "putih|Temanmu": 0.2,
+   "tenaga|Dua": 0.5,
+   "tiba|Kurma": 0.3,
+   "ulang|Penemunya": 0.3
+  },
+  "question": 0.36,
+  "sentence": 0.24,
+  "word": 0.1
+ },
+ "id": "Puasa",
+ "science": [
+  {
+   "claim": "Setelah sekitar dua belas jam tanpa makan, cadangan gula (glikogen) di hati menipis dan tubuh berganti bahan bakar: dari glukosa ke lemak, yang dipecah hati menjadi keton.",
+   "source": "de Cabo R, Mattson MP. Effects of Intermittent Fasting on Health, Aging, and Disease. N Engl J Med 2019;381(26):2541-2551 (DOI 10.1056/NEJMra1905136)",
+   "working": "Tinjauan NEJM 2019: pada manusia, kadar keton darah mulai naik dalam 8-12 jam sejak mulai berpuasa (mencapai 0,2-0,5 mM dan bertahan sampai 24 jam) ketika simpanan glikogen hati habis; peralihan dari glukosa asal hati ke keton asal lemak jaringan adiposa inilah yang disebut 'metabolic switch' (saklar metabolik). Angka yang diucapkan: 'dua belas jam'. Angka di layar skematik: '±12 JAM' dan 'KETON 0,2-0,5 mM'."
+  },
+  {
+   "claim": "Saat berpuasa, sel membersihkan dirinya lewat autofagi: bagian sel yang rusak dibungkus membran (autofagosom), dikirim ke lisosom, diurai dan didaur ulang. Penemu mekanismenya, Yoshinori Ohsumi, meraih Hadiah Nobel Kedokteran 2016.",
+   "source": "Nobel Prize press release, nobelprize.org (2016-10-03): the 2016 Nobel Prize in Physiology or Medicine to Yoshinori Ohsumi 'for his discoveries of mechanisms for autophagy'",
+   "working": "Autofagi dari bahasa Yunani auto- (diri) + phagein (makan): 'makan diri sendiri'. Ohsumi memakai ragi roti pada awal 1990-an, menemukan gen-gen penting autofagi (15 gen, 1993) dan menjelaskan mekanismenya; mesin yang sama bekerja di sel manusia. Angka yang diucapkan: 'Hadiah Nobel kedokteran' (tahunnya tampil di layar: 2016)."
+  }
+ ],
+ "script": [
+  {
+   "beat": "1 cold open, sahur: he wakes in the dark and eats before dawn",
+   "text": "Masih gelap. Kamu bangun untuk sahur."
+  },
+  {
+   "beat": "1 cold open: the fuel he loads (plate insert)",
+   "text": "Nasi, telur, dan segelas air putih."
+  },
+  {
+   "beat": "1 cold open, comic: the friend is still half asleep at the table",
+   "text": "Temanmu masih mengantuk di meja."
+  },
+  {
+   "beat": "2 the premise (title card)",
+   "text": "Apa yang terjadi di tubuhmu saat puasa?"
+  },
+  {
+   "beat": "3 the day, morning: still fresh",
+   "text": "Pagi hari, badanmu masih segar."
+  },
+  {
+   "beat": "3 the day, morning: the fuel is still sugar from sahur",
+   "text": "Bahan bakarmu masih gula dari sahur."
+  },
+  {
+   "beat": "3 the day, midday: the stomach speaks up (rumble 1)",
+   "text": "Siang hari, perutmu mulai berbunyi."
+  },
+  {
+   "beat": "3 the day, midday temptation: the friend eats at the warteg",
+   "text": "Di warteg, temanmu makan dengan lahap."
+  },
+  {
+   "beat": "3 the day: he holds on",
+   "text": "Kamu menelan ludah. Kamu bertahan."
+  },
+  {
+   "beat": "4 the dip begins: afternoon, energy fading",
+   "text": "Sore hari, tenagamu mulai turun."
+  },
+  {
+   "beat": "4 the dip: the sugar store is nearly empty",
+   "text": "Cadangan gulamu hampir habis."
+  },
+  {
+   "beat": "4 the switch: the body changes fuel",
+   "text": "Lalu tubuhmu mengganti bahan bakarnya."
+  },
+  {
+   "beat": "4 the switch: fat becomes the fuel",
+   "text": "Lemak mulai dibakar jadi tenaga."
+  },
+  {
+   "beat": "4 the turn, setup: twelve hours in",
+   "text": "Dua belas jam tanpa makan,"
+  },
+  {
+   "beat": "4 the turn: the cells start cleaning house",
+   "text": "Sel tubuhmu mulai bersih-bersih."
+  },
+  {
+   "beat": "4 the turn, the fact's picture: damaged parts wrapped and recycled (autophagy)",
+   "text": "Bagian yang rusak dibungkus, lalu didaur ulang."
+  },
+  {
+   "beat": "4 the turn, one real fact: the discoverer won the Nobel Prize. That's real.",
+   "text": "Penemunya meraih Hadiah Nobel kedokteran. Itu nyata."
+  },
+  {
+   "beat": "5-7 folded: maghrib arrives",
+   "text": "Akhirnya, magrib tiba."
+  },
+  {
+   "beat": "5-7 folded: breaking the fast, dates and water",
+   "text": "Kurma dan air putih. Nikmatnya luar biasa."
+  },
+  {
+   "beat": "5-7 folded into a question: try the Monday-Thursday fast?",
+   "text": "Jadi, besok berani coba puasa Senin Kamis?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "key": 26,
+   "note": "pre-dawn dark-blue dining room; Utama comes to the table, one warm lamp",
+   "set": "sahur room (vertical)",
+   "size": "wide"
+  },
+  {
+   "id": "S2",
+   "key": 24,
+   "note": "the plate: rice, a fried egg, a glass of water; his hand spoons the rice",
+   "set": "sahur table (vertical)",
+   "size": "macro insert"
+  },
+  {
+   "id": "S2b",
+   "size": "macro insert",
+   "set": "sahur table (vertical)",
+   "key": 20,
+   "note": "a glass of water big in frame, the plate's edge soft behind; his hand lifts the glass"
+  },
+  {
+   "id": "S3",
+   "key": 30,
+   "note": "Utama eats calmly; Teman nods off at the table beside him",
+   "set": "sahur table (vertical)",
+   "size": "medium"
+  },
+  {
+   "id": "S4",
+   "key": 40,
+   "note": "the stacked title over the house, sky lightening, Utama small below",
+   "set": "house at dawn (vertical)",
+   "size": "title, wide"
+  },
+  {
+   "id": "S5",
+   "key": 30,
+   "note": "Utama walks fresh along the street, sun rising, long soft light",
+   "set": "morning street (vertical)",
+   "size": "wide"
+  },
+  {
+   "id": "S6",
+   "key": 34,
+   "note": "a body silhouette with a GLUKOSA fuel gauge, still nearly full",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S7",
+   "key": 30,
+   "note": "Utama stops mid-walk; rumble waves at his belly, oops face",
+   "set": "midday street (vertical)",
+   "size": "medium"
+  },
+  {
+   "id": "S8",
+   "key": 30,
+   "note": "the food stall at noon; Teman sits eating, steam over the dishes",
+   "set": "warteg stall (vertical)",
+   "size": "wide"
+  },
+  {
+   "id": "S8b",
+   "key": 22,
+   "note": "Teman's heaped plate close: rice, rendang, sambal; his hand scoops",
+   "set": "warteg counter (vertical)",
+   "size": "macro insert"
+  },
+  {
+   "id": "S9",
+   "key": 26,
+   "note": "Utama's face big: he stares at the food and gulps",
+   "set": "warteg stall (vertical)",
+   "size": "close-up"
+  },
+  {
+   "id": "S9b",
+   "key": 24,
+   "note": "Utama turns away, chin up, hands folded: he holds on",
+   "set": "warteg stall (vertical)",
+   "size": "medium"
+  },
+  {
+   "id": "S10",
+   "key": 32,
+   "note": "Utama walks slowly home, shoulders down, tired, low warm sun",
+   "set": "afternoon street (vertical)",
+   "size": "medium wide"
+  },
+  {
+   "id": "S11",
+   "key": 30,
+   "note": "the fuel gauge macro: the GLUKOSA bar nearly empty, needle in the red",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S12",
+   "key": 30,
+   "note": "the switch: GLUKOSA empty, a lever flips, the LEMAK bar fills up",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S13",
+   "key": 34,
+   "note": "the body silhouette again: fat stores glow orange as they burn into energy",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S14",
+   "key": 36,
+   "note": "a big clock and the typed readout: 12 JAM TANPA MAKAN, the day bar under it",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S15",
+   "key": 34,
+   "note": "inside a cell: the nucleus, worn cracked parts scattered around",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S16",
+   "key": 30,
+   "note": "a membrane bubble grows around one damaged part inside the cell",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S16b",
+   "key": 30,
+   "note": "the bubble fuses with the recycling sac; the part comes back new, sparkles",
+   "set": "schematic (vertical)",
+   "size": "schematic macro"
+  },
+  {
+   "id": "S17",
+   "key": 40,
+   "note": "the readout: NOBEL KEDOKTERAN 2016, a medal on its ribbon, the name under it",
+   "set": "schematic (vertical)",
+   "size": "schematic"
+  },
+  {
+   "id": "S18",
+   "key": 34,
+   "note": "the dining room at dusk, warm; Utama, Teman and Nisa at the table, kurma and water ready",
+   "set": "maghrib table (vertical)",
+   "size": "wide"
+  },
+  {
+   "id": "S19",
+   "key": 24,
+   "note": "a hand takes a kurma from the small plate; a glass of water beside it",
+   "set": "maghrib table (vertical)",
+   "size": "macro insert"
+  },
+  {
+   "id": "S20",
+   "key": 28,
+   "note": "Utama bites the kurma, eyes closed, pure relief",
+   "set": "maghrib table (vertical)",
+   "size": "medium"
+  },
+  {
+   "id": "S21",
+   "key": 34,
+   "note": "Utama by the wall calendar: Senin and Kamis circled; he looks at us",
+   "set": "maghrib room (vertical)",
+   "size": "medium wide"
+  }
+ ],
+ "slug": "puasa",
+ "sound": {
+  "clips": {
+   "clink": [
+    "a ceramic coffee mug knocked by a hand on a wooden desk, short clink and scrape",
+    0.7
+   ],
+   "cookie_crunch": [
+    "one crunchy bite into a chocolate chip cookie, close up",
+    0.6
+   ],
+   "counter_tick": [
+    "a fast mechanical counter ticking up rapidly, digits rolling over, getting faster",
+    1.6
+   ],
+   "ding": [
+    "a correct answer ding, bright bell chime",
+    0.8
+   ],
+   "drone_hit": [
+    "a dark ominous low drone hit, deep cinematic horror sting",
+    2.6
+   ],
+   "gulp": [
+    "a nervous cartoon gulp, short",
+    0.5
+   ],
+   "music": [
+    "playful quirky cartoon background music, pizzicato strings, glockenspiel and soft bass, light and curious, 110 bpm, no vocals",
+    17.0
+   ],
+   "pop": [
+    "a cartoon speech bubble pop, short and bright",
+    0.5
+   ],
+   "power_down": [
+    "a whole city losing power, a deep electrical power-down whine dropping in pitch into silence",
+    2.5
+   ],
+   "roof_wind": [
+    "a gentle evening breeze on a city rooftop, distant traffic",
+    7.0
+   ],
+   "room_tone": [
+    "quiet indoor room tone in the evening, faint distant city hum, no voices",
+    12.5
+   ],
+   "select_draw": [
+    "a quick digital selection sound, a soft rising electronic shimmer as a box is drawn on screen, short",
+    0.6
+   ],
+   "sparkle": [
+    "a short bright magical sparkle twinkle, cartoon",
+    0.8
+   ],
+   "step": [
+    "a single sneaker footstep on a wooden stair, close",
+    0.5
+   ],
+   "switch_off": [
+    "a heavy electrical breaker switching off with a dull clunk",
+    0.5
+   ],
+   "title_boom": [
+    "a cinematic whoosh rising into a deep boom impact",
+    1.6
+   ]
+  },
+  "events": [
+   [
+    "f:0",
+    "room_tone",
+    0.12,
+    "onset",
+    "Apa"
+   ],
+   [
+    "S2+8",
+    "clink",
+    0.24
+   ],
+   [
+    "putih+9",
+    "gulp",
+    0.22
+   ],
+   [
+    "S4",
+    "title_boom",
+    0.48,
+    "peak"
+   ],
+   [
+    "S4+10",
+    "sparkle",
+    0.25
+   ],
+   [
+    "S5",
+    "roof_wind",
+    0.13,
+    "onset",
+    "Bahan"
+   ],
+   [
+    "S5+5",
+    "step",
+    0.3
+   ],
+   [
+    "S5+17",
+    "step",
+    0.27
+   ],
+   [
+    "Siang",
+    "roof_wind",
+    0.12,
+    "onset",
+    "Sore"
+   ],
+   [
+    "berbunyi+7",
+    "gulp",
+    0.3
+   ],
+   [
+    "S8+12",
+    "clink",
+    0.3
+   ],
+   [
+    "lahap+2",
+    "cookie_crunch",
+    0.4
+   ],
+   [
+    "ludah+6",
+    "gulp",
+    0.32
+   ],
+   [
+    "S10+6",
+    "step",
+    0.24
+   ],
+   [
+    "S10+20",
+    "step",
+    0.2
+   ],
+   [
+    "turun+2",
+    "power_down",
+    0.1,
+    "onset",
+    "S11"
+   ],
+   [
+    "S12+2",
+    "switch_off",
+    0.24
+   ],
+   [
+    "S12+7",
+    "select_draw",
+    0.32
+   ],
+   [
+    "dibakar+3",
+    "sparkle",
+    0.24
+   ],
+   [
+    "S15",
+    "drone_hit",
+    0.16
+   ],
+   [
+    "S14+6",
+    "counter_tick",
+    0.09,
+    "onset",
+    "S14+46"
+   ],
+   [
+    "S15+10",
+    "select_draw",
+    0.28
+   ],
+   [
+    "dibungkus+7",
+    "pop",
+    0.34
+   ],
+   [
+    "ulang+2",
+    "sparkle",
+    0.32
+   ],
+   [
+    "nyata+13",
+    "ding",
+    0.42
+   ],
+   [
+    "nyata+20",
+    "sparkle",
+    0.28
+   ],
+   [
+    "S18",
+    "room_tone",
+    0.12,
+    "onset",
+    "Jadi"
+   ],
+   [
+    "Jadi",
+    "room_tone",
+    0.1
+   ],
+   [
+    "Kurma+5",
+    "clink",
+    0.28
+   ],
+   [
+    "S19+12",
+    "pop",
+    0.3
+   ],
+   [
+    "Nikmatnya+3",
+    "cookie_crunch",
+    0.42
+   ],
+   [
+    "biasa+2",
+    "sparkle",
+    0.26
+   ]
+  ],
+  "levels": {
+   "music_lu": -9.5,
+   "sfx_lu": 0.5
+  },
+  "music": {
+   "clip": "music",
+   "until": "S14"
+  }
+ },
+ "tail": 1.2,
+ "title": [
+  "APA YANG TERJADI",
+  "DI TUBUHMU SAAT PUASA?"
+ ],
+ "topic": "What happens inside your body when you fast? (Indonesian, vertical 9:16 for YouTube Shorts)",
+ "voice": {
+  "note": "Muse TTS Enthused Chalkboard (avocado_v2:vg_id_m28), language id, via tools/voice_muse.py; no ElevenLabs"
+ }
+}

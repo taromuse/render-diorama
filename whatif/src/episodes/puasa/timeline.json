@@ -1,0 +1,481 @@
+{
+ "slug": "puasa",
+ "title": "APA YANG TERJADI DI TUBUHMU SAAT PUASA?",
+ "fps": 30,
+ "total": 1535,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 70,
+   "t0": 0,
+   "t1": 70,
+   "line": "Masih gelap. Kamu bangun untuk sahur.",
+   "look": "hari"
+  },
+  {
+   "shot": "S2",
+   "a": 70,
+   "b": 117,
+   "t0": 0,
+   "t1": 47,
+   "line": "Nasi, telur, dan",
+   "look": "hari"
+  },
+  {
+   "shot": "S2b",
+   "a": 117,
+   "b": 156,
+   "t0": 0,
+   "t1": 39,
+   "line": "segelas air putih.",
+   "look": "hari"
+  },
+  {
+   "shot": "S3",
+   "a": 156,
+   "b": 226,
+   "t0": 0,
+   "t1": 70,
+   "line": "Temanmu masih mengantuk di meja.",
+   "look": "hari"
+  },
+  {
+   "shot": "S4",
+   "a": 226,
+   "b": 305,
+   "t0": 0,
+   "t1": 79,
+   "line": "Apa yang terjadi di tubuhmu saat puasa?"
+  },
+  {
+   "shot": "S5",
+   "a": 305,
+   "b": 374,
+   "t0": 0,
+   "t1": 69,
+   "line": "Pagi hari, badanmu masih segar.",
+   "look": "hari"
+  },
+  {
+   "shot": "S6",
+   "a": 374,
+   "b": 442,
+   "t0": 0,
+   "t1": 68,
+   "line": "Bahan bakarmu masih gula dari sahur."
+  },
+  {
+   "shot": "S7",
+   "a": 442,
+   "b": 517,
+   "t0": 0,
+   "t1": 75,
+   "line": "Siang hari, perutmu mulai berbunyi.",
+   "look": "hari"
+  },
+  {
+   "shot": "S8",
+   "a": 517,
+   "b": 554,
+   "t0": 0,
+   "t1": 37,
+   "line": "Di warteg, temanmu",
+   "look": "hari"
+  },
+  {
+   "shot": "S8b",
+   "a": 554,
+   "b": 589,
+   "t0": 0,
+   "t1": 35,
+   "line": "makan dengan lahap.",
+   "look": "hari"
+  },
+  {
+   "shot": "S9",
+   "a": 589,
+   "b": 632,
+   "t0": 0,
+   "t1": 43,
+   "line": "Kamu menelan ludah.",
+   "look": "hari"
+  },
+  {
+   "shot": "S9b",
+   "a": 632,
+   "b": 666,
+   "t0": 0,
+   "t1": 34,
+   "line": "Kamu bertahan.",
+   "look": "hari"
+  },
+  {
+   "shot": "S10",
+   "a": 666,
+   "b": 735,
+   "t0": 0,
+   "t1": 69,
+   "line": "Sore hari, tenagamu mulai turun.",
+   "look": "hari"
+  },
+  {
+   "shot": "S11",
+   "a": 735,
+   "b": 797,
+   "t0": 0,
+   "t1": 62,
+   "line": "Cadangan gulamu hampir habis."
+  },
+  {
+   "shot": "S12",
+   "a": 797,
+   "b": 872,
+   "t0": 0,
+   "t1": 75,
+   "line": "Lalu tubuhmu mengganti bahan bakarnya."
+  },
+  {
+   "shot": "S13",
+   "a": 872,
+   "b": 952,
+   "t0": 0,
+   "t1": 80,
+   "line": "Lemak mulai dibakar jadi tenaga."
+  },
+  {
+   "shot": "S14",
+   "a": 952,
+   "b": 1007,
+   "t0": 0,
+   "t1": 55,
+   "line": "Dua belas jam tanpa makan,"
+  },
+  {
+   "shot": "S15",
+   "a": 1007,
+   "b": 1066,
+   "t0": 0,
+   "t1": 59,
+   "line": "Sel tubuhmu mulai bersih- bersih."
+  },
+  {
+   "shot": "S16",
+   "a": 1066,
+   "b": 1121,
+   "t0": 0,
+   "t1": 55,
+   "line": "Bagian yang rusak dibungkus,"
+  },
+  {
+   "shot": "S16b",
+   "a": 1121,
+   "b": 1162,
+   "t0": 0,
+   "t1": 41,
+   "line": "lalu didaur ulang."
+  },
+  {
+   "shot": "S17",
+   "a": 1162,
+   "b": 1271,
+   "t0": 0,
+   "t1": 109,
+   "line": "Penemunya meraih Hadiah Nobel kedokteran. Itu nyata."
+  },
+  {
+   "shot": "S18",
+   "a": 1271,
+   "b": 1333,
+   "t0": 0,
+   "t1": 62,
+   "line": "Akhirnya, magrib tiba.",
+   "look": "hari"
+  },
+  {
+   "shot": "S19",
+   "a": 1333,
+   "b": 1388,
+   "t0": 0,
+   "t1": 55,
+   "line": "Kurma dan air putih.",
+   "look": "hari"
+  },
+  {
+   "shot": "S20",
+   "a": 1388,
+   "b": 1421,
+   "t0": 0,
+   "t1": 33,
+   "line": "Nikmatnya luar biasa.",
+   "look": "hari"
+  },
+  {
+   "shot": "S21",
+   "a": 1421,
+   "b": 1535,
+   "t0": 0,
+   "t1": 114,
+   "line": "Jadi, besok berani coba puasa Senin Kamis?",
+   "look": "hari"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 26,
+   "len": 70,
+   "first": 0,
+   "line": "Masih gelap. Kamu bangun untuk sahur.",
+   "note": "pre-dawn dark-blue dining room; Utama comes to the table, one warm lamp"
+  },
+  {
+   "id": "S2",
+   "size": "macro insert",
+   "key": 24,
+   "len": 47,
+   "first": 70,
+   "line": "Nasi, telur, dan",
+   "note": "the plate: rice, a fried egg, a glass of water; his hand spoons the rice"
+  },
+  {
+   "id": "S2b",
+   "size": "macro insert",
+   "key": 20,
+   "len": 39,
+   "first": 117,
+   "line": "segelas air putih.",
+   "note": "a glass of water big in frame, the plate's edge soft behind; his hand lifts the glass"
+  },
+  {
+   "id": "S3",
+   "size": "medium",
+   "key": 30,
+   "len": 70,
+   "first": 156,
+   "line": "Temanmu masih mengantuk di meja.",
+   "note": "Utama eats calmly; Teman nods off at the table beside him"
+  },
+  {
+   "id": "S4",
+   "size": "title, wide",
+   "key": 40,
+   "len": 79,
+   "first": 226,
+   "line": "Apa yang terjadi di tubuhmu saat puasa?",
+   "note": "the stacked title over the house, sky lightening, Utama small below"
+  },
+  {
+   "id": "S5",
+   "size": "wide",
+   "key": 30,
+   "len": 69,
+   "first": 305,
+   "line": "Pagi hari, badanmu masih segar.",
+   "note": "Utama walks fresh along the street, sun rising, long soft light"
+  },
+  {
+   "id": "S6",
+   "size": "schematic",
+   "key": 34,
+   "len": 68,
+   "first": 374,
+   "line": "Bahan bakarmu masih gula dari sahur.",
+   "note": "a body silhouette with a GLUKOSA fuel gauge, still nearly full"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 30,
+   "len": 75,
+   "first": 442,
+   "line": "Siang hari, perutmu mulai berbunyi.",
+   "note": "Utama stops mid-walk; rumble waves at his belly, oops face"
+  },
+  {
+   "id": "S8",
+   "size": "wide",
+   "key": 30,
+   "len": 37,
+   "first": 517,
+   "line": "Di warteg, temanmu",
+   "note": "the food stall at noon; Teman sits eating, steam over the dishes"
+  },
+  {
+   "id": "S8b",
+   "size": "macro insert",
+   "key": 22,
+   "len": 35,
+   "first": 554,
+   "line": "makan dengan lahap.",
+   "note": "Teman's heaped plate close: rice, rendang, sambal; his hand scoops"
+  },
+  {
+   "id": "S9",
+   "size": "close-up",
+   "key": 26,
+   "len": 43,
+   "first": 589,
+   "line": "Kamu menelan ludah.",
+   "note": "Utama's face big: he stares at the food and gulps"
+  },
+  {
+   "id": "S9b",
+   "size": "medium",
+   "key": 24,
+   "len": 34,
+   "first": 632,
+   "line": "Kamu bertahan.",
+   "note": "Utama turns away, chin up, hands folded: he holds on"
+  },
+  {
+   "id": "S10",
+   "size": "medium wide",
+   "key": 32,
+   "len": 69,
+   "first": 666,
+   "line": "Sore hari, tenagamu mulai turun.",
+   "note": "Utama walks slowly home, shoulders down, tired, low warm sun"
+  },
+  {
+   "id": "S11",
+   "size": "schematic",
+   "key": 30,
+   "len": 62,
+   "first": 735,
+   "line": "Cadangan gulamu hampir habis.",
+   "note": "the fuel gauge macro: the GLUKOSA bar nearly empty, needle in the red"
+  },
+  {
+   "id": "S12",
+   "size": "schematic",
+   "key": 30,
+   "len": 75,
+   "first": 797,
+   "line": "Lalu tubuhmu mengganti bahan bakarnya.",
+   "note": "the switch: GLUKOSA empty, a lever flips, the LEMAK bar fills up"
+  },
+  {
+   "id": "S13",
+   "size": "schematic",
+   "key": 34,
+   "len": 80,
+   "first": 872,
+   "line": "Lemak mulai dibakar jadi tenaga.",
+   "note": "the body silhouette again: fat stores glow orange as they burn into energy"
+  },
+  {
+   "id": "S14",
+   "size": "schematic",
+   "key": 36,
+   "len": 55,
+   "first": 952,
+   "line": "Dua belas jam tanpa makan,",
+   "note": "a big clock and the typed readout: 12 JAM TANPA MAKAN, the day bar under it"
+  },
+  {
+   "id": "S15",
+   "size": "schematic",
+   "key": 34,
+   "len": 59,
+   "first": 1007,
+   "line": "Sel tubuhmu mulai bersih- bersih.",
+   "note": "inside a cell: the nucleus, worn cracked parts scattered around"
+  },
+  {
+   "id": "S16",
+   "size": "schematic",
+   "key": 30,
+   "len": 55,
+   "first": 1066,
+   "line": "Bagian yang rusak dibungkus,",
+   "note": "a membrane bubble grows around one damaged part inside the cell"
+  },
+  {
+   "id": "S16b",
+   "size": "schematic macro",
+   "key": 30,
+   "len": 41,
+   "first": 1121,
+   "line": "lalu didaur ulang.",
+   "note": "the bubble fuses with the recycling sac; the part comes back new, sparkles"
+  },
+  {
+   "id": "S17",
+   "size": "schematic",
+   "key": 40,
+   "len": 109,
+   "first": 1162,
+   "line": "Penemunya meraih Hadiah Nobel kedokteran. Itu nyata.",
+   "note": "the readout: NOBEL KEDOKTERAN 2016, a medal on its ribbon, the name under it"
+  },
+  {
+   "id": "S18",
+   "size": "wide",
+   "key": 34,
+   "len": 62,
+   "first": 1271,
+   "line": "Akhirnya, magrib tiba.",
+   "note": "the dining room at dusk, warm; Utama, Teman and Nisa at the table, kurma and water ready"
+  },
+  {
+   "id": "S19",
+   "size": "macro insert",
+   "key": 24,
+   "len": 55,
+   "first": 1333,
+   "line": "Kurma dan air putih.",
+   "note": "a hand takes a kurma from the small plate; a glass of water beside it"
+  },
+  {
+   "id": "S20",
+   "size": "medium",
+   "key": 28,
+   "len": 33,
+   "first": 1388,
+   "line": "Nikmatnya luar biasa.",
+   "note": "Utama bites the kurma, eyes closed, pure relief"
+  },
+  {
+   "id": "S21",
+   "size": "medium wide",
+   "key": 34,
+   "len": 114,
+   "first": 1421,
+   "line": "Jadi, besok berani coba puasa Senin Kamis?",
+   "note": "Utama by the wall calendar: Senin and Kamis circled; he looks at us"
+  }
+ ],
+ "fx": [
+  {
+   "color": "#FFF3DC",
+   "kind": "flash",
+   "f": 226
+  },
+  {
+   "amp": 5,
+   "kind": "shake",
+   "len": 8,
+   "f": 494
+  },
+  {
+   "color": "#FFE27A",
+   "kind": "flash",
+   "f": 797
+  },
+  {
+   "color": "#FFD9A0",
+   "kind": "flash",
+   "f": 1271
+  }
+ ],
+ "audio": {
+  "voice": "puasa/voice.wav",
+  "sfx": "puasa/sfx.wav",
+  "voiceVol": 0.7552,
+  "sfxVol": 0.8,
+  "music": "puasa/music.wav",
+  "musicVol": 0.1211
+ }
+}
