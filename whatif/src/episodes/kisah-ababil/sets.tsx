@@ -228,7 +228,7 @@ export const PadangLembah: React.FC<{ id: string; t: number; suram?: number }> =
  *  an arched door and small framed windows (frame + dark pane + mullion — never a bare
  *  dot), sitting ON its base line with a soft contact shadow. `i` varies the tone, the
  *  door position and the window count so the town does not repeat itself. */
-const RumahKota: React.FC<{ x: number; base: number; w: number; h: number; i: number }> = ({ x, base, w, h, i }) => {
+export const RumahKota: React.FC<{ x: number; base: number; w: number; h: number; i: number }> = ({ x, base, w, h, i }) => {
   const top = base - h;
   const body = ['#EBD3A4', '#D9B98A', '#E3C491', '#DEC493', '#E8CE9E'][i % 5];
   const dw = Math.max(16, Math.min(24, w * 0.24));
@@ -269,7 +269,7 @@ export const MakkahJauh: React.FC<{ id: string; t: number; pagi?: boolean }> = (
   // curve (y = 1420 − 160·t(1−t) along the floor's top edge); the front row stands on
   // the floor itself, in front of the horizon, as before.
   const houses: [number, number, number, number][] = [
-    [210, 1394, 90, 56], [330, 1388, 76, 48], [660, 1388, 96, 60], [790, 1395, 80, 50], [880, 1403, 88, 55],
+    [210, 1394, 90, 56], [330, 1388, 76, 48], [660, 1388, 96, 60], [790, 1395, 80, 50], [880, 1405, 88, 55],
     [270, 1440, 80, 50], [760, 1457, 92, 57], [150, 1413, 70, 43], [920, 1426, 74, 46], [420, 1472, 84, 52], [620, 1478, 78, 48],
   ];
   return (
@@ -294,8 +294,11 @@ export const MakkahJauh: React.FC<{ id: string; t: number; pagi?: boolean }> = (
       {houses.map(([hx, hb, hw, hh], i) => (
         <RumahKota key={i} x={hx} base={hb} w={hw} h={hh} i={i} />
       ))}
-      {/* the Ka'bah at the town's heart — small, as seen from the hills */}
-      <Kabah x={545} y={1362} w={118} />
+      {/* the Ka'bah at the town's heart — small, as seen from the hills. Its
+          base (y 1383) sits 2–3 units INTO the floor curve (the curve runs
+          y ≈1380.4–1380.9 across the cube's span); at y 1362 it floated
+          ~19 units above the floor and read as hovering over the sand. */}
+      <Kabah x={545} y={1383} w={118} />
       {/* the foreground slope the viewer stands on */}
       <path d="M -700 1960 L -700 1760 Q 300 1660 900 1740 Q 1500 1800 1800 1720 L 1800 1960 Z" fill={SAND_D} />
     </g>
@@ -348,6 +351,20 @@ export const BukitKota: React.FC<{ id: string; t: number }> = ({ id }) => (
         read as a plank lying across the path. The knoll's edge stays at y ≈1280–1300
         across the house's span, so nothing of the house shows in this shot. */}
     <path d="M 596 1470 Q 700 1100 806 1450 L 820 1560 L 590 1560 Z" fill={ROCK} />
+    {/* a rock apron under the path's top stretch (from 690,1338 along the
+        centreline through 830,1240 to 1150,1080): there the slope's own top
+        edge dips below the ribbon — up to ~120 units under the last curve —
+        so the pale far view showed through beneath the path and the ribbon
+        read as floating across the slope. The apron is plain hill rock
+        filling from the path's centreline down past the slope's edge, so
+        the path lies ON the hill. (Round 3's apron started at x 830 and
+        left one pale notch uncovered at 799–825, right under the mid-climb
+        figure's feet — pixel-audited in the f556 still — so the apron now
+        reaches down the third curve to x 690; below that the slope's edge
+        already runs above the ribbon, so no apron is needed there.) */}
+    <path d="M 690 1338 Q 765 1318 830 1240 Q 900 1120 1150 1080 L 1170 1440 Q 1010 1520 880 1450 Q 760 1470 705 1420 Q 680 1380 690 1338 Z" fill={ROCK} />
+    {/* a soft contact shadow hugging the path's downhill edge */}
+    <path d="M 130 1960 Q 320 1700 300 1560 Q 290 1440 520 1400 Q 760 1360 830 1240 Q 900 1120 1150 1080" stroke="#4A3220" strokeWidth={52} fill="none" strokeLinecap="round" opacity={0.16} transform="translate(0 7)" />
     {/* the winding path, drawn as a pale ribbon climbing the slope */}
     <path d="M 130 1960 Q 320 1700 300 1560 Q 290 1440 520 1400 Q 760 1360 830 1240 Q 900 1120 1150 1080" stroke={SAND} strokeWidth={44} fill="none" strokeLinecap="round" opacity={0.85} />
     <path d="M 130 1960 Q 320 1700 300 1560 Q 290 1440 520 1400 Q 760 1360 830 1240 Q 900 1120 1150 1080" stroke={SAND_D} strokeWidth={5} fill="none" strokeDasharray="26 30" opacity={0.7} />

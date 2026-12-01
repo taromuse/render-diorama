@@ -3,7 +3,7 @@ import {
   FONT, ShotProps, clamp, lerp, easeOut, backOut, kf, camV, rnd,
 } from '../../engine';
 import {
-  Cahaya, Figur, Panji, Kabah, PadangLembah, MakkahJauh, HalamanKabah, BukitKota,
+  Cahaya, Figur, Panji, Kabah, PadangLembah, MakkahJauh, HalamanKabah, BukitKota, RumahKota,
   Gajah, Unta, Burung, Kawanan, BatuJatuh, DaunJatuh, INK,
 } from './sets';
 
@@ -218,17 +218,30 @@ const S6: React.FC<ShotProps> = ({ t }) => (
 const S7: React.FC<ShotProps> = ({ t }) => (
   <Frame cam={camV(540, 1040, 0.98)}>
     <PadangLembah id="s7" t={t} />
-    {/* far on the hillside: the tiny Ka'bah he is speaking of, with a soft light
-        on it. It stands on a flat-topped rocky outcrop — a real terrace surface
-        under its base, with its contact shadow on the sand cap. (It used to hang
-        on the bare cliff face, 218 px above the ground line.) */}
-    <path d="M 88 1352 L 268 1352 L 288 1560 L 68 1560 Z" fill="#6E5138" />
-    <path d="M 88 1352 L 268 1352 L 276 1420 L 80 1420 Z" fill="#000000" opacity={0.12} />
-    <ellipse cx={178} cy={1346} rx={98} ry={11} fill="#D3B478" />
-    <Kabah x={170} y={1340} w={104} />
+    {/* far across the valley, centred in the gap between the hills: the city
+        he is speaking of, standing on its OWN distant ground — a wide, pale
+        band of valley floor with its own horizon line (the curve through
+        212,1466 → 560,1412 → 948,1466, well above the foreground floor at
+        1560), in a hazier tone than the near sand so it reads as distance.
+        The Ka'bah stands at the band's heart with a few small houses of the
+        town around it; every base sits ON the far line (each base = the
+        curve's lowest point across its span, sunk 3 more units) with its
+        contact shadow beneath it, and the morning glow rests on the House.
+        (Earlier stagings failed three times: the Ka'bah hung on the cliff
+        face; then sat on a tall mesa that read as a display table; then
+        stood on the foreground floor at the frame's left edge, parked like
+        an afterthought. A wide ground band is NOT a platform: it spans the
+        whole hill gap and the town shares it.) */}
+    <path d="M 190 1560 L 212 1466 Q 560 1412 948 1466 L 978 1560 Z" fill="#F2E1B2" />
+    <path d="M 212 1466 Q 560 1412 948 1466" stroke="#D3B478" strokeWidth={3} fill="none" opacity={0.55} />
+    <RumahKota x={238} base={1465} w={60} h={38} i={0} />
+    <RumahKota x={308} base={1456} w={50} h={33} i={1} />
+    <Kabah x={585} y={1443} w={88} />
+    <RumahKota x={648} base={1445} w={52} h={34} i={2} />
+    <RumahKota x={852} base={1464} w={58} h={37} i={4} />
+    <Cahaya id="s7-glow" x={585} y={1408} r={190} kuat={0.38} />
     <Figur x={430} y={1560} s={1.06} baju="#E8DFC8" ikat="#8A6D14" pose="berdiri" hadap={1} />
     <Figur x={760} y={1560} s={1.0} baju="#4A3A52" ikat="#C9A227" pose="berdiri" hadap={-1} surban={false} />
-    <Cahaya id="s7-glow" x={170} y={1180} r={200} kuat={0.4} />
   </Frame>
 );
 
@@ -389,7 +402,9 @@ const S15: React.FC<ShotProps> = ({ t }) => (
       <Kawanan t={t} n={8} s={2.1} batu seed={31} />
     </g>
     <g transform={`translate(${900 - t * 1.1} 430) scale(0.7)`}>
-      <Kawanan t={t} n={6} s={2.1} seed={37} />
+      {/* the far flock carries stones too — every flock in this episode does
+          (S14's rule); it flew bare in the first cut of this close-up */}
+      <Kawanan t={t} n={6} s={2.1} seed={37} batu />
     </g>
   </Frame>
 );
