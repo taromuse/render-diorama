@@ -4,7 +4,7 @@ import {
 } from '../../engine';
 import {
   Cahaya, Figur, Panji, Kabah, PadangLembah, MakkahJauh, HalamanKabah, BukitKota, RumahKota,
-  Gajah, Unta, Burung, Kawanan, BatuJatuh, DaunJatuh, INK,
+  Gajah, Unta, Burung, Kawanan, BatuJatuh, DaunBeterbangan, DaunBaru, INK,
 } from './sets';
 
 // "Kisah Pasukan Gajah dan Burung Ababil" — 23 shots in a native 1080x1920 world.
@@ -362,7 +362,15 @@ const S13: React.FC<ShotProps> = ({ t, len }) => {
       {[0, 1, 2, 3].map((i) => (
         <Figur key={i} x={900 + i * 110} y={1565} s={0.44} baju={i % 2 ? SOLDIER : SOLDIER2} pose="berdiri" hadap={-1} surban={false} bayangan={0.6} />
       ))}
-      <Panji x={850} y={1560} s={0.66} t={t * (1 - suram * 0.85)} />
+      {/* the rank's banner stands at the front man's forward hand (his fist is at
+          world x≈871), its cloth flying BACK over the empty ground toward the
+          elephant — the pole is mirrored so the cloth streams left, away from
+          the rank. The old staging planted the pole at x=850 with the cloth
+          waving right, straight across the first soldier's face (his head was
+          simply gone behind it), and the banner then vanished at the S14 cut. */}
+      <g transform="translate(868 1560) scale(-0.66 0.66)">
+        <Panji x={0} y={0} s={1} t={t * (1 - suram * 0.85)} />
+      </g>
       {/* the first specks at the sky's edge: the flocks are coming */}
       {specks > 0 ? <g transform={`translate(${lerp(1500, 1150, specks)} 300)`} opacity={specks}><Kawanan t={t} n={7} s={0.5} seed={21} /></g> : null}
     </Frame>
@@ -379,6 +387,13 @@ const S14: React.FC<ShotProps> = ({ t, len }) => {
       {[0, 1, 2].map((i) => (
         <Figur key={i} x={820 + i * 100} y={1565} s={0.36} baju={SOLDIER} pose="berdiri" hadap={-1} surban={false} bayangan={0.5} />
       ))}
+      {/* the SAME banner as S13, at the front man's forward hand in this wider
+          framing (his fist is at world x≈796), cloth streaming back toward the
+          elephant — it used to vanish entirely at the cut while the camera
+          jumped, and in S13 it covered the bearer's face */}
+      <g transform="translate(793 1565) scale(-0.54 0.54)">
+        <Panji x={0} y={0} s={1} t={t} />
+      </g>
       {/* wave after wave, sweeping in from the sea side (the right) — every bird
           already carrying its stone, as the close-up in S15 shows */}
       <g transform={`translate(${lerp(1650, 700, sweep)} 330)`}><Kawanan t={t} n={11} s={1.0} seed={5} batu /></g>
@@ -491,11 +506,14 @@ const S19: React.FC<ShotProps> = ({ t }) => (
     <PadangLembah id="s19" t={t} />
     <Panji x={240} y={1564} s={0.85} jatuh t={t} />
     <Panji x={900} y={1568} s={0.7} warna="#31597F" jatuh t={t} />
-    <DaunJatuh t={t} n={9} />
-    {/* a few leaves already rest on the sand */}
+    {/* the verse-5 leaves on the wind — the daun-tes variant C staging the user
+        picked: rebuilt eaten leaves, mixed depths, tumbling across the field */}
+    <DaunBeterbangan t={t} />
+    {/* a few leaves already rest on the sand — rebuilt leaves now, like the
+        flying ones (the old resting pair were plain hole-less clones) */}
     <g opacity={0.9}>
-      <g transform="translate(420 1520) scale(0.9)"><path d="M -55 0 Q -30 -38 12 -40 Q 52 -40 58 0 Q 52 38 10 40 Q -32 38 -55 0 Z" fill="#5E8F4C" stroke={INK} strokeWidth={4} /></g>
-      <g transform="translate(700 1546) scale(0.75) rotate(24)"><path d="M -55 0 Q -30 -38 12 -40 Q 52 -40 58 0 Q 52 38 10 40 Q -32 38 -55 0 Z" fill="#679A55" stroke={INK} strokeWidth={4} /></g>
+      <g transform="translate(420 1520) rotate(6) scale(0.9 0.78)"><DaunBaru seed={1201} uid="s19-r1" /></g>
+      <g transform="translate(700 1546) rotate(24) scale(0.75 0.65)"><DaunBaru seed={1217} uid="s19-r2" health={0.8} /></g>
     </g>
   </Frame>
 );

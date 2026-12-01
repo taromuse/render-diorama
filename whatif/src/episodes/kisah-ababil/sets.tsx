@@ -982,13 +982,22 @@ export const Unta: React.FC<{ t: number; s?: number; hadap?: 1 | -1; fase?: numb
 /** One small bird in flight, facing LEFT: a rounded body, a flapping wing, and —
  *  when `batu` — a tiny baked-clay stone held in its claws. About 64 long. */
 export const Burung: React.FC<{ x: number; y: number; s?: number; t: number; fase?: number; batu?: boolean }> = ({ x, y, s = 1, t, fase = 0, batu = false }) => {
-  const flap = Math.sin(t * 0.85 + fase) * 34;
+  // A real flap cycle: both wings are drawn LEVEL and rotate around the shoulder
+  // through a wide up→level→down arc (±55° near wing; the far wing sweeps ±38° a
+  // fraction behind it), so the tip travels from high above the back to below the
+  // belly line. The old wing was drawn pointing up and only wobbled between "up"
+  // and "steeper up" — it never came down, and read as a stiff fin. The body bobs
+  // a little against the stroke (up as the wings press down), and `fase` keeps
+  // every bird in a flock out of sync with its neighbours.
+  const ph = t * 0.62 + fase;
+  const sayap = Math.sin(ph) * 55;
+  const sayapJauh = Math.sin(ph - 0.45) * 38;
+  const bob = Math.sin(ph) * 3;
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {/* far wing: a soft darker sliver behind the body, rising and falling gently —
-          never a spike above the back */}
-      <g transform={`rotate(${-flap * 0.45} 4 -4)`}>
-        <path d="M 4 -4 Q -14 -22 -34 -20 Q -18 -4 0 4 Z" fill="#33566B" opacity={0.8} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+    <g transform={`translate(${x} ${y + bob * s}) scale(${s})`}>
+      {/* far wing, behind the body: the same stroke, smaller sweep, a touch late */}
+      <g transform={`rotate(${sayapJauh} 4 -4)`}>
+        <path d="M 4 -5 Q -12 -15 -32 -13 Q -18 -1 0 3 Z" fill="#33566B" opacity={0.8} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
       </g>
       {/* tail fan */}
       <path d="M 22 -2 L 44 -10 L 42 6 L 24 8 Z" fill="#33566B" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
@@ -999,9 +1008,9 @@ export const Burung: React.FC<{ x: number; y: number; s?: number; t: number; fas
       <circle cx={-26} cy={-7} r={10.5} fill="#46687E" stroke={INK} strokeWidth={3.5} />
       <path d="M -36 -8 L -48 -4 L -36 -1 Z" fill="#C9A227" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
       <circle cx={-29} cy={-9} r={2.4} fill="#14161F" />
-      {/* near wing, flapping */}
-      <g transform={`rotate(${-flap} -2 -6)`}>
-        <path d="M -2 -6 Q -20 -34 -44 -36 Q -26 -12 -8 2 Z" fill="#33566B" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+      {/* near wing, flapping: drawn level, sweeping up and down around the shoulder */}
+      <g transform={`rotate(${sayap} -2 -6)`}>
+        <path d="M -2 -8 Q -24 -19 -47 -15 Q -36 -2 -14 3 Q -5 1 -2 -8 Z" fill="#33566B" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
       </g>
       {batu ? (
         <g>
@@ -1084,7 +1093,9 @@ export const Daun: React.FC<{ x: number; y: number; s?: number; rot?: number }> 
   </g>
 );
 
-/** Leaves drifting down and settling (the verse-5 motif over the empty field). */
+/** Leaves drifting down and settling (the verse-5 motif over the empty field).
+ *  No longer staged anywhere — S19 flies DaunBeterbangan since round 4; kept as
+ *  the earlier cut of the motif. */
 export const DaunJatuh: React.FC<{ t: number; n?: number }> = ({ t, n = 8 }) => (
   <g>
     {Array.from({ length: n }).map((_, i) => {
@@ -1097,3 +1108,222 @@ export const DaunJatuh: React.FC<{ t: number; n?: number }> = ({ t, n = 8 }) => 
     })}
   </g>
 );
+
+// ------------------------------------------------------------------ rebuilt leaf
+// A rebuilt "eaten leaf" (copied into the episode from the daun-tes direction
+// tests, variant C, which the user picked for S19): the outline is sampled
+// point-by-point with seeded jitter and concave BITE notches bitten into its
+// edges; the holes are irregular blobs cut with even-odd so the background shows
+// through (no rims, no perfect circles — the old Daun above is one cloned oval
+// with three identical round holes). Every leaf is unique: size profile, bites,
+// hole count/placement, and colour (healthy green → yellowing → dry) all come
+// from `seed`. Pure function of the seed — identical on every frame, so nothing
+// flickers.
+
+type Pt = [number, number];
+
+export type HoleSpec = { cx: number; cy: number; pts: Pt[] };
+export type LeafSpec = {
+  outline: string;
+  holes: HoleSpec[];
+  vein: string;
+  sideVeins: string[];
+  stem: string;
+  fill: string;
+  veinColor: string;
+};
+
+const LEAF_M = 18; // samples per edge
+const LEAF_HALF_W = 34;
+const leafProfile = (u: number) => Math.sin(Math.PI * Math.pow(u, 0.78));
+
+/** Smooth closed path through points (midpoint quadratic technique). */
+const smoothClosed = (pts: Pt[]): string => {
+  const n = pts.length;
+  if (n < 3) return '';
+  const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const m0 = mid(pts[n - 1], pts[0]);
+  let d = `M ${m0[0].toFixed(1)} ${m0[1].toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const p = pts[i];
+    const m = mid(p, pts[(i + 1) % n]);
+    d += ` Q ${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`;
+  }
+  return d + ' Z';
+};
+
+const LEAF_PALETTES: { fill: string; vein: string }[] = [
+  { fill: '#5E8F4C', vein: '#33512A' }, // healthy greens
+  { fill: '#639A50', vein: '#33512A' },
+  { fill: '#598B47', vein: '#2E4A24' },
+  { fill: '#6B9A52', vein: '#38542A' },
+  { fill: '#84A34E', vein: '#4A5526' }, // yellow-greens
+  { fill: '#9AA24B', vein: '#565A26' },
+  { fill: '#ABA054', vein: '#6B5E2A' }, // yellowing
+  { fill: '#B08D4E', vein: '#715826' }, // dry
+];
+
+export const makeLeaf = (seed: number, health?: number): LeafSpec => {
+  // ---- bites bitten into the edges -------------------------------------------
+  const nb = Math.floor(rnd(seed, 90) * 3.4); // 0..3
+  const bites = Array.from({ length: nb }).map((_, b) => ({
+    edge: rnd(seed, 91 + b * 3) < 0.5 ? 0 : 1, // 0 top, 1 bottom
+    u: 0.18 + rnd(seed, 92 + b * 3) * 0.64,
+    depth: 6 + rnd(seed, 93 + b * 3) * 9,
+    sigma: 0.05 + rnd(seed, 94 + b * 3) * 0.05,
+  }));
+  const edgeScale = [0.92 + rnd(seed, 95) * 0.16, 0.92 + rnd(seed, 96) * 0.16];
+
+  const edgePoint = (edge: 0 | 1, j: number): Pt => {
+    const u = j / LEAF_M;
+    const x = lerp(-58, 58, u);
+    let y = (edge === 0 ? -1 : 1) * LEAF_HALF_W * leafProfile(u) * edgeScale[edge];
+    if (j > 0 && j < LEAF_M) y *= 1 + (rnd(seed, (edge === 0 ? 200 : 300) + j) - 0.5) * 0.13;
+    for (const b of bites) {
+      if (b.edge !== edge) continue;
+      const fall = Math.exp(-((u - b.u) * (u - b.u)) / (2 * b.sigma * b.sigma));
+      const mag = Math.max(1.2, Math.abs(y) - b.depth * fall);
+      y = Math.sign(y) * mag;
+    }
+    return [x, y];
+  };
+
+  const pts: Pt[] = [];
+  for (let j = 0; j <= LEAF_M; j++) pts.push(edgePoint(0, j));
+  for (let j = LEAF_M - 1; j >= 1; j--) pts.push(edgePoint(1, j));
+  const outline = smoothClosed(pts);
+
+  // ---- irregular holes ---------------------------------------------------------
+  const nh = 2 + Math.floor(rnd(seed, 50) * 4); // 2..5
+  const holes: HoleSpec[] = Array.from({ length: nh }).map((_, h) => {
+    const u = 0.16 + rnd(seed, 60 + h * 3) * 0.66;
+    const cx = lerp(-58, 58, u);
+    const maxOff = Math.max(3, LEAF_HALF_W * leafProfile(u) * 0.5);
+    const cy = (rnd(seed, 61 + h * 3) * 2 - 1) * maxOff;
+    const r = 5 + rnd(seed, 62 + h * 3) * 6.5;
+    const blob: Pt[] = Array.from({ length: 7 }).map((_, k) => {
+      const a = (k / 7) * Math.PI * 2 + (rnd(seed, 100 + h * 10 + k) - 0.5) * 0.6;
+      const rad = r * (0.68 + rnd(seed, 120 + h * 10 + k) * 0.6);
+      return [Math.cos(a) * rad, Math.sin(a) * rad] as Pt;
+    });
+    return { cx, cy, pts: blob };
+  });
+
+  // ---- veins -------------------------------------------------------------------
+  const vc = (rnd(seed, 400) - 0.5) * 10;
+  const vein = `M -55 0 Q 0 ${vc.toFixed(1)} 56 0`;
+  const sideVeins: string[] = Array.from({ length: 4 }).map((_, k) => {
+    const u = 0.22 + k * 0.17;
+    const x = lerp(-55, 56, u);
+    const y0 = 2 * (1 - u) * u * vc;
+    const dir = (k % 2 === 0 ? -1 : 1) * (rnd(seed, 410 + k) < 0.25 ? -1 : 1);
+    const ex = x + 8 + rnd(seed, 420 + k) * 10;
+    const ey = y0 + dir * LEAF_HALF_W * leafProfile(u) * (0.5 + rnd(seed, 430 + k) * 0.25);
+    return `M ${x.toFixed(1)} ${y0.toFixed(1)} Q ${((x + ex) / 2).toFixed(1)} ${((y0 + ey) / 2 + dir * 2).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+  });
+
+  const stem = `M -56 0 Q -66 ${(-2 - rnd(seed, 440) * 5).toFixed(1)} -74 ${(-5 - rnd(seed, 441) * 7).toFixed(1)}`;
+
+  const hh = health ?? rnd(seed, 77);
+  const pal =
+    hh < 0.5
+      ? LEAF_PALETTES[Math.floor(rnd(seed, 78) * 4)]
+      : hh < 0.72
+        ? LEAF_PALETTES[4 + Math.floor(rnd(seed, 78) * 2)]
+        : hh < 0.88
+          ? LEAF_PALETTES[6]
+          : LEAF_PALETTES[7];
+
+  return { outline, holes, vein, sideVeins, stem, fill: pal.fill, veinColor: pal.vein };
+};
+
+/** One hole's path at a growth scale (0 = not yet eaten, 1 = full size). */
+export const holePath = (hole: HoleSpec, scale: number): string => {
+  if (scale <= 0.02) return '';
+  const pts = hole.pts.map(([x, y]) => [hole.cx + x * scale, hole.cy + y * scale] as Pt);
+  return smoothClosed(pts);
+};
+
+/** The rebuilt leaf, drawn around its centre. Local size ≈ 116 × 68 plus stem.
+ *  `uid` must be unique per instance on the page (it names the clip path). */
+export const DaunBaru: React.FC<{
+  seed: number;
+  uid: string;
+  health?: number;
+  /** per-hole growth 0..1 (holes appear one by one). Default all 1. */
+  holeScales?: number[];
+}> = ({ seed, uid, health, holeScales }) => {
+  const spec = makeLeaf(seed, health);
+  const holeDs = spec.holes.map((h, i) => holePath(h, holeScales?.[i] ?? 1)).filter((d) => d !== '');
+  const fillD = holeDs.length ? `${spec.outline} ${holeDs.join(' ')}` : spec.outline;
+  const cid = `db-${uid}`;
+  return (
+    <g>
+      <defs>
+        <clipPath id={cid}>
+          <path d={fillD} clipRule="evenodd" />
+        </clipPath>
+      </defs>
+      {/* body — holes are real cut-outs, the background shows through */}
+      <path d={fillD} fillRule="evenodd" fill={spec.fill} />
+      {/* soft light + veins, clipped to the leaf minus its holes */}
+      <g clipPath={`url(#${cid})`}>
+        <ellipse cx={-6} cy={-13} rx={32} ry={12} fill="#FFFFFF" opacity={0.05} transform="rotate(-8)" />
+        <path d={spec.vein} stroke={spec.veinColor} strokeWidth={3} fill="none" opacity={0.55} strokeLinecap="round" />
+        {spec.sideVeins.map((d, i) => (
+          <path key={i} d={d} stroke={spec.veinColor} strokeWidth={1.7} fill="none" opacity={0.35} strokeLinecap="round" />
+        ))}
+      </g>
+      {/* a whisper of dried edge around each hole — no hard rim */}
+      {holeDs.map((d, i) => (
+        <path key={i} d={d} fill="none" stroke="#65491F" strokeWidth={1.6} opacity={0.4} />
+      ))}
+      {/* silhouette */}
+      <path d={spec.outline} fill="none" stroke={INK} strokeWidth={3.6} strokeLinejoin="round" />
+      <path d={spec.stem} stroke={spec.veinColor} strokeWidth={4} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
+
+/** Leaves on the wind (S19's staging, the daun-tes variant C the user picked):
+ *  fourteen rebuilt eaten leaves crossing the empty field at mixed depths —
+ *  small and pale far away, large near the camera — each spinning and tumbling
+ *  on its own crossing path. `t` is the shot-local frame. */
+export const DaunBeterbangan: React.FC<{ t: number }> = ({ t }) => {
+  const f = t;
+  const leaves = Array.from({ length: 14 })
+    .map((_, i) => {
+      const seed = 3000 + i * 23;
+      const d = rnd(seed, 1); // depth: 0 far, 1 near
+      const s = lerp(0.5, 1.8, d);
+      const speed = lerp(6.5, 12, rnd(seed, 2));
+      const off = rnd(seed, 3) * 1300;
+      const x = -120 + ((off + f * speed) % 1320);
+      const ph = rnd(seed, 5) * Math.PI * 2;
+      const y =
+        480 +
+        rnd(seed, 4) * 760 +
+        Math.sin(f * 0.05 + ph) * 64 +
+        Math.cos(f * 0.023 + ph * 1.7) * 40 +
+        f * lerp(0.3, 0.9, rnd(seed, 6));
+      const rot = rnd(seed, 7) * 360 + f * (rnd(seed, 8) < 0.5 ? -1 : 1) * lerp(1.0, 2.4, rnd(seed, 9));
+      const flipRaw = Math.cos(f * lerp(0.07, 0.13, rnd(seed, 10)) + ph * 2);
+      const sy = Math.abs(flipRaw) < 0.28 ? 0.28 * Math.sign(flipRaw || 1) : flipRaw;
+      const health = i === 4 ? 0.82 : i === 9 ? 0.95 : i === 12 ? 0.78 : undefined;
+      return { seed, i, x, y, rot, s, sy, d, health };
+    })
+    .sort((a, b) => a.d - b.d); // far leaves drawn first
+  return (
+    <g>
+      {leaves.map((L) => (
+        <g
+          key={L.i}
+          opacity={lerp(0.82, 1, L.d).toFixed(2)}
+          transform={`translate(${L.x.toFixed(1)} ${L.y.toFixed(1)}) rotate(${L.rot.toFixed(1)}) scale(${L.s.toFixed(2)} ${(L.s * L.sy).toFixed(2)})`}
+        >
+          <DaunBaru seed={L.seed} uid={`s19-${L.i}`} health={L.health} />
+        </g>
+      ))}
+    </g>
+  );
+};
