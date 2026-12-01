@@ -31,10 +31,29 @@ export const Cahaya: React.FC<{ id: string; x: number; y: number; r: number; kua
 );
 
 /**
+ * A mitten hand (the series' finger-less hand): a palm ellipse with a thumb bump, drawn
+ * stroked, then re-filled without stroke so the seam between palm and thumb disappears
+ * inside the silhouette. Wrist at the local origin; the hand extends along +y, rotated
+ * by `rot` to continue the arm's direction. `flip` mirrors it (thumb on the other side).
+ */
+export const Tangan: React.FC<{ x: number; y: number; rot?: number; flip?: boolean; kulit?: string }> = ({ x, y, rot = 0, flip = false, kulit = '#DFAF7E' }) => (
+  <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1)`}>
+    <ellipse cx={0} cy={11} rx={12.5} ry={15.5} fill={kulit} stroke={INK} strokeWidth={3.5} />
+    <ellipse cx={10.5} cy={9} rx={6} ry={9.5} transform="rotate(24 10.5 9)" fill={kulit} stroke={INK} strokeWidth={3.5} />
+    <ellipse cx={0} cy={11} rx={12.5} ry={15.5} fill={kulit} />
+    <ellipse cx={10.5} cy={9} rx={6} ry={9.5} transform="rotate(24 10.5 9)" fill={kulit} />
+  </g>
+);
+
+/**
  * A simple robed figure (a sailor, a townsman) — drawn with its feet ON the ground line y,
  * about 470*s tall. Poses: 'berdiri' (arms down), 'silang' (arms crossed, rejecting),
  * 'belakang' (back view, walking away), 'pegang' (one arm forward, gripping),
- * 'angkat' (both arms raised), 'tunduk' (head bowed, hands together).
+ * 'angkat' (both arms raised), 'tunduk' (head bowed, hands at the front waist).
+ * Every pose ends in a visible mitten hand (Tangan) joined to its sleeve — no bare
+ * discs floating on the robe. Arms that cross the torso ('silang', 'tunduk', the
+ * gripping arm of 'pegang') are drawn IN FRONT of the robe in the darker shade, so
+ * the sleeves read against the gown; side arms keep the old back/front split.
  * `surban` gives a headcloth band; sailors wear a waist sash instead.
  */
 export const Figur: React.FC<{
@@ -44,43 +63,66 @@ export const Figur: React.FC<{
 }> = ({ x, y, s = 1, baju = '#A9805A', bajuGelap = '#8A6844', kulit = '#DFAF7E', pose = 'berdiri', hadap = 1, surban = true, ikat = '#7A4A2E', bayangan = 1 }) => {
   const back = pose === 'belakang';
   const headTilt = pose === 'tunduk' ? 14 : 0;
-  const arm = (side: 1 | -1) => {
+  const armPath = (side: 1 | -1): string => {
     const sx = side * 52; // shoulder
     const sy = -352;
     if (pose === 'silang') {
-      const ex = -side * 30;
-      return <path d={`M ${sx} ${sy} L ${side * 6} ${-268} L ${ex} ${-282}`} stroke={bajuGelap} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+      // upper arm down to the elbow, forearm straight across the front waist to the
+      // opposite side, where the hand grips the other forearm
+      return `M ${sx} ${sy} L ${side * 63} ${-250} L ${-side * 36} ${-232}`;
     }
     if (pose === 'angkat') {
-      return <path d={`M ${sx} ${sy} L ${side * 96} ${-428} L ${side * 118} ${-486}`} stroke={baju} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+      return `M ${sx} ${sy} L ${side * 96} ${-428} L ${side * 118} ${-486}`;
     }
     if (pose === 'pegang' && side === hadap) {
-      return <path d={`M ${sx} ${sy} L ${side * 104} ${-316} L ${side * 138} ${-288}`} stroke={baju} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+      return `M ${sx} ${sy} L ${side * 104} ${-316} L ${side * 138} ${-288}`;
     }
     if (pose === 'tunduk') {
-      return <path d={`M ${sx} ${sy} L ${side * 34} ${-262} L ${side * 8} ${-228}`} stroke={baju} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+      return `M ${sx} ${sy} L ${side * 38} ${-262} L ${side * 20} ${-216}`;
     }
-    return <path d={`M ${sx} ${sy} L ${side * 74} ${-252} L ${side * 66} ${-168}`} stroke={baju} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+    return `M ${sx} ${sy} L ${side * 74} ${-252} L ${side * 66} ${-168}`;
   };
+  const armFront = (side: 1 | -1): boolean =>
+    pose === 'silang' || pose === 'tunduk' || (pose === 'pegang' && side === hadap) || side === 1;
+  const armColor = (side: 1 | -1): string =>
+    pose === 'silang' || pose === 'tunduk' ? bajuGelap : baju;
+  const arm = (side: 1 | -1) => (
+    <path d={armPath(side)} stroke={armColor(side)} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  );
   const handAt = (side: 1 | -1): [number, number] => {
-    if (pose === 'silang') return [-side * 30, -282];
+    if (pose === 'silang') return [-side * 36, -232];
     if (pose === 'angkat') return [side * 118, -486];
     if (pose === 'pegang' && side === hadap) return [side * 138, -288];
-    if (pose === 'tunduk') return [side * 8, -228];
+    if (pose === 'tunduk') return [side * 20, -216];
     return [side * 66, -168];
+  };
+  // mitten orientation: rotation continues the arm's end direction; flip puts the
+  // thumb on the body's inner side (or as the pose reads best)
+  const handRot = (side: 1 | -1): number => {
+    if (pose === 'silang') return 80 * side;
+    if (pose === 'angkat') return -159 * side;
+    if (pose === 'pegang' && side === hadap) return -50 * side;
+    if (pose === 'tunduk') return 21 * side;
+    return 6 * side;
+  };
+  const handFlip = (side: 1 | -1): boolean => {
+    if (pose === 'silang') return side === -1;
+    if (pose === 'pegang' && side === hadap) return false;
+    return side === 1;
   };
   return (
     <g transform={`translate(${x} ${y}) scale(${s * hadap} ${s})`}>
       {bayangan > 0 ? <ellipse cx={0} cy={6} rx={86} ry={13} fill="#000000" opacity={0.22 * bayangan} /> : null}
-      {arm(-1)}
+      {!armFront(-1) ? arm(-1) : null}
       {/* the robe: a long trapezoid gown, hem at the ground line */}
       <path d="M -54 -368 Q 0 -384 54 -368 L 74 -6 Q 0 8 -74 -6 Z" fill={baju} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
       <path d="M 14 -376 Q 34 -372 54 -368 L 74 -6 Q 40 2 18 4 Z" fill="#000000" opacity={0.1} />
       <rect x={-58} y={-196} width={116} height={17} fill={ikat} opacity={0.9} />
+      {armFront(-1) ? arm(-1) : null}
       {arm(1)}
       {[(-1 as const), (1 as const)].map((sd) => {
         const [hx, hy] = handAt(sd);
-        return <circle key={sd} cx={hx} cy={hy} r={13} fill={kulit} stroke={INK} strokeWidth={3.5} />;
+        return <Tangan key={sd} x={hx} y={hy} rot={handRot(sd)} flip={handFlip(sd)} kulit={kulit} />;
       })}
       {/* head */}
       <g transform={`rotate(${headTilt} 0 -400)`}>
@@ -267,9 +309,12 @@ export const Kapal: React.FC<{ t: number; layar?: number; s?: number }> = ({ t, 
   );
 };
 
-/** A sine wave band: one filled layer of sea from yBase down, crest animated by t. */
-export const OmbakLayer: React.FC<{ t: number; yBase: number; amp: number; len: number; color: string; speed?: number; o?: number }> = ({ t, yBase, amp, len, color, speed = 0.06, o = 1 }) => {
-  const ph = t * speed * 60;
+/** A sine wave band: one filled layer of sea from yBase down, crest animated by t.
+ *  `laju` (phase rad/frame) overrides the legacy `speed` phase (t*speed*60): the legacy
+ *  rates (1.8–6.6 rad/frame) alias into frame-to-frame jitter, so calm water must pass
+ *  a small laju (≈0.05 rad/frame = one gentle swell every ~4 s). */
+export const OmbakLayer: React.FC<{ t: number; yBase: number; amp: number; len: number; color: string; speed?: number; laju?: number; o?: number }> = ({ t, yBase, amp, len, color, speed = 0.06, laju, o = 1 }) => {
+  const ph = laju !== undefined ? t * laju : t * speed * 60;
   let d = `M -760 ${yBase + Math.sin(ph) * amp}`;
   for (let x = -760; x < 1840; x += 40) {
     d += ` L ${x + 40} ${yBase + Math.sin(ph + (x + 40) / len) * amp}`;

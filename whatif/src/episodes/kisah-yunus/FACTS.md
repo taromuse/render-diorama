@@ -192,3 +192,41 @@ suara badai/ombak khusus; dipakai pelan hanya di shot badai), drone_hit, fall_wh
 (terjun), land (terhempas ke darat, pelan), gasp (awak terkejut), class_murmur (keramaian
 kota, pelan), sparkle (cahaya doa/jawaban), pop (daun labu), ding (angka utama), step
 (jejak kaki).
+
+## Pembaruan v3 (2026-12-01) — angin ditundukkan, laut ditenangkan, tangan diperjelas
+
+Tiga temuan user atas final v2; teks narasi TIDAK berubah satu kata pun (tidak ada rekam
+ulang suara — voice.wav identik dengan v2):
+
+- **Narasi tertutup angin di detik 9–13 (S5–S7):** pengukuran pada final v2: stem angin
+  (roof_wind) RMS 0,167–0,200 vs stem suara 0,044–0,068 — angin ±3× suara dan menenggelamkan
+  narasi dalam campuran. Perbaikan di level isyarat episode.json: gain angin 0,32 → **0,05**
+  dan `levels.sfx_lu` 0,5 → **−3,0** (jangkar ulang agar normalisasi loudness sfx.py tidak
+  menaikkan lagi anginnya dan tidak menggelembungkan efek lain; sfxVol hasil bangun ulang
+  0,4657 ≈ 0,482 di v2, voiceVol tetap 0,8). Bukti pada mixdown lokal (stitch --audio-only):
+  kontribusi angin saja kini **≤ 0,41× suara di setiap jendela 1 detik pada 8–14 detik**
+  (terburuk 10–11 dtk = 0,41, detik suara paling pelan). Satu-satunya energi efek yang masih
+  menyamai suara sesaat di 9–11 dtk adalah dentum drone_hit — hentakan dramatis 2,6 detik
+  pada "Badai besar datang", memang desain sejak v1, bukan alas angin yang menutupi.
+- **"Air laut bergetar" ±detik 33 (S17, "Laut pun tenang"):** diagnosis beda gambar
+  per-frame pada frame render lokal: lapisan OmbakLayer di S17 memakai fase warisan
+  t·speed·60 = **1,8/2,1 rad per frame** — tersampel acak, garis permukaan menggambar ulang
+  dirinya secara tak koheren tiap frame (beda rata-rata pita air 1,51–2,79 pada SETIAP
+  frame). OmbakLayer kini menerima `laju` (rad/frame langsung); S17 memakai laju
+  **0,05/0,04** dan amp 7/8 → **5/6** (satu ayunan lembut ≈ 4 detik). Sesudah perbaikan:
+  petak permukaan bebas-ikan berubah **0,00–0,01 per frame** (sisa langkah ±0,94 tepat pada
+  langkah ganti-biji grain mesin tiap 2 frame — efek seluruh frame yang sama di semua shot,
+  termasuk permukaan diam S18). Di S18 airnya sendiri statis (busur Pantai + pita garis air
+  tidak bergerak); yang bergerak halus hanya ekor ikan — tidak ada unsur air yang berosilasi,
+  jadi S18 tidak diubah. Klip tes gerak S16–S18 dirender lokal: `yunus-v3-tes-gelombang.mp4`.
+- **Tangan penduduk Niniwe (S2, juga S9/S22/S23/S24/S1/S4/S7/S27):** komponen `Figur`
+  dibangun ulang sistem lengan/tangannya. Dulu tangan = cakram polos di ujung lengan;
+  pada pose 'silang' dua cakram berdampingan di perut terbaca sebagai kancing, dan satu
+  lengan menghilang di balik badan. Kini setiap pose berakhir pada **tangan sarung
+  (mitten) `Tangan`** — tapak + tonjolan ibu jari, garis luar tinta, menyambung ke lengan
+  baju: 'silang' kedua lengannya di DEPAN badan (lengan bawah menyilang di pinggang depan,
+  tangan menggenggam lengan bawah seberang), 'tunduk' dua tangan mitten terpisah di
+  pinggang depan dengan lengan turun di depan badan, 'berdiri'/'belakang' tangan di sisi
+  badan, 'pegang' tangan menggenggam ke depan, 'angkat' tangan di ujung lengan terangkat.
+  Wajah, busana, posisi tidak berubah. Bukti: still S2 resolusi penuh + potongan zoom trio
+  (`yunus-v3-S2-zoom.png`) dan lembar cek S7/S9/S22/S24 (`yunus-v3-figur-cek.png`).

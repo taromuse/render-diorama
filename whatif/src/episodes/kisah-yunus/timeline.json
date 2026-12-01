@@ -482,7 +482,7 @@
  ],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.482,
+  "sfxVol": 0.4657,
   "musicVol": 0,
   "voice": "kisah-yunus/voice.wav",
   "sfx": "kisah-yunus/sfx.wav",

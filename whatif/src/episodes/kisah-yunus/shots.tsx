@@ -392,11 +392,14 @@ const S17: React.FC<ShotProps> = ({ t }) => (
   <Frame cam={camV(540, 1000, 0.95)}>
     <rect x={-700} y={-500} width={2500} height={1700} fill="#BFE0EA" />
     <circle cx={870} cy={300} r={60} fill="#FFE9A8" />
-    <OmbakLayer t={t} yBase={1150} amp={7} len={240} color="#7FB6C9" speed={0.03} />
+    {/* calm water: the legacy speed phase (1.8–2.1 rad/frame) aliased into a vibrating
+        surface — this is the "laut pun tenang" moment, so the crest creeps at
+        ~0.05 rad/frame (one slow swell ≈ every 4 s) with a smaller amplitude */}
+    <OmbakLayer t={t} yBase={1150} amp={5} len={240} color="#7FB6C9" laju={0.05} />
     <g transform="translate(520 1140)">
       <IkanBesar t={t} s={0.95} />
     </g>
-    <OmbakLayer t={t + 20} yBase={1216} amp={8} len={220} color="#6FA8BE" speed={0.035} />
+    <OmbakLayer t={t + 20} yBase={1216} amp={6} len={220} color="#6FA8BE" laju={0.04} />
     <g fill="none" stroke="#EAF6FA" strokeLinecap="round">
       <ellipse cx={520} cy={1226} rx={430} ry={26} strokeWidth={5} opacity={0.5} />
       <ellipse cx={520} cy={1226} rx={300} ry={17} strokeWidth={4} opacity={0.4} />
