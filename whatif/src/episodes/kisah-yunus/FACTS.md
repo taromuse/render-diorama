@@ -25,21 +25,21 @@ Episode CERITA (sub-format "Kisah Nabi"), bukan episode sains. Aturan sumbernya 
 
 | Beat | Isi | Sumber |
 |---|---|---|
-| 1 | Yunus diutus ke Niniwe | QS 37:147 (diutus kepada 100.000 orang atau lebih); nama kota **Niniwe** dari Tafsir Ibnu Katsir QS 21:88 ("sent to the people of Nineveh, a town in the area of Mawsil") |
+| 1 | Nabi Yunus diutus ke Niniwe | QS 37:147 (diutus kepada 100.000 orang atau lebih); nama kota **Niniwe** dari Tafsir Ibnu Katsir QS 21:88 ("sent to the people of Nineveh, a town in the area of Mawsil") |
 | 2 | Kaumnya menolak | Tafsir Ibnu Katsir QS 21:88: "He called them to Allah, but they rejected him and persisted in their disbelief" |
-| 3 | Yunus pergi dalam keadaan marah | **QS 21:87** (Kemenag: "ketika dia pergi dalam keadaan marah") |
+| 3 | Nabi Yunus pergi dalam keadaan marah | **QS 21:87** (Kemenag: "ketika dia pergi dalam keadaan marah") |
 | 4 | Berlari ke kapal yang penuh muatan | **QS 37:140** (Kemenag: "ketika dia berlari ke kapal yang penuh muatan") |
 | 5 | Badai, kapal hampir tenggelam | Tafsir Ibnu Katsir QS 37:141: kapal "pounded by the waves on all sides, and they were at risk of drowning" |
 | 6 | Awak mengundi siapa yang turun | Tafsir Ibnu Katsir QS 37:141: undian untuk menentukan siapa yang dilempar ke laut "so as to lighten the load" |
-| 7 | Undian jatuh pada Yunus, berulang | **QS 37:141** (Kemenag: "dia ikut diundi, maka dia termasuk orang-orang yang kalah (dalam undian)"); pengulangan **tiga kali** dari Tafsir Ibnu Katsir ("lost the draw three times... This happened a second and a third time") — naskah berkata "diundi lagi, tetap Yunus" tanpa menyebut angka tiga |
-| 8 | Yunus terjun ke laut | Tafsir Ibnu Katsir QS 37:141 / 21:88: "Yunus stood up... and cast himself into the sea" (para awak menolak melemparkannya) |
+| 7 | Undian jatuh pada Nabi Yunus, berulang | **QS 37:141** (Kemenag: "dia ikut diundi, maka dia termasuk orang-orang yang kalah (dalam undian)"); pengulangan **tiga kali** dari Tafsir Ibnu Katsir ("lost the draw three times... This happened a second and a third time") — naskah berkata "diundi lagi, tetap Nabi Yunus" tanpa menyebut angka tiga |
+| 8 | Nabi Yunus terjun ke laut | Tafsir Ibnu Katsir QS 37:141 / 21:88: "Yunus stood up... and cast himself into the sea" (para awak menolak melemparkannya) |
 | 9 | Ikan besar menelannya | **QS 37:142** (Kemenag: "Dia kemudian ditelan oleh ikan besar") |
 | 10 | Kegelapan yang berlapis-lapis | **QS 21:87** (Kemenag: "dia berdoa dalam kegelapan yang berlapis-lapis"); Tafsir Ibnu Katsir: kegelapan perut ikan, kegelapan laut, kegelapan malam. Naskah awal berbunyi "Gelap yang berlapis-lapis" — diperbaiki 2026-12-01 agar frasa persis redaksi Kemenag (lihat Verifikasi akhir) |
-| 11–14 | Doa Yunus | **QS 21:87** — teks terverifikasi di bawah |
+| 11–14 | Di dalam gelap, Nabi Yunus berdoa | **QS 21:87** — teks terverifikasi di bawah |
 | 15 | Allah mengabulkan doa; laut tenang | **QS 21:88** (Kemenag: "Kami lalu mengabulkan (doa)-nya dan Kami menyelamatkannya dari kedukaan"); laut yang tenang adalah kelanjutan naratif adegan (badai berhenti) |
 | 16 | Dikeluarkan ke daratan yang tandus, dalam keadaan sakit | **QS 37:145** (Kemenag: "Kami kemudian melemparkannya (dari mulut ikan) ke daratan yang tandus, sedang dia dalam keadaan sakit"); Tafsir Ibnu Katsir: daratan tanpa tumbuhan dan bangunan; "sakit" = tubuh yang lemah |
 | 17 | Pohon labu tumbuh menaungi | **QS 37:146** (Kemenag: "Kami kemudian menumbuhkan tanaman sejenis labu untuknya"); Tafsir Ibnu Katsir: daunnya besar sehingga menaungi |
-| 18 | Yunus kembali ke Niniwe | Tafsir Ibnu Katsir QS 37:147: setelah keluar dari ikan, ia diperintah kembali kepada kaum yang sama |
+| 18 | Nabi Yunus pulih dan kembali ke Niniwe | Tafsir Ibnu Katsir QS 37:147: setelah keluar dari ikan, ia diperintah kembali kepada kaum yang sama |
 | 19 | Seluruh kota beriman; azab diangkat | **QS 37:148** (Kemenag: "lalu mereka beriman") + **QS 10:98** (Kemenag: "Ketika mereka beriman, Kami hilangkan dari mereka azab yang menghinakan dalam kehidupan dunia") |
 | 20 | **Seratus ribu orang, atau lebih** (angka utama episode) | **QS 37:147** (Kemenag: "Kami mengutusnya kepada seratus ribu (orang) atau lebih") — diucapkan di narasi dan tampil di layar sebagai "100.000+" |
 
@@ -109,6 +109,48 @@ Hasil per item:
 
 Kesimpulan: klaim "terjemahan Kemenag persis kata demi kata" untuk doa Nabi Yunus kini
 terverifikasi langsung terhadap sumber resmi Kemenag, bukan hanya cermin API pihak ketiga.
+
+## Pembaruan v2 (2026-12-01) — setiap penyebutan di narasi adalah "Nabi Yunus"
+
+Perintah user setelah menonton final v1: *"vo nya itu setiap ngomong nabi yunus ada nabi nya
+jngn yunus doang"*. Lima beat yang semula menyebut nama beliau tanpa "Nabi" diubah (teks lain
+tidak berubah satu kata pun; doa beat 12–14 dan beat 10 tetap persis redaksi Kemenag):
+
+- Beat 3: "Yunus pergi…" → "**Nabi Yunus** pergi dalam keadaan marah."
+- Beat 7: "Undian jatuh pada Yunus. Diundi lagi, tetap Yunus." → "…pada **Nabi Yunus**. Diundi
+  lagi, tetap **Nabi Yunus**."
+- Beat 8: "Yunus terjun…" → "**Nabi Yunus** terjun ke laut yang mengamuk."
+- Beat 11: "Di dalam gelap, Yunus berdoa:" → "Di dalam gelap, **Nabi Yunus** berdoa:"
+- Beat 18: "Yunus pulih…" → "**Nabi Yunus** pulih dan kembali ke Niniwe."
+
+Seluruh rantai dibangun ulang (voice_muse speed 115 → alignment 144/144 kata, 98% cocok →
+plan.py → sfx.py): total baru **1740 frame = 58,0 detik** (masih dalam standar 45–60 detik).
+Verifikasi dari words.json baru: 7 token "Yunus", **semuanya** didahului "Nabi"; doa tetap
+identik kata-per-kata dengan teks Kemenag terverifikasi. Pasangan jeda `gaps.pairs`
+"gelap|Yunus" diganti kuncinya menjadi "gelap|Nabi" (nilai sama 0,2 dtk — hanya penyesuaian
+kunci pasangan kata, bukan perubahan kata narasi). Karena tanda-tangan cache voice_muse
+mencakup seluruh naskah, semua beat terekam ulang dari teksnya (fenomena yang sama seperti
+perbaikan beat 10; teks terverifikasi identik kecuali lima beat di atas).
+
+Dua perbaikan visual dari tangkapan layar user atas final v1, dibuktikan dengan pengukuran
+piksel pada still resolusi penuh:
+
+- **Chip sumber QS (S24):** pil lama semi-transparan (opacity 0,72) dan lebih sempit dari
+  teksnya (teks 380 px vs pil ±306 px — "QS" dan "147" menonjol keluar, jendela gedung
+  menembus tepat di pemisah "·"). Dibangun ulang ke standar pil: **opak penuh** (interior
+  satu warna rata, simpangan baku ±1,7/kanal pada 11.884 piksel — tidak ada bentuk latar yang
+  menembus), letter-spacing 3→2 (tinta 365 px), lebar pil 432 satuan dunia dengan bantalan
+  tinta 15/16 px, tinggi pil ÷ tinggi huruf kapital = **1,68**, pusat tinta (539, 1043) vs
+  pusat pil (540, 1042,8) — tepat tengah dua sumbu.
+- **Bintik hiu paus (S25/S26):** lapisan bintik kini **terpotong (clipPath) ke jalur outline
+  tubuh** yang sama persis, jadi tidak ada piksel bintik yang bisa tergambar di luar siluet.
+  Bukti beda gambar before/after satu frame penuh: S25 berubah tepat 215 piksel dan S26
+  tepat 228 piksel — masing-masing satu cakram bintik yang tadinya melayang di air terbuka
+  (di atas tepi tubuh / di belakang ekor); semua bintik di dalam tubuh utuh tidak berubah.
+
+Stem musik senyap diperbarui mengikuti panjang baru (58,4 dtk, sampel maksimum mutlak 0) dan
+entri timeline `"music": "kisah-yunus/music.wav", "musicVol": 0` dipertahankan — pola yang
+sama yang membuat stitch v1 berhasil.
 
 ## Sengaja DISINGKIRKAN (tidak ada dasar ayat/tafsir yang kokoh, atau diperselisihkan)
 

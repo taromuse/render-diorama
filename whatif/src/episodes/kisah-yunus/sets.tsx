@@ -326,7 +326,7 @@ export const IkanBesar: React.FC<{ t: number; mulut?: number; s?: number }> = ({
  * The whale shark for the coda — drawn as itself (spotted, wide-mouthed, gentle), clearly a
  * modern-science drawing, not the fish of the story.
  */
-export const HiuPaus: React.FC<{ t: number; s?: number }> = ({ t, s = 1 }) => {
+export const HiuPaus: React.FC<{ t: number; s?: number; id?: string }> = ({ t, s = 1, id = 'hiupaus' }) => {
   const sway = Math.sin(t * 0.07) * 5;
   const spots: [number, number, number][] = [];
   for (let i = 0; i < 46; i++) {
@@ -334,16 +334,25 @@ export const HiuPaus: React.FC<{ t: number; s?: number }> = ({ t, s = 1 }) => {
     const py = -120 + rnd(9, i) * 190 - Math.abs(px) * 0.06;
     spots.push([px, py, 6 + rnd(5, i) * 7]);
   }
+  const bodyPath = 'M -540 0 Q -520 -120 -300 -158 Q 160 -196 440 -52 Q 520 0 440 52 Q 160 186 -300 150 Q -520 118 -540 0 Z';
   return (
     <g transform={`scale(${s})`}>
+      <defs>
+        <clipPath id={`${id}-bodyclip`}>
+          <path d={bodyPath} />
+        </clipPath>
+      </defs>
       <g transform={`rotate(${sway} 460 0)`}>
         <path d="M 450 -14 Q 580 -130 648 -140 Q 606 -24 632 0 Q 606 24 648 140 Q 580 130 450 14 Z" fill="#33566B" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       </g>
-      <path d="M -540 0 Q -520 -120 -300 -158 Q 160 -196 440 -52 Q 520 0 440 52 Q 160 186 -300 150 Q -520 118 -540 0 Z" fill="#46687E" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <path d={bodyPath} fill="#46687E" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
       <path d="M -500 66 Q -220 150 220 108 Q 400 88 452 30 Q 320 176 -220 152 Q -440 132 -500 66 Z" fill="#C8D8DE" opacity={0.8} />
-      {spots.map(([px, py, r], i) => (
-        <circle key={i} cx={px} cy={py} r={r} fill="#E8F0F2" opacity={0.75} />
-      ))}
+      {/* spots are clipped to the body outline: no spot pixel can render outside the silhouette */}
+      <g clipPath={`url(#${id}-bodyclip)`}>
+        {spots.map(([px, py, r], i) => (
+          <circle key={i} cx={px} cy={py} r={r} fill="#E8F0F2" opacity={0.75} />
+        ))}
+      </g>
       <path d="M -80 -168 Q 30 -228 150 -176 Q 40 -150 -80 -168 Z" fill="#33566B" stroke={INK} strokeWidth={5} />
       <path d="M -280 96 Q -210 186 -120 172 Q -200 100 -280 96 Z" fill="#33566B" stroke={INK} strokeWidth={5} />
       <path d="M -420 -96 Q -368 0 -420 100" stroke="#2A475A" strokeWidth={8} fill="none" strokeLinecap="round" />

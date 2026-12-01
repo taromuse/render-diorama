@@ -19,7 +19,7 @@
   },
   {
    "beat": "3 he leaves in anger (footprints at the city gate, dusk)",
-   "text": "Yunus pergi dalam keadaan marah."
+   "text": "Nabi Yunus pergi dalam keadaan marah."
   },
   {
    "beat": "4 he runs to the laden ship (title card over the harbour)",
@@ -35,11 +35,11 @@
   },
   {
    "beat": "7 the lot falls on Yunus, again and again",
-   "text": "Undian jatuh pada Yunus. Diundi lagi, tetap Yunus."
+   "text": "Undian jatuh pada Nabi Yunus. Diundi lagi, tetap Nabi Yunus."
   },
   {
    "beat": "8 he casts himself into the raging sea",
-   "text": "Yunus terjun ke laut yang mengamuk."
+   "text": "Nabi Yunus terjun ke laut yang mengamuk."
   },
   {
    "beat": "9 a great fish swallows him",
@@ -51,7 +51,7 @@
   },
   {
    "beat": "11 in the darkness, he prays",
-   "text": "Di dalam gelap, Yunus berdoa:"
+   "text": "Di dalam gelap, Nabi Yunus berdoa:"
   },
   {
    "beat": "12 the doa, line 1 (Kemenag verbatim)",
@@ -79,7 +79,7 @@
   },
   {
    "beat": "18 he recovers and returns to Niniwe",
-   "text": "Yunus pulih dan kembali ke Niniwe."
+   "text": "Nabi Yunus pulih dan kembali ke Niniwe."
   },
   {
    "beat": "19 the whole city believes; the punishment is lifted",
@@ -406,7 +406,7 @@
    "meter|Kisah": 0.4,
    "marah|Ia": 0.3,
    "Yunus|Diundi": 0.18,
-   "gelap|Yunus": 0.2
+   "gelap|Nabi": 0.2
   }
  },
  "voice": {

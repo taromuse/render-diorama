@@ -523,8 +523,11 @@ const S24: React.FC<ShotProps> = ({ t }) => {
         </text>
       </g>
       <g transform="translate(540 1120)" opacity={clamp((t - 14) / 10)}>
-        <rect x={-172} y={-37} width={344} height={74} rx={37} fill="#0B0816" opacity={0.72} />
-        <text y={13} textAnchor="middle" fontFamily={FONT.ui} fontSize={33} letterSpacing={3} fill="#F6EFE3">
+        {/* house pill standard: fully opaque, sized to the measured ink (380 px @ ls3 -> ~363 px @ ls2)
+            + 13 px pads each side, height 1.67x cap height; ink centred both axes (x=1 offsets the
+            trailing letter-spacing advance) */}
+        <rect x={-216} y={-21} width={432} height={42} rx={21} fill="#0B0816" />
+        <text x={1} y={11} textAnchor="middle" fontFamily={FONT.ui} fontSize={33} letterSpacing={2} fill="#F6EFE3">
           QS AS-SAFFAT · 147
         </text>
       </g>
@@ -548,7 +551,7 @@ const S25: React.FC<ShotProps> = ({ t, len }) => {
     <Frame cam={camV(540, 960, 1.0)}>
       <BawahLaut id="s25" t={t} />
       <g transform={`translate(${x} 900)`}>
-        <HiuPaus t={t} s={1.0} />
+        <HiuPaus t={t} s={1.0} id="s25" />
       </g>
       <g fill="#0A2E44" opacity={0.8}>
         <path d="M 120 1500 q 60 -26 120 0 q -60 20 -120 0 Z" />
@@ -572,7 +575,7 @@ const S26: React.FC<ShotProps> = ({ t }) => {
         <circle cx={26} cy={-16} r={10} fill="#DFAF7E" stroke={INK} strokeWidth={3} />
       </g>
       <g transform="translate(540 950)">
-        <HiuPaus t={t} s={1.02} />
+        <HiuPaus t={t} s={1.02} id="s26" />
       </g>
       {/* the measuring bracket */}
       <g opacity={draw}>

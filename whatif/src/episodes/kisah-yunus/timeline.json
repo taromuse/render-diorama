@@ -2,222 +2,222 @@
  "slug": "kisah-yunus",
  "title": "KISAH NABI YUNUS DAN IKAN BESAR",
  "fps": 30,
- "total": 1714,
+ "total": 1740,
  "segments": [
   {
    "shot": "S1",
    "a": 0,
-   "b": 87,
+   "b": 85,
    "t0": 0,
-   "t1": 87,
+   "t1": 85,
    "line": "Di kota Niniwe, Allah mengutus Nabi Yunus."
   },
   {
    "shot": "S2",
-   "a": 87,
-   "b": 144,
+   "a": 85,
+   "b": 146,
    "t0": 0,
-   "t1": 57,
-   "line": "Kaumnya menolak seruannya. Yunus"
+   "t1": 61,
+   "line": "Kaumnya menolak seruannya. Nabi Yunus"
   },
   {
    "shot": "S3",
-   "a": 144,
-   "b": 194,
+   "a": 146,
+   "b": 196,
    "t0": 0,
    "t1": 50,
    "line": "pergi dalam keadaan marah."
   },
   {
    "shot": "S4",
-   "a": 194,
-   "b": 267,
+   "a": 196,
+   "b": 273,
    "t0": 0,
-   "t1": 73,
+   "t1": 77,
    "line": "Ia berlari ke kapal yang penuh muatan."
   },
   {
    "shot": "S5",
-   "a": 267,
-   "b": 310,
+   "a": 273,
+   "b": 316,
    "t0": 0,
    "t1": 43,
    "line": "Badai besar datang."
   },
   {
    "shot": "S6",
-   "a": 310,
-   "b": 358,
+   "a": 316,
+   "b": 362,
    "t0": 0,
-   "t1": 48,
+   "t1": 46,
    "line": "Kapal hampir tenggelam."
   },
   {
    "shot": "S7",
-   "a": 358,
-   "b": 420,
+   "a": 362,
+   "b": 429,
    "t0": 0,
-   "t1": 62,
+   "t1": 67,
    "line": "Awak kapal mengundi siapa yang turun."
   },
   {
    "shot": "S8",
-   "a": 420,
-   "b": 464,
+   "a": 429,
+   "b": 483,
    "t0": 0,
-   "t1": 44,
-   "line": "Undian jatuh pada Yunus."
+   "t1": 54,
+   "line": "Undian jatuh pada Nabi Yunus."
   },
   {
    "shot": "S9",
-   "a": 464,
-   "b": 523,
+   "a": 483,
+   "b": 566,
    "t0": 0,
-   "t1": 59,
-   "line": "Diundi lagi, tetap Yunus. Yunus"
+   "t1": 83,
+   "line": "Diundi lagi, tetap Nabi Yunus. Nabi Yunus"
   },
   {
    "shot": "S10",
-   "a": 523,
-   "b": 572,
+   "a": 566,
+   "b": 617,
    "t0": 0,
-   "t1": 49,
+   "t1": 51,
    "line": "terjun ke laut yang mengamuk."
   },
   {
    "shot": "S11",
-   "a": 572,
-   "b": 597,
+   "a": 617,
+   "b": 642,
    "t0": 0,
    "t1": 25,
    "line": "Seekor ikan besar"
   },
   {
    "shot": "S12",
-   "a": 597,
-   "b": 690,
+   "a": 642,
+   "b": 734,
    "t0": 0,
-   "t1": 93,
+   "t1": 92,
    "line": "menelannya. Kegelapan yang berlapis- lapis. Di dalam"
   },
   {
    "shot": "S13",
-   "a": 690,
-   "b": 745,
+   "a": 734,
+   "b": 802,
    "t0": 0,
-   "t1": 55,
-   "line": "gelap, Yunus berdoa:"
+   "t1": 68,
+   "line": "gelap, Nabi Yunus berdoa:"
   },
   {
    "shot": "S14",
-   "a": 745,
-   "b": 808,
+   "a": 802,
+   "b": 857,
    "t0": 0,
-   "t1": 63,
+   "t1": 55,
    "line": "Tidak ada tuhan selain Engkau."
   },
   {
    "shot": "S15",
-   "a": 808,
-   "b": 926,
+   "a": 857,
+   "b": 971,
    "t0": 0,
-   "t1": 118,
+   "t1": 114,
    "line": "Maha Suci Engkau. Sesungguhnya aku termasuk orang- orang zalim. Allah"
   },
   {
    "shot": "S16",
-   "a": 926,
-   "b": 965,
+   "a": 971,
+   "b": 1010,
    "t0": 0,
    "t1": 39,
    "line": "mengabulkan doanya."
   },
   {
    "shot": "S17",
-   "a": 965,
-   "b": 1009,
+   "a": 1010,
+   "b": 1055,
    "t0": 0,
-   "t1": 44,
+   "t1": 45,
    "line": "Laut pun tenang. Ikan"
   },
   {
    "shot": "S18",
-   "a": 1009,
-   "b": 1085,
+   "a": 1055,
+   "b": 1122,
    "t0": 0,
-   "t1": 76,
+   "t1": 67,
    "line": "melemparkannya ke daratan yang tandus. Ia"
   },
   {
    "shot": "S19",
-   "a": 1085,
-   "b": 1131,
+   "a": 1122,
+   "b": 1163,
    "t0": 0,
-   "t1": 46,
+   "t1": 41,
    "line": "terbaring sakit. Lalu"
   },
   {
    "shot": "S20",
-   "a": 1131,
-   "b": 1211,
+   "a": 1163,
+   "b": 1240,
    "t0": 0,
-   "t1": 80,
-   "line": "tumbuhlah pohon labu menaunginya. Yunus"
+   "t1": 77,
+   "line": "tumbuhlah pohon labu menaunginya. Nabi Yunus"
   },
   {
    "shot": "S21",
-   "a": 1211,
-   "b": 1268,
+   "a": 1240,
+   "b": 1294,
    "t0": 0,
-   "t1": 57,
+   "t1": 54,
    "line": "pulih dan kembali ke Niniwe."
   },
   {
    "shot": "S22",
-   "a": 1268,
-   "b": 1332,
+   "a": 1294,
+   "b": 1360,
    "t0": 0,
-   "t1": 64,
+   "t1": 66,
    "line": "Kali ini, seluruh kota beriman, dan"
   },
   {
    "shot": "S23",
-   "a": 1332,
-   "b": 1388,
+   "a": 1360,
+   "b": 1413,
    "t0": 0,
-   "t1": 56,
+   "t1": 53,
    "line": "azab diangkat dari mereka."
   },
   {
    "shot": "S24",
-   "a": 1388,
-   "b": 1467,
+   "a": 1413,
+   "b": 1487,
    "t0": 0,
-   "t1": 79,
+   "t1": 74,
    "line": "Seratus ribu orang, atau lebih. Ikan"
   },
   {
    "shot": "S25",
-   "a": 1467,
-   "b": 1549,
+   "a": 1487,
+   "b": 1569,
    "t0": 0,
    "t1": 82,
    "line": "terbesar yang dikenal sains adalah hiu paus."
   },
   {
    "shot": "S26",
-   "a": 1549,
-   "b": 1625,
+   "a": 1569,
+   "b": 1650,
    "t0": 0,
-   "t1": 76,
+   "t1": 81,
    "line": "Panjangnya bisa mencapai dua belas meter."
   },
   {
    "shot": "S27",
-   "a": 1625,
-   "b": 1714,
+   "a": 1650,
+   "b": 1740,
    "t0": 0,
-   "t1": 89,
+   "t1": 90,
    "line": "Kisah nabi apa lagi yang mau kamu dengar?"
   }
  ],
@@ -225,8 +225,8 @@
   {
    "id": "S1",
    "size": "wide",
-   "key": 43,
-   "len": 87,
+   "key": 42,
+   "len": 85,
    "first": 0,
    "line": "Di kota Niniwe, Allah mengutus Nabi Yunus.",
    "note": "Niniwe at day: sandstone walls and domed roofs, tiny townspeople, desert light"
@@ -234,10 +234,10 @@
   {
    "id": "S2",
    "size": "medium",
-   "key": 28,
-   "len": 57,
-   "first": 87,
-   "line": "Kaumnya menolak seruannya. Yunus",
+   "key": 30,
+   "len": 61,
+   "first": 85,
+   "line": "Kaumnya menolak seruannya. Nabi Yunus",
    "note": "three townspeople in plain robes: arms crossed, one turns away — the rejection"
   },
   {
@@ -245,16 +245,16 @@
    "size": "wide",
    "key": 25,
    "len": 50,
-   "first": 144,
+   "first": 146,
    "line": "pergi dalam keadaan marah.",
    "note": "the city gate at dusk; a trail of footprints leads away from it into the desert (no figure)"
   },
   {
    "id": "S4",
    "size": "title, wide",
-   "key": 36,
-   "len": 73,
-   "first": 194,
+   "key": 38,
+   "len": 77,
+   "first": 196,
    "line": "Ia berlari ke kapal yang penuh muatan.",
    "note": "the Zamrud E3 title over the harbour: the laden ship at the dock, sailors loading crates below"
   },
@@ -263,52 +263,52 @@
    "size": "wide",
    "key": 21,
    "len": 43,
-   "first": 267,
+   "first": 273,
    "line": "Badai besar datang.",
    "note": "the ship at open sea under a sky that darkens; the first big waves rise"
   },
   {
    "id": "S6",
    "size": "wide",
-   "key": 24,
-   "len": 48,
-   "first": 310,
+   "key": 23,
+   "len": 46,
+   "first": 316,
    "line": "Kapal hampir tenggelam.",
    "note": "the storm: the ship tilts hard on huge waves, rain streaks, black sky"
   },
   {
    "id": "S7",
    "size": "medium",
-   "key": 31,
-   "len": 62,
-   "first": 358,
+   "key": 33,
+   "len": 67,
+   "first": 362,
    "line": "Awak kapal mengundi siapa yang turun.",
    "note": "on deck in the storm: sailors grip the mast and rail; a wave breaks over the bow"
   },
   {
    "id": "S8",
    "size": "macro insert",
-   "key": 22,
-   "len": 44,
-   "first": 420,
-   "line": "Undian jatuh pada Yunus.",
+   "key": 27,
+   "len": 54,
+   "first": 429,
+   "line": "Undian jatuh pada Nabi Yunus.",
    "note": "hands over a bowl of marked lot-sticks; one stick is drawn out"
   },
   {
    "id": "S9",
    "size": "medium",
-   "key": 29,
-   "len": 59,
-   "first": 464,
-   "line": "Diundi lagi, tetap Yunus. Yunus",
+   "key": 41,
+   "len": 83,
+   "first": 483,
+   "line": "Diundi lagi, tetap Nabi Yunus. Nabi Yunus",
    "note": "the sailors' shocked faces, all looking off-frame (toward Yunus, never shown)"
   },
   {
    "id": "S10",
    "size": "wide",
-   "key": 24,
-   "len": 49,
-   "first": 523,
+   "key": 25,
+   "len": 51,
+   "first": 566,
    "line": "terjun ke laut yang mengamuk.",
    "note": "the ship's rail and a great splash below it; the sea rages (no figure, no silhouette)"
   },
@@ -317,7 +317,7 @@
    "size": "wide",
    "key": 12,
    "len": 25,
-   "first": 572,
+   "first": 617,
    "line": "Seekor ikan besar",
    "note": "underwater: a huge fish glides in through deep blue, mouth closed"
   },
@@ -325,35 +325,35 @@
    "id": "S12",
    "size": "medium",
    "key": 46,
-   "len": 93,
-   "first": 597,
+   "len": 92,
+   "first": 642,
    "line": "menelannya. Kegelapan yang berlapis- lapis. Di dalam",
    "note": "the fish's mouth opens and closes; the water swirls; darkness takes the frame"
   },
   {
    "id": "S13",
    "size": "dark",
-   "key": 27,
-   "len": 55,
-   "first": 690,
-   "line": "gelap, Yunus berdoa:",
+   "key": 34,
+   "len": 68,
+   "first": 734,
+   "line": "gelap, Nabi Yunus berdoa:",
    "note": "inside the fish: near-black, faint rib arcs, one small soft light; a slow push-in"
   },
   {
    "id": "S14",
    "size": "dark",
-   "key": 31,
-   "len": 63,
-   "first": 745,
+   "key": 27,
+   "len": 55,
+   "first": 802,
    "line": "Tidak ada tuhan selain Engkau.",
    "note": "the darkness; the light steadies; the doa's first Latin line fades in under it"
   },
   {
    "id": "S15",
    "size": "dark",
-   "key": 59,
-   "len": 118,
-   "first": 808,
+   "key": 57,
+   "len": 114,
+   "first": 857,
    "line": "Maha Suci Engkau. Sesungguhnya aku termasuk orang- orang zalim. Allah",
    "note": "the doa complete: three Latin lines under the growing light"
   },
@@ -362,7 +362,7 @@
    "size": "dark to light",
    "key": 19,
    "len": 39,
-   "first": 926,
+   "first": 971,
    "line": "mengabulkan doanya.",
    "note": "the light expands and brightens — the answer; darkness lifts at the edges"
   },
@@ -370,71 +370,71 @@
    "id": "S17",
    "size": "wide",
    "key": 22,
-   "len": 44,
-   "first": 965,
+   "len": 45,
+   "first": 1010,
    "line": "Laut pun tenang. Ikan",
    "note": "dawn: a flat calm sea; the great fish's back breaks the surface"
   },
   {
    "id": "S18",
    "size": "wide",
-   "key": 38,
-   "len": 76,
-   "first": 1009,
+   "key": 33,
+   "len": 67,
+   "first": 1055,
    "line": "melemparkannya ke daratan yang tandus. Ia",
    "note": "the shoreline: the fish at the waterline casts forth — a soft light rests on the wet sand as it slides back"
   },
   {
    "id": "S19",
    "size": "medium",
-   "key": 23,
-   "len": 46,
-   "first": 1085,
+   "key": 20,
+   "len": 41,
+   "first": 1122,
    "line": "terbaring sakit. Lalu",
    "note": "the empty shore in weak morning light; the soft light rests low on the sand (he lies there, unseen)"
   },
   {
    "id": "S20",
    "size": "medium",
-   "key": 40,
-   "len": 80,
-   "first": 1131,
-   "line": "tumbuhlah pohon labu menaunginya. Yunus",
+   "key": 38,
+   "len": 77,
+   "first": 1163,
+   "line": "tumbuhlah pohon labu menaunginya. Nabi Yunus",
    "note": "a sprout pushes up beside the light; vines run; big gourd leaves scale in and shade it"
   },
   {
    "id": "S21",
    "size": "wide",
-   "key": 28,
-   "len": 57,
-   "first": 1211,
+   "key": 27,
+   "len": 54,
+   "first": 1240,
    "line": "pulih dan kembali ke Niniwe.",
    "note": "footprints lead away from the gourd plant, across the sand toward the city on the hill"
   },
   {
    "id": "S22",
    "size": "wide",
-   "key": 32,
-   "len": 64,
-   "first": 1268,
+   "key": 33,
+   "len": 66,
+   "first": 1294,
    "line": "Kali ini, seluruh kota beriman, dan",
    "note": "the city gate in the morning: a crowd of townspeople, heads bowed, hands raised — the city believes"
   },
   {
    "id": "S23",
    "size": "wide",
-   "key": 28,
-   "len": 56,
-   "first": 1332,
+   "key": 26,
+   "len": 53,
+   "first": 1360,
    "line": "azab diangkat dari mereka.",
    "note": "over the city the dark cloud band lifts and morning light spreads — the punishment removed"
   },
   {
    "id": "S24",
    "size": "readout",
-   "key": 39,
-   "len": 79,
-   "first": 1388,
+   "key": 37,
+   "len": 74,
+   "first": 1413,
    "line": "Seratus ribu orang, atau lebih. Ikan",
    "note": "the hero readout over the city: 100.000+ ORANG ATAU LEBIH"
   },
@@ -443,25 +443,25 @@
    "size": "schematic",
    "key": 41,
    "len": 82,
-   "first": 1467,
+   "first": 1487,
    "line": "terbesar yang dikenal sains adalah hiu paus.",
    "note": "coda: a whale shark glides across deep blue; label IKAN TERBESAR HARI INI"
   },
   {
    "id": "S26",
    "size": "schematic",
-   "key": 38,
-   "len": 76,
-   "first": 1549,
+   "key": 40,
+   "len": 81,
+   "first": 1569,
    "line": "Panjangnya bisa mencapai dua belas meter.",
    "note": "the whale shark held with a measuring bracket: 12 METER; a tiny boat above for scale"
   },
   {
    "id": "S27",
    "size": "wide",
-   "key": 44,
-   "len": 89,
-   "first": 1625,
+   "key": 45,
+   "len": 90,
+   "first": 1650,
    "line": "Kisah nabi apa lagi yang mau kamu dengar?",
    "note": "closing wide: Niniwe and the calm sea under a gentle morning sky"
   }
@@ -471,21 +471,21 @@
    "kind": "shake",
    "amp": 6,
    "len": 10,
-   "f": 310
+   "f": 316
   },
   {
    "kind": "flash",
    "color": "#FFE9BB",
    "o": 0.45,
-   "f": 926
+   "f": 971
   }
  ],
  "audio": {
   "voiceVol": 0.8,
-  "sfxVol": 0.5225,
+  "sfxVol": 0.482,
+  "musicVol": 0,
   "voice": "kisah-yunus/voice.wav",
   "sfx": "kisah-yunus/sfx.wav",
-  "music": "kisah-yunus/music.wav",
-  "musicVol": 0
+  "music": "kisah-yunus/music.wav"
  }
 }
