@@ -30,7 +30,9 @@ export const Cahaya: React.FC<{ id: string; x: number; y: number; r: number; kua
       </radialGradient>
     </defs>
     <circle cx={x} cy={y} r={r} fill={`url(#${id})`} />
-    <circle cx={x} cy={y} r={r * 0.16} fill="#FFF8E2" opacity={0.9 * kuat} />
+    {/* no hard core disc: a solid centre circle read as a grey disc stuck to the
+        Ka'bah's face in S9 and as a stray disc on the cliff in S7 — the soft
+        radial gradient alone carries the glow */}
   </g>
 );
 
@@ -315,12 +317,12 @@ export const HalamanKabah: React.FC<{ id: string; t: number; pagi?: boolean }> =
     <circle cx={890} cy={290} r={58} fill="#FFE9A8" />
     {/* the hills behind the town */}
     <path d="M -700 1150 Q -300 830 200 1010 Q 700 830 1200 1000 Q 1550 900 1800 1060 L 1800 1250 L -700 1250 Z" fill={ROCK} opacity={0.85} />
-    {/* low buildings flanking the court */}
-    {[-560, -330, 830, 1060].map((hx, i) => (
-      <g key={i}>
-        <rect x={hx} y={1020 + (i % 2) * 40} width={210} height={230} fill={i % 2 ? STONE : '#EBD3A4'} stroke={INK} strokeWidth={4} />
-        <rect x={hx + 78} y={1090 + (i % 2) * 40} width={52} height={76} rx={24} fill="#54382A" />
-      </g>
+    {/* low houses flanking the court — the same RumahKota houses as the distant
+        town (parapet lip, arched door on the base line, framed windows), grounded
+        on the court's edge line. The old inline boxes here (plain rect + a single
+        pill opening) were never upgraded when MakkahJauh's houses were fixed. */}
+    {([[-580, 190, 118], [-370, 160, 100], [-190, 180, 110], [800, 170, 105], [990, 150, 95], [1150, 180, 112]] as const).map(([hx, hw, hh], i) => (
+      <RumahKota key={i} x={hx} base={1258} w={hw} h={hh} i={i} />
     ))}
     {/* the courtyard pavement */}
     <rect x={-700} y={1250} width={2500} height={1210} fill="#E3D3AC" />
@@ -340,6 +342,12 @@ export const BukitKota: React.FC<{ id: string; t: number }> = ({ id }) => (
     {/* the near hill, filling the lower frame */}
     <path d="M -700 1960 L -700 1500 Q -200 1180 300 1300 Q 800 1420 1200 1150 Q 1560 920 1800 1010 L 1800 1960 Z" fill={ROCK} />
     <path d="M -700 1960 L -700 1700 Q 0 1420 500 1520 Q 1050 1620 1800 1300 L 1800 1960 Z" fill={ROCK_D} opacity={0.75} />
+    {/* a rocky knoll on the slope at x 590..820: it lifts the hill's edge above the
+        top of MakkahJauh's back-row house at [660,1388,96,60] (roofline y 1320),
+        whose roof+parapet sliver used to peek over the hill edge at path level and
+        read as a plank lying across the path. The knoll's edge stays at y ≈1280–1300
+        across the house's span, so nothing of the house shows in this shot. */}
+    <path d="M 596 1470 Q 700 1100 806 1450 L 820 1560 L 590 1560 Z" fill={ROCK} />
     {/* the winding path, drawn as a pale ribbon climbing the slope */}
     <path d="M 130 1960 Q 320 1700 300 1560 Q 290 1440 520 1400 Q 760 1360 830 1240 Q 900 1120 1150 1080" stroke={SAND} strokeWidth={44} fill="none" strokeLinecap="round" opacity={0.85} />
     <path d="M 130 1960 Q 320 1700 300 1560 Q 290 1440 520 1400 Q 760 1360 830 1240 Q 900 1120 1150 1080" stroke={SAND_D} strokeWidth={5} fill="none" strokeDasharray="26 30" opacity={0.7} />
@@ -448,9 +456,6 @@ export const Gajah: React.FC<{
     );
   };
 
-  // lantai kuku kaki depan saat berlutut (kaki terlipat rata)
-  const nailX = lerp(-168, -96, k);
-  const nailY = lerp(-4, -36, k);
   const fadeLipat = clamp(k / 0.15); // 0 = kaki tiang, 1 = kaki terlipat
 
   const nostril = rp(-304, -12);
@@ -481,7 +486,21 @@ export const Gajah: React.FC<{
       {/* kaki belakang sisi jauh (lebih gelap) */}
       <g transform={`translate(0 ${bodyY}) rotate(${pitch} 190 -170)`}>
         {legCol(200, Math.PI, true)}
-        {legCol(-126, Math.PI * 0.5, true)}
+        {/* the far front leg: a standing column while walking, but as the kneel
+            completes it folds too — a straight far leg left standing beside the
+            folded near leg overlapped it at the knee and broke the kneel's read.
+            It fades out as a folded far leg (darker, offset behind the near fold)
+            fades in. */}
+        <g opacity={1 - fadeLipat}>{legCol(-126, Math.PI * 0.5, true)}</g>
+        {fadeLipat > 0 ? (
+          <g opacity={fadeLipat}>
+            <path d="M -146 -192 L -192 -42 L -100 -38" stroke={INK} strokeWidth={58} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M -146 -192 L -192 -42 L -100 -38" stroke={gelap} strokeWidth={50} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            {[-13, 0, 13].map((d) => (
+              <ellipse key={d} cx={-100 + d} cy={-16} rx={6.5} ry={5} fill={kuku} stroke={INK} strokeWidth={2} />
+            ))}
+          </g>
+        ) : null}
       </g>
 
       {/* kaki belakang sisi dekat */}
@@ -502,14 +521,17 @@ export const Gajah: React.FC<{
             {/* kerutan di lutut */}
             <path d={`M ${kneeX - 22} ${kneeY - 4} Q ${kneeX} ${kneeY + 6} ${kneeX + 22} ${kneeY - 4}`} {...kerut} />
             <path d={`M ${kneeX - 20} ${kneeY + 8} Q ${kneeX} ${kneeY + 18} ${kneeX + 20} ${kneeY + 8}`} {...kerut} />
-            {/* kuku kaki depan */}
-            {[-16, 0, 16].map((d) => (
+            {/* kuku kaki depan: a horizontal row along the folded foot's
+                ground-facing edge, glued to the foot end as it folds. (The old
+                formula rotated the row with k into a vertical column of white
+                dots floating on the foot's rear end-face at shin height.) */}
+            {[-15, 0, 15].map((d) => (
               <ellipse
                 key={d}
-                cx={nailX + lerp(d, 0, k)}
-                cy={nailY + lerp(0, d, k) + lerp(2, 0, k)}
-                rx={lerp(8, 6, k)}
-                ry={lerp(6, 8, k)}
+                cx={footX + d}
+                cy={footY + 21}
+                rx={7}
+                ry={5.5}
                 fill={kuku}
                 stroke={INK}
                 strokeWidth={2}
@@ -966,9 +988,12 @@ export const Burung: React.FC<{ x: number; y: number; s?: number; t: number; fas
       </g>
       {batu ? (
         <g>
-          <line x1={-4} y1={12} x2={-6} y2={22} stroke={INK} strokeWidth={3} />
-          <line x1={6} y1={12} x2={5} y2={22} stroke={INK} strokeWidth={3} />
-          <path d="M -13 22 L 12 22 L 8 38 L -9 38 Z" fill="#8A4A38" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <line x1={-4} y1={12} x2={-6} y2={24} stroke={INK} strokeWidth={3} />
+          <line x1={6} y1={12} x2={5} y2={24} stroke={INK} strokeWidth={3} />
+          {/* the SAME irregular cracked hexagon as the falling stones in BatuJatuh
+              (was a perfect trapezoid that read as a brown flower-pot at S15's scale) */}
+          <path d="M -14 35 L -4.9 22 L 8.1 25.9 L 12 38.9 L 1.6 48 L -10.1 44.1 Z" fill="#8A4A38" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M -7.5 30.4 L -1 36.6 L 5.2 29.6" stroke="#5E2F22" strokeWidth={2.4} fill="none" />
         </g>
       ) : null}
     </g>
@@ -990,14 +1015,28 @@ export const Kawanan: React.FC<{ t: number; n?: number; s?: number; batu?: boole
 
 /** Falling stones: a field of small baked-clay stones slanting down with speed
  *  streaks. `rapat` (0..1) sets how many show. Stones are dark red-brown with a
- *  crack line — sijjil, baked clay. */
-export const BatuJatuh: React.FC<{ t: number; n?: number; rapat?: number; s?: number }> = ({ t, n = 42, rapat = 1, s = 1 }) => (
+ *  crack line — sijjil, baked clay.
+ *  When `burung` (the flock's bird positions, in the caller's world coords) is
+ *  given, every stone spawns at a bird's feet and falls from there — the rain
+ *  visibly comes FROM the flock. (Without it the stones used to spawn at random
+ *  x across the full width, raining from an empty sky hundreds of px from the
+ *  nearest bird.) S17's macro insert calls it without `burung`, unchanged. */
+export const BatuJatuh: React.FC<{ t: number; n?: number; rapat?: number; s?: number; burung?: { x: number; y: number }[] }> = ({ t, n = 42, rapat = 1, s = 1, burung }) => (
   <g>
     {Array.from({ length: n }).map((_, i) => {
       if (i / n > rapat) return null;
-      const x = rnd(97, i) * 1900 - 420;
       const speed = 30 + (i % 5) * 5;
-      const y = ((rnd(101, i) * 1500 + t * speed) % 1750) - 160;
+      let x: number;
+      let y: number;
+      if (burung && burung.length > 0) {
+        const b = burung[i % burung.length];
+        const fallH = Math.max(240, 1640 - b.y);
+        x = b.x + (rnd(97, i) - 0.5) * 44;
+        y = b.y + ((rnd(101, i) * fallH + t * speed) % fallH);
+      } else {
+        x = rnd(97, i) * 1900 - 420;
+        y = ((rnd(101, i) * 1500 + t * speed) % 1750) - 160;
+      }
       const r = (8 + rnd(103, i) * 7) * s;
       return (
         <g key={i} transform={`translate(${x} ${y}) rotate(${(rnd(107, i) - 0.5) * 50})`}>

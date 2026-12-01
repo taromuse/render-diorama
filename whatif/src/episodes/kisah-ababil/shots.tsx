@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  FONT, ShotProps, clamp, lerp, easeOut, backOut, kf, camV,
+  FONT, ShotProps, clamp, lerp, easeOut, backOut, kf, camV, rnd,
 } from '../../engine';
 import {
   Cahaya, Figur, Panji, Kabah, PadangLembah, MakkahJauh, HalamanKabah, BukitKota,
@@ -198,22 +198,33 @@ const S5: React.FC<ShotProps> = ({ t }) => (
 );
 
 const S6: React.FC<ShotProps> = ({ t }) => (
-  <Frame cam={camV(520, 1080, 1.12)}>
+  <Frame cam={camV(580, 1080, 0.92)}>
     <PadangLembah id="s6" t={t} />
-    <Tenda x={120} y={1560} s={0.9} />
+    <Tenda x={100} y={1560} s={0.9} />
     {/* Abrahah listens at the left; Abdul Muttalib gestures toward his camels,
-        held at the camp's right edge (a 'pegang' hand points to world +x) */}
-    <Figur x={330} y={1560} s={0.92} baju="#4A3A52" ikat="#C9A227" pose="berdiri" hadap={1} surban={false} />
-    <Figur x={640} y={1560} s={1.0} baju="#E8DFC8" ikat="#8A6D14" pose="pegang" hadap={1} />
-    <g transform="translate(1080 1470)"><Unta t={t} s={0.62} hadap={1} fase={2} /></g>
-    <g transform="translate(1300 1495)"><Unta t={t} s={0.55} hadap={1} fase={5} beban /></g>
+        held at the camp's right edge (a 'pegang' hand points to world +x).
+        Restaged: the old camera (520,1080,1.12) framed only camel 1's head and
+        left camel 2 wholly offscreen; the wider camera and nearer camels put
+        camel 1's whole body in frame and camel 2's head, neck and fore-body
+        in at the right edge, with the gesturing hand landing just short of
+        camel 1's face. */}
+    <Figur x={310} y={1560} s={0.92} baju="#4A3A52" ikat="#C9A227" pose="berdiri" hadap={1} surban={false} />
+    <Figur x={620} y={1560} s={1.0} baju="#E8DFC8" ikat="#8A6D14" pose="pegang" hadap={1} />
+    <g transform="translate(1000 1470)"><Unta t={t} s={0.64} hadap={1} fase={2} /></g>
+    <g transform="translate(1260 1510)"><Unta t={t} s={0.52} hadap={1} fase={5} beban /></g>
   </Frame>
 );
 
 const S7: React.FC<ShotProps> = ({ t }) => (
   <Frame cam={camV(540, 1040, 0.98)}>
     <PadangLembah id="s7" t={t} />
-    {/* far on the hillside: the tiny Ka'bah he is speaking of, with a soft light on it */}
+    {/* far on the hillside: the tiny Ka'bah he is speaking of, with a soft light
+        on it. It stands on a flat-topped rocky outcrop — a real terrace surface
+        under its base, with its contact shadow on the sand cap. (It used to hang
+        on the bare cliff face, 218 px above the ground line.) */}
+    <path d="M 88 1352 L 268 1352 L 288 1560 L 68 1560 Z" fill="#6E5138" />
+    <path d="M 88 1352 L 268 1352 L 276 1420 L 80 1420 Z" fill="#000000" opacity={0.12} />
+    <ellipse cx={178} cy={1346} rx={98} ry={11} fill="#D3B478" />
     <Kabah x={170} y={1340} w={104} />
     <Figur x={430} y={1560} s={1.06} baju="#E8DFC8" ikat="#8A6D14" pose="berdiri" hadap={1} />
     <Figur x={760} y={1560} s={1.0} baju="#4A3A52" ikat="#C9A227" pose="berdiri" hadap={-1} surban={false} />
@@ -224,9 +235,14 @@ const S7: React.FC<ShotProps> = ({ t }) => (
 // ---------------------------------------------------------------- S8: up to the hills
 const S8: React.FC<ShotProps> = ({ t }) => {
   const bob = (i: number) => Math.sin(t * 0.22 + i * 1.4) * 5;
+  // Every pair sits exactly ON the BukitKota path ribbon's centreline (sampled
+  // from its bezier in sets.tsx: seg1 t=.25/.75, seg2 t=.5, seg3 t=.25/.75,
+  // seg4 t=.5) — feet-to-centreline distance 0, plus at most the ±5 bob.
+  // (The old list left figures 3 and 6 standing 92 and 81 units off the path,
+  // feet on the bare slope while the ribbon passed behind their waists.)
   const folk: [number, number, number, string][] = [
-    [215, 1810, 0.62, '#A9805A'], [330, 1660, 0.58, '#8A6844'], [430, 1520, 0.55, '#97754E'],
-    [610, 1420, 0.52, '#A9805A'], [790, 1310, 0.5, '#8A6844'], [1010, 1200, 0.47, '#97754E'],
+    [212, 1838, 0.62, '#A9805A'], [297, 1638, 0.58, '#8A6844'], [350, 1460, 0.55, '#97754E'],
+    [630, 1375, 0.52, '#A9805A'], [784, 1295, 0.5, '#8A6844'], [945, 1140, 0.47, '#97754E'],
   ];
   return (
     <Frame cam={camV(540, 1010, 0.95)}>
@@ -262,10 +278,16 @@ const S10: React.FC<ShotProps> = ({ t }) => {
       <g transform={`translate(${drift} 0)`}>
         <g transform="translate(700 1490)"><Gajah t={t} s={1.06} hadap={1} jalan={1} selimut /></g>
         <g transform="translate(1230 1520)"><Gajah t={t} s={0.62} hadap={1} jalan={1} fase={3} /></g>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <Figur key={i} x={1080 + i * 120} y={1570} s={0.4} baju={i % 2 ? SOLDIER : SOLDIER2} pose="berdiri" hadap={-1} surban={false} bayangan={0.6} />
+        {/* the banner now marches beside the lead elephant's hind leg, clear of
+            the second elephant's face (at x=1010 its cloth covered that face and
+            its pole stood held by nobody). The first soldier grips its pole:
+            a 'pegang' hand always lands at x + s*138 in world space, so at
+            x=845, s=0.4 it lands at 900 — exactly on the pole. */}
+        <Figur x={845} y={1570} s={0.4} baju={SOLDIER} pose="pegang" hadap={-1} surban={false} bayangan={0.6} />
+        {[0, 1, 2, 3].map((i) => (
+          <Figur key={i} x={1090 + i * 120} y={1570} s={0.4} baju={i % 2 ? SOLDIER2 : SOLDIER} pose="berdiri" hadap={-1} surban={false} bayangan={0.6} />
         ))}
-        <Panji x={1010} y={1560} s={0.7} t={t} />
+        <Panji x={900} y={1560} s={0.7} t={t} />
       </g>
     </Frame>
   );
@@ -295,16 +317,22 @@ const S12: React.FC<ShotProps> = ({ t }) => {
   return (
     <Frame cam={camV(540, 1080, 1.08)}>
       <PadangLembah id="s12" t={t} />
-      <g transform="translate(600 1500)"><Gajah t={t} s={1.12} hadap={1} berlutut={1} selimut geleng={1} /></g>
-      {/* handlers haul on ropes tied to the elephant's head; it does not rise */}
-      <Figur x={110} y={1560} s={0.82} baju={SOLDIER} pose="pegang" hadap={1} surban={false} />
-      <Figur x={250} y={1560} s={0.78} baju={SOLDIER3} pose="pegang" hadap={1} surban={false} />
-      <line x1={223} y1={1324} x2={300 + pull * 6} y2={1255} stroke="#54382A" strokeWidth={5.5} />
-      <line x1={358} y1={1335} x2={330 + pull * 6} y2={1285} stroke="#54382A" strokeWidth={5.5} />
-      <Figur x={1030} y={1560} s={0.8} baju={SOLDIER2} pose="pegang" hadap={-1} surban={false} />
-      {/* a prod stick, raised and lowered in vain */}
-      <g transform={`rotate(${-14 + pull * 10} 1030 1300)`}>
-        <line x1={1030} y1={1300} x2={950} y2={1180} stroke="#54382A" strokeWidth={8} strokeLinecap="round" />
+      {/* Restaged so the head reads: the elephant sits a little right and the two
+          rope handlers stand clear of the trunk (world x 285..356) and the tusk
+          (258..348) — both used to be hidden behind handler 2, the tusk down to
+          a white sliver. The ropes are drawn BEFORE the figures, so they pass
+          behind the second handler instead of crossing his chest. The third
+          handler now stands fully in frame at the elephant's hip, his prod
+          stick's tip ON its hind leg (it used to float in empty air). */}
+      <g transform="translate(650 1500)"><Gajah t={t} s={1.02} hadap={1} berlutut={1} selimut geleng={1} /></g>
+      <line x1={192} y1={1358} x2={377 + pull * 5} y2={1277} stroke="#54382A" strokeWidth={5.5} />
+      <line x1={261} y1={1370} x2={358 + pull * 5} y2={1296} stroke="#54382A" strokeWidth={5.5} />
+      <Figur x={95} y={1560} s={0.7} baju={SOLDIER} pose="pegang" hadap={1} surban={false} />
+      <Figur x={170} y={1560} s={0.66} baju={SOLDIER3} pose="pegang" hadap={1} surban={false} />
+      <Figur x={975} y={1560} s={0.58} baju={SOLDIER2} pose="berdiri" hadap={-1} surban={false} />
+      {/* a prod stick in his forward hand, raised and lowered in vain */}
+      <g transform={`rotate(${-6 + pull * 8} 937 1463)`}>
+        <line x1={952} y1={1495} x2={880} y2={1330} stroke="#54382A" strokeWidth={8} strokeLinecap="round" />
       </g>
     </Frame>
   );
@@ -338,11 +366,12 @@ const S14: React.FC<ShotProps> = ({ t, len }) => {
       {[0, 1, 2].map((i) => (
         <Figur key={i} x={820 + i * 100} y={1565} s={0.36} baju={SOLDIER} pose="berdiri" hadap={-1} surban={false} bayangan={0.5} />
       ))}
-      {/* wave after wave, sweeping in from the sea side (the right) */}
-      <g transform={`translate(${lerp(1650, 700, sweep)} 330)`}><Kawanan t={t} n={11} s={1.0} seed={5} /></g>
-      <g transform={`translate(${lerp(1950, 1050, sweep)} 560) scale(0.8)`}><Kawanan t={t} n={9} s={1.0} seed={11} /></g>
-      <g transform={`translate(${lerp(1500, 380, sweep)} 700) scale(1.2)`}><Kawanan t={t} n={8} s={1.0} seed={17} /></g>
-      <g transform={`translate(${lerp(2200, 1350, sweep)} 200) scale(0.65)`}><Kawanan t={t} n={10} s={1.0} seed={23} /></g>
+      {/* wave after wave, sweeping in from the sea side (the right) — every bird
+          already carrying its stone, as the close-up in S15 shows */}
+      <g transform={`translate(${lerp(1650, 700, sweep)} 330)`}><Kawanan t={t} n={11} s={1.0} seed={5} batu /></g>
+      <g transform={`translate(${lerp(1950, 1050, sweep)} 560) scale(0.8)`}><Kawanan t={t} n={9} s={1.0} seed={11} batu /></g>
+      <g transform={`translate(${lerp(1500, 380, sweep)} 700) scale(1.2)`}><Kawanan t={t} n={8} s={1.0} seed={17} batu /></g>
+      <g transform={`translate(${lerp(2200, 1350, sweep)} 200) scale(0.65)`}><Kawanan t={t} n={10} s={1.0} seed={23} batu /></g>
     </Frame>
   );
 };
@@ -368,6 +397,14 @@ const S15: React.FC<ShotProps> = ({ t }) => (
 // ---------------------------------------------------------------- S16: the stones fall
 const S16: React.FC<ShotProps> = ({ t, len }) => {
   const rapat = clamp(t / Math.max(1, len * 0.4));
+  // The flock's bird positions, mirroring Kawanan's own scatter math for
+  // seed 41 (x from rnd(41,i), y from rnd(48,i), plus its bob) at the flock's
+  // translate(500 260), dropped to feet level (+18): the stone rain spawns at
+  // these points, so it falls FROM the birds that carry it.
+  const burungS16 = Array.from({ length: 8 }).map((_, i) => ({
+    x: 500 + (rnd(41, i) - 0.5) * 560,
+    y: 260 + (rnd(48, i) - 0.5) * 260 + Math.sin(t * 0.11 + i * 1.7) * 12 + 18,
+  }));
   return (
     <Frame cam={camV(540, 1030, 0.92)}>
       <PadangLembah id="s16" t={t} suram={0.7} />
@@ -379,14 +416,14 @@ const S16: React.FC<ShotProps> = ({ t, len }) => {
         </g>
       ))}
       <Panji x={790} y={1562} s={0.66} jatuh t={t} />
-      <BatuJatuh t={t} n={46} rapat={rapat} />
+      <BatuJatuh t={t} n={46} rapat={rapat} burung={burungS16} />
       {/* dust bursts where the stones land */}
       <g fill="#D9BE85" opacity={0.5}>
         {[0, 1, 2, 3].map((i) => (
           <ellipse key={i} cx={760 + i * 170 + ((t * 3 + i * 90) % 120)} cy={1568} rx={44 + ((t + i * 30) % 40)} ry={10} />
         ))}
       </g>
-      <g transform="translate(500 260)"><Kawanan t={t} n={8} s={0.8} seed={41} /></g>
+      <g transform="translate(500 260)"><Kawanan t={t} n={8} s={0.8} seed={41} batu /></g>
     </Frame>
   );
 };
@@ -479,7 +516,12 @@ const S21: React.FC<ShotProps> = ({ t }) => {
       <MakkahJauh id="s21" t={t} pagi />
       <rect x={-700} y={-500} width={2500} height={2460} fill="#10182B" opacity={0.38} />
       <g transform={`translate(540 800) scale(${pop})`}>
-        <text textAnchor="middle" fontFamily={FONT.title} fontWeight={800} fontSize={172} fill="#FFFFFF" stroke="#1A1230" strokeWidth={13} paintOrder="stroke">
+        {/* fontSize 140 (was 172): at 172 the ink spanned screen x 0..1073 of
+            1080 — clipped at the left edge. At 140 the settled ink half-width
+            is ≈440 screen px and even at the backOut entrance's overshoot peak
+            (scale ≈1.10, local t≈9) it reaches only ≈484, keeping ≥56 px
+            margins on both sides. */}
+        <text textAnchor="middle" fontFamily={FONT.title} fontWeight={800} fontSize={140} fill="#FFFFFF" stroke="#1A1230" strokeWidth={12} paintOrder="stroke">
           TAHUN GAJAH
         </text>
         <text y={100} textAnchor="middle" fontFamily={FONT.title} fontWeight={800} fontSize={58} letterSpacing={7} fill="#FFE9A8" stroke="#1A1230" strokeWidth={7} paintOrder="stroke">
