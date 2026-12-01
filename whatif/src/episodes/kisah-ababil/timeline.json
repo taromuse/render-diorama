@@ -1,0 +1,423 @@
+{
+ "slug": "kisah-ababil",
+ "title": "KISAH PASUKAN GAJAH DAN BURUNG ABABIL",
+ "fps": 30,
+ "total": 1737,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 59,
+   "t0": 0,
+   "t1": 59,
+   "line": "Pasukan besar datang membawa gajah raksasa."
+  },
+  {
+   "shot": "S2",
+   "a": 59,
+   "b": 148,
+   "t0": 0,
+   "t1": 89,
+   "line": "Dipimpin Abrahah, penguasa Yaman."
+  },
+  {
+   "shot": "S3",
+   "a": 148,
+   "b": 212,
+   "t0": 0,
+   "t1": 64,
+   "line": "Mereka mau menghancurkan Ka'bah di Makkah."
+  },
+  {
+   "shot": "S4",
+   "a": 212,
+   "b": 311,
+   "t0": 0,
+   "t1": 99,
+   "line": "Pasukan itu merampas unta Abdul Muthalib. Abdul Muthalib"
+  },
+  {
+   "shot": "S5",
+   "a": 311,
+   "b": 360,
+   "t0": 0,
+   "t1": 49,
+   "line": "datang menemui Abrahah."
+  },
+  {
+   "shot": "S6",
+   "a": 360,
+   "b": 419,
+   "t0": 0,
+   "t1": 59,
+   "line": "Ia hanya meminta untanya kembali."
+  },
+  {
+   "shot": "S7",
+   "a": 419,
+   "b": 522,
+   "t0": 0,
+   "t1": 103,
+   "line": "Katanya: rumah ini punya Tuhan yang melindunginya. Lalu ia"
+  },
+  {
+   "shot": "S8",
+   "a": 522,
+   "b": 590,
+   "t0": 0,
+   "t1": 68,
+   "line": "mengajak kaumnya naik ke bukit."
+  },
+  {
+   "shot": "S9",
+   "a": 590,
+   "b": 671,
+   "t0": 0,
+   "t1": 81,
+   "line": "Kota pun kosong. Ka'bah berdiri sendiri. Gajah"
+  },
+  {
+   "shot": "S10",
+   "a": 671,
+   "b": 778,
+   "t0": 0,
+   "t1": 107,
+   "line": "terdepan bernama Mahmud melangkah maju. Di depan Makkah,"
+  },
+  {
+   "shot": "S11",
+   "a": 778,
+   "b": 819,
+   "t0": 0,
+   "t1": 41,
+   "line": "ia berhenti dan berlutut."
+  },
+  {
+   "shot": "S12",
+   "a": 819,
+   "b": 897,
+   "t0": 0,
+   "t1": 78,
+   "line": "Dipukul dan ditarik, ia tetap menolak maju."
+  },
+  {
+   "shot": "S13",
+   "a": 897,
+   "b": 1006,
+   "t0": 0,
+   "t1": 109,
+   "line": "Allah menjadikan tipu daya mereka sia- sia. Dia"
+  },
+  {
+   "shot": "S14",
+   "a": 1006,
+   "b": 1104,
+   "t0": 0,
+   "t1": 98,
+   "line": "mengirimkan kepada mereka burung yang berbondong- bondong. Burung- burung"
+  },
+  {
+   "shot": "S15",
+   "a": 1104,
+   "b": 1164,
+   "t0": 0,
+   "t1": 60,
+   "line": "kecil datang berkelompok- kelompok. Mereka"
+  },
+  {
+   "shot": "S16",
+   "a": 1164,
+   "b": 1241,
+   "t0": 0,
+   "t1": 77,
+   "line": "melempari pasukan itu dengan batu. Batu dari"
+  },
+  {
+   "shot": "S17",
+   "a": 1241,
+   "b": 1311,
+   "t0": 0,
+   "t1": 70,
+   "line": "tanah liat yang dibakar. Pasukan besar itu"
+  },
+  {
+   "shot": "S18",
+   "a": 1311,
+   "b": 1360,
+   "t0": 0,
+   "t1": 49,
+   "line": "lari tunggang langgang. Mereka"
+  },
+  {
+   "shot": "S19",
+   "a": 1360,
+   "b": 1439,
+   "t0": 0,
+   "t1": 79,
+   "line": "seperti daun- daun yang dimakan ulat. Ka'bah pun"
+  },
+  {
+   "shot": "S20",
+   "a": 1439,
+   "b": 1491,
+   "t0": 0,
+   "t1": 52,
+   "line": "tetap berdiri dengan aman."
+  },
+  {
+   "shot": "S21",
+   "a": 1491,
+   "b": 1574,
+   "t0": 0,
+   "t1": 83,
+   "line": "Tahun itu dikenal sebagai Tahun Gajah. Gajah"
+  },
+  {
+   "shot": "S22",
+   "a": 1574,
+   "b": 1652,
+   "t0": 0,
+   "t1": 78,
+   "line": "Afrika jantan beratnya bisa enam ton."
+  },
+  {
+   "shot": "S23",
+   "a": 1652,
+   "b": 1737,
+   "t0": 0,
+   "t1": 85,
+   "line": "Kisah apa lagi yang mau kamu dengar?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 29,
+   "len": 59,
+   "first": 0,
+   "line": "Pasukan besar datang membawa gajah raksasa.",
+   "note": "dawn desert valley: army columns and elephants march in from the distance, dust rising"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "key": 44,
+   "len": 89,
+   "first": 59,
+   "line": "Dipimpin Abrahah, penguasa Yaman.",
+   "note": "the column closer: the lead elephant with a cloth and banner, soldiers marching beside it"
+  },
+  {
+   "id": "S3",
+   "size": "title, wide",
+   "key": 32,
+   "len": 64,
+   "first": 148,
+   "line": "Mereka mau menghancurkan Ka'bah di Makkah.",
+   "note": "the Zamrud E3 title over Makkah seen from the hills: the small city and the Ka'bah at its heart"
+  },
+  {
+   "id": "S4",
+   "size": "medium",
+   "key": 49,
+   "len": 99,
+   "first": 212,
+   "line": "Pasukan itu merampas unta Abdul Muthalib. Abdul Muthalib",
+   "note": "a pasture outside Makkah: soldiers lead camels away by their ropes"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "key": 24,
+   "len": 49,
+   "first": 311,
+   "line": "datang menemui Abrahah.",
+   "note": "before the command tent: Abdul Muttalib faces the commander Abrahah, both ordinary robed figures"
+  },
+  {
+   "id": "S6",
+   "size": "medium",
+   "key": 29,
+   "len": 59,
+   "first": 360,
+   "line": "Ia hanya meminta untanya kembali.",
+   "note": "Abdul Muttalib gestures toward the camels held at the camp's edge"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 51,
+   "len": 103,
+   "first": 419,
+   "line": "Katanya: rumah ini punya Tuhan yang melindunginya. Lalu ia",
+   "note": "Abdul Muttalib speaks calmly; far behind him between the hills, the tiny Ka'bah"
+  },
+  {
+   "id": "S8",
+   "size": "wide",
+   "key": 34,
+   "len": 68,
+   "first": 522,
+   "line": "mengajak kaumnya naik ke bukit.",
+   "note": "townspeople climb the rocky hill paths with bundles, seen from behind; the city empties below"
+  },
+  {
+   "id": "S9",
+   "size": "wide",
+   "key": 40,
+   "len": 81,
+   "first": 590,
+   "line": "Kota pun kosong. Ka'bah berdiri sendiri. Gajah",
+   "note": "the empty city: still streets, and the Ka'bah alone in its courtyard, a soft light on it"
+  },
+  {
+   "id": "S10",
+   "size": "wide",
+   "key": 53,
+   "len": 107,
+   "first": 671,
+   "line": "terdepan bernama Mahmud melangkah maju. Di depan Makkah,",
+   "note": "the lead elephant advances toward the city, the army spread behind it"
+  },
+  {
+   "id": "S11",
+   "size": "medium",
+   "key": 20,
+   "len": 41,
+   "first": 778,
+   "line": "ia berhenti dan berlutut.",
+   "note": "the elephant stops; its front legs fold and it kneels on the sand, settling its great body down"
+  },
+  {
+   "id": "S12",
+   "size": "medium",
+   "key": 39,
+   "len": 78,
+   "first": 819,
+   "line": "Dipukul dan ditarik, ia tetap menolak maju.",
+   "note": "handlers pull its ropes and prod in vain; the elephant shakes its head and stays kneeling"
+  },
+  {
+   "id": "S13",
+   "size": "wide",
+   "key": 54,
+   "len": 109,
+   "first": 897,
+   "line": "Allah menjadikan tipu daya mereka sia- sia. Dia",
+   "note": "the stalled army waits in the valley; the light changes; first dark specks appear at the sky's edge"
+  },
+  {
+   "id": "S14",
+   "size": "wide",
+   "key": 49,
+   "len": 98,
+   "first": 1006,
+   "line": "mengirimkan kepada mereka burung yang berbondong- bondong. Burung- burung",
+   "note": "flocks of birds pour in from the sea side, wave after wave, filling the sky"
+  },
+  {
+   "id": "S15",
+   "size": "medium",
+   "key": 30,
+   "len": 60,
+   "first": 1104,
+   "line": "kecil datang berkelompok- kelompok. Mereka",
+   "note": "one flock close: small birds in a loose group, each carrying a tiny stone in its claws"
+  },
+  {
+   "id": "S16",
+   "size": "wide",
+   "key": 38,
+   "len": 77,
+   "first": 1164,
+   "line": "melempari pasukan itu dengan batu. Batu dari",
+   "note": "stones fall like dark rain over the army; dust bursts where they land (no gore)"
+  },
+  {
+   "id": "S17",
+   "size": "macro insert",
+   "key": 35,
+   "len": 70,
+   "first": 1241,
+   "line": "tanah liat yang dibakar. Pasukan besar itu",
+   "note": "one baked-clay stone tumbles close past the camera, cracked and reddish, others falling behind it"
+  },
+  {
+   "id": "S18",
+   "size": "wide",
+   "key": 24,
+   "len": 49,
+   "first": 1311,
+   "line": "lari tunggang langgang. Mereka",
+   "note": "the rout: soldiers flee up the road, banners fallen in the dust, the elephants turn away"
+  },
+  {
+   "id": "S19",
+   "size": "medium",
+   "key": 39,
+   "len": 79,
+   "first": 1360,
+   "line": "seperti daun- daun yang dimakan ulat. Ka'bah pun",
+   "note": "the verse-5 motif: green leaves with caterpillar holes drift down over the empty field"
+  },
+  {
+   "id": "S20",
+   "size": "wide",
+   "key": 26,
+   "len": 52,
+   "first": 1439,
+   "line": "tetap berdiri dengan aman.",
+   "note": "morning: the Ka'bah courtyard in gentle light, townspeople returning, all calm"
+  },
+  {
+   "id": "S21",
+   "size": "readout",
+   "key": 41,
+   "len": 83,
+   "first": 1491,
+   "line": "Tahun itu dikenal sebagai Tahun Gajah. Gajah",
+   "note": "the readout over the city: TAHUN GAJAH"
+  },
+  {
+   "id": "S22",
+   "size": "schematic",
+   "key": 39,
+   "len": 78,
+   "first": 1574,
+   "line": "Afrika jantan beratnya bisa enam ton.",
+   "note": "coda: a friendly African elephant in profile with a measuring bracket: 6 TON; chip GAJAH AFRIKA"
+  },
+  {
+   "id": "S23",
+   "size": "wide",
+   "key": 42,
+   "len": 85,
+   "first": 1652,
+   "line": "Kisah apa lagi yang mau kamu dengar?",
+   "note": "closing wide: Makkah in the morning, the Ka'bah safe, small birds far away in a clear sky"
+  }
+ ],
+ "fx": [
+  {
+   "amp": 4,
+   "kind": "shake",
+   "len": 8,
+   "f": 1164
+  },
+  {
+   "color": "#FFE9BB",
+   "kind": "flash",
+   "o": 0.3,
+   "f": 1439
+  }
+ ],
+ "audio": {
+  "voice": "kisah-ababil/voice.wav",
+  "sfx": "kisah-ababil/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.4604,
+  "music": "kisah-ababil/music.wav",
+  "musicVol": 0
+ }
+}
