@@ -31,29 +31,42 @@ export const Cahaya: React.FC<{ id: string; x: number; y: number; r: number; kua
 );
 
 /**
- * A mitten hand (the series' finger-less hand): a palm ellipse with a thumb bump, drawn
- * stroked, then re-filled without stroke so the seam between palm and thumb disappears
- * inside the silhouette. Wrist at the local origin; the hand extends along +y, rotated
- * by `rot` to continue the arm's direction. `flip` mirrors it (thumb on the other side).
+ * A mitten hand (the series' finger-less hand): palm and thumb bump as ONE silhouette
+ * path, filled and given a complete ink outline all the way around at the robe's own
+ * line weight (4.5) — no fill-over-stroke seam erasing, so the outline never vanishes
+ * where the hand rests against the robe and the hand never melts into the clothes.
+ * Wrist at the local origin; the hand extends along +y, rotated by `rot` to continue
+ * the arm's direction. `flip` mirrors it (thumb on the other side).
  */
 export const Tangan: React.FC<{ x: number; y: number; rot?: number; flip?: boolean; kulit?: string }> = ({ x, y, rot = 0, flip = false, kulit = '#DFAF7E' }) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${flip ? -1 : 1} 1)`}>
-    <ellipse cx={0} cy={11} rx={12.5} ry={15.5} fill={kulit} stroke={INK} strokeWidth={3.5} />
-    <ellipse cx={10.5} cy={9} rx={6} ry={9.5} transform="rotate(24 10.5 9)" fill={kulit} stroke={INK} strokeWidth={3.5} />
-    <ellipse cx={0} cy={11} rx={12.5} ry={15.5} fill={kulit} />
-    <ellipse cx={10.5} cy={9} rx={6} ry={9.5} transform="rotate(24 10.5 9)" fill={kulit} />
+    <path
+      d="M -12.5 11 C -12.5 2.4 -6.9 -4.5 0 -4.5 C 4 -4.5 7 -3.8 9 -2 C 13 -3.5 16.5 1 17.3 7 C 17.8 12 16 16.5 13.5 18.2 C 12.3 19.8 11.3 20.3 10.5 21.5 C 8 25.5 4.5 26.5 0 26.5 C -6.9 26.5 -12.5 19.6 -12.5 11 Z"
+      fill={kulit}
+      stroke={INK}
+      strokeWidth={4.5}
+      strokeLinejoin="round"
+    />
   </g>
 );
 
 /**
  * A simple robed figure (a sailor, a townsman) — drawn with its feet ON the ground line y,
- * about 470*s tall. Poses: 'berdiri' (arms down), 'silang' (arms crossed, rejecting),
+ * about 470*s tall. Poses: 'berdiri' (arms down), 'silang' (arms down, stern stance),
  * 'belakang' (back view, walking away), 'pegang' (one arm forward, gripping),
- * 'angkat' (both arms raised), 'tunduk' (head bowed, hands at the front waist).
+ * 'angkat' (both arms raised), 'tunduk' (head bowed, arms down).
  * Every pose ends in a visible mitten hand (Tangan) joined to its sleeve — no bare
- * discs floating on the robe. Arms that cross the torso ('silang', 'tunduk', the
- * gripping arm of 'pegang') are drawn IN FRONT of the robe in the darker shade, so
- * the sleeves read against the gown; side arms keep the old back/front split.
+ * discs floating on the robe. The hanging sleeves are BUILT INTO the body's
+ * silhouette: the outline rolls out over the shoulder, runs down the sleeve's
+ * outer edge to the wrist and steps back in to the gown, so the sleeve is part of
+ * the one continuous contour (no separate arm stroke, no plank stuck to the
+ * figure's side) — AND an ink seam line runs along the sleeve's INNER edge, from
+ * the armpit down to the wrist, so the sleeve is clearly delineated from the
+ * torso instead of blending into the robe (the user's explicit ask). The hands
+ * sit at the robe's outer left/right edges and read against the background
+ * instead of melting into the gown's front; only the gripping arm of 'pegang'
+ * and the raised arms of 'angkat' leave the sides, both join at the shoulder,
+ * and both carry the same seam along the edge that meets the torso.
  * `surban` gives a headcloth band; sailors wear a waist sash instead.
  */
 export const Figur: React.FC<{
@@ -63,63 +76,87 @@ export const Figur: React.FC<{
 }> = ({ x, y, s = 1, baju = '#A9805A', bajuGelap = '#8A6844', kulit = '#DFAF7E', pose = 'berdiri', hadap = 1, surban = true, ikat = '#7A4A2E', bayangan = 1 }) => {
   const back = pose === 'belakang';
   const headTilt = pose === 'tunduk' ? 14 : 0;
-  const armPath = (side: 1 | -1): string => {
-    const sx = side * 52; // shoulder
-    const sy = -352;
-    if (pose === 'silang') {
-      // upper arm down to the elbow, forearm straight across the front waist to the
-      // opposite side, where the hand grips the other forearm
-      return `M ${sx} ${sy} L ${side * 63} ${-250} L ${-side * 36} ${-232}`;
-    }
-    if (pose === 'angkat') {
-      return `M ${sx} ${sy} L ${side * 96} ${-428} L ${side * 118} ${-486}`;
-    }
-    if (pose === 'pegang' && side === hadap) {
-      return `M ${sx} ${sy} L ${side * 104} ${-316} L ${side * 138} ${-288}`;
-    }
-    if (pose === 'tunduk') {
-      return `M ${sx} ${sy} L ${side * 38} ${-262} L ${side * 20} ${-216}`;
-    }
-    return `M ${sx} ${sy} L ${side * 74} ${-252} L ${side * 66} ${-168}`;
+  // Which sides carry a hanging sleeve built into the body's silhouette: every
+  // standing pose ('berdiri', 'silang', 'tunduk', 'belakang') on both sides;
+  // 'pegang' only on the non-gripping side; 'angkat' on neither (both arms up).
+  const sleeveOn = (side: 1 | -1): boolean => {
+    if (pose === 'angkat') return false;
+    if (pose === 'pegang') return side !== hadap;
+    return true;
   };
-  const armFront = (side: 1 | -1): boolean =>
-    pose === 'silang' || pose === 'tunduk' || (pose === 'pegang' && side === hadap) || side === 1;
-  const armColor = (side: 1 | -1): string =>
-    pose === 'silang' || pose === 'tunduk' ? bajuGelap : baju;
+  // The body's side contours. Right: travelled DOWN from the shoulder corner
+  // (54,-368) to the hem corner (74,-6) — with a sleeve it rolls out over the
+  // shoulder (no notch, no abrupt start), runs down the sleeve's outer edge to
+  // the wrist, then steps back in to the gown's side. Left: the same contour
+  // travelled UP from the hem corner (-74,-6) to the shoulder corner (-54,-368).
+  // Either way the sleeve lies INSIDE the one continuous outer silhouette: the
+  // torso's side line never runs between the sleeve and the body.
+  const contourR = sleeveOn(1)
+    ? 'Q 65 -369 70 -345 L 82 -250 L 78 -168 L 66 -147 L 74 -6'
+    : 'L 74 -6';
+  const contourL = sleeveOn(-1)
+    ? 'L -66 -147 L -78 -168 L -82 -250 L -70 -345 Q -65 -369 -54 -368'
+    : 'L -54 -368';
+  const bodyPath = `M -54 -368 Q 0 -384 54 -368 ${contourR} Q 0 8 -74 -6 ${contourL} Z`;
+  // the soft shade follows the same right contour, sleeve included
+  const shadePath = `M 14 -376 Q 34 -372 54 -368 ${contourR} Q 40 2 18 4 Z`;
+  // The free arms — the raised arms of 'angkat' and the gripping arm of 'pegang'
+  // — stay stroked sleeves, but both join the body AT the shoulder: 'angkat' arms
+  // are drawn BEHIND the body so they grow out of the shoulder corner with no
+  // cap sitting on the outline, and the 'pegang' arm starts buried inside the
+  // torso (its round cap fully covered) and exits through the shoulder side.
+  const armPath = (side: 1 | -1): string => {
+    if (pose === 'angkat') {
+      return `M ${side * 52} -352 L ${side * 96} -428 L ${side * 118} -486`;
+    }
+    // 'pegang', the gripping side only
+    return `M ${side * 40} -338 L ${side * 104} -316 L ${side * 138} -288`;
+  };
   const arm = (side: 1 | -1) => (
-    <path d={armPath(side)} stroke={armColor(side)} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path d={armPath(side)} stroke={baju} strokeWidth={25} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  );
+  // The sleeve seam: an ink line (INK, 4.5 — the robe outline's own weight) along
+  // the arm's INNER boundary, where the sleeve meets the torso, so the sleeve
+  // never blends into the robe. Hanging sleeves: from the armpit (just below the
+  // shoulder curve) down the inner edge to just above the wrist. Raised arms:
+  // along the underside, drawn behind the body so the seam tucks out of the
+  // shoulder. Gripping arm: along its lower edge, from where it leaves the
+  // torso's side to just before the wrist.
+  const seamHanging = (side: 1 | -1): string => `M ${side * 55} -342 L ${side * 61} -250 L ${side * 59} -175`;
+  const seamRaised = (side: 1 | -1): string => `M ${side * 44} -348 L ${side * 88} -420 L ${side * 108} -478`;
+  const seamGrip = `M ${hadap * 58} -320 L ${hadap * 100} -302 L ${hadap * 128} -280`;
+  const seam = (d: string) => (
+    <path d={d} stroke={INK} strokeWidth={4.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
   );
   const handAt = (side: 1 | -1): [number, number] => {
-    if (pose === 'silang') return [-side * 36, -232];
     if (pose === 'angkat') return [side * 118, -486];
     if (pose === 'pegang' && side === hadap) return [side * 138, -288];
-    if (pose === 'tunduk') return [side * 20, -216];
     return [side * 66, -168];
   };
   // mitten orientation: rotation continues the arm's end direction; flip puts the
   // thumb on the body's inner side (or as the pose reads best)
   const handRot = (side: 1 | -1): number => {
-    if (pose === 'silang') return 80 * side;
     if (pose === 'angkat') return -159 * side;
     if (pose === 'pegang' && side === hadap) return -50 * side;
-    if (pose === 'tunduk') return 21 * side;
     return 6 * side;
   };
   const handFlip = (side: 1 | -1): boolean => {
-    if (pose === 'silang') return side === -1;
     if (pose === 'pegang' && side === hadap) return false;
     return side === 1;
   };
   return (
     <g transform={`translate(${x} ${y}) scale(${s * hadap} ${s})`}>
       {bayangan > 0 ? <ellipse cx={0} cy={6} rx={86} ry={13} fill="#000000" opacity={0.22 * bayangan} /> : null}
-      {!armFront(-1) ? arm(-1) : null}
-      {/* the robe: a long trapezoid gown, hem at the ground line */}
-      <path d="M -54 -368 Q 0 -384 54 -368 L 74 -6 Q 0 8 -74 -6 Z" fill={baju} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
-      <path d="M 14 -376 Q 34 -372 54 -368 L 74 -6 Q 40 2 18 4 Z" fill="#000000" opacity={0.1} />
+      {pose === 'angkat' ? <>{arm(-1)}{arm(1)}{seam(seamRaised(-1))}{seam(seamRaised(1))}</> : null}
+      {/* the robe: a long gown, hem at the ground line, its hanging sleeves built
+          into the silhouette (contourR/contourL) — one filled, one outlined shape */}
+      <path d={bodyPath} fill={baju} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+      <path d={shadePath} fill="#000000" opacity={0.1} />
+      {/* the sleeve seams: ink lines along the arms' inner edges, armpit to wrist */}
+      {sleeveOn(-1) ? seam(seamHanging(-1)) : null}
+      {sleeveOn(1) ? seam(seamHanging(1)) : null}
       <rect x={-58} y={-196} width={116} height={17} fill={ikat} opacity={0.9} />
-      {armFront(-1) ? arm(-1) : null}
-      {arm(1)}
+      {pose === 'pegang' ? <>{arm(hadap)}{seam(seamGrip)}</> : null}
       {[(-1 as const), (1 as const)].map((sd) => {
         const [hx, hy] = handAt(sd);
         return <Tangan key={sd} x={hx} y={hy} rot={handRot(sd)} flip={handFlip(sd)} kulit={kulit} />;
