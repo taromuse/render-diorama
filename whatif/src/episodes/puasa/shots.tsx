@@ -107,7 +107,8 @@ const KokoArm: React.FC<{ x: number; y: number; rot: number; len?: number }> = (
     <path d={`M ${-len} -56 L -30 -38 L -16 48 L ${-len} 98 Z`} fill={UTAMA_PUTIH.top} stroke={C.ink} strokeWidth={7} />
     <path d="M -118 -42 L -104 50" stroke="#D8CFB8" strokeWidth={20} />
     <circle cx={0} cy={0} r={37} fill={SKIN_U} stroke={C.ink} strokeWidth={5} />
-    <path d="M -30 -12 q 22 -16 40 -4" stroke={C.ink} strokeWidth={4} fill="none" opacity={0.5} />
+    {/* ROUND 9: the little arc that used to sit on the palm is gone — on the S2
+        close-up it read as a stray curved line floating on the ball of the hand. */}
   </g>
 );
 
@@ -143,12 +144,26 @@ const Spoon: React.FC<{ x: number; y: number; rot: number; s?: number }> = ({ x,
   </g>
 );
 
-/** A plate of rice with a fried egg, drawn centred at (x, y) at scale s. */
+/** A plate of rice with a fried egg, drawn centred at (x, y) at scale s.
+ *  ROUND 9 — "nasi gk keliatan": the rice mound used to be a flat pure-white path
+ *  on the plate's white inner ellipse and vanished into it. The mound is now a
+ *  warm off-white dome with a shaded underside, a soft rim and a few grain ticks,
+ *  big enough to read as a pile of rice next to the egg at phone size. */
 const RicePlate: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <ellipse rx={190} ry={62} fill="#DAD2BE" />
     <ellipse rx={158} ry={50} fill="#FBF7EA" />
-    <path d="M -120 6 a 122 40 0 0 1 240 0 a 90 30 0 0 1 -40 14 a 70 24 0 0 1 -160 0 a 90 30 0 0 1 -40 -14 Z" fill="#FFFFFF" />
+    <g transform="translate(-34 0)">
+      <ellipse cx={0} cy={10} rx={112} ry={36} fill="#D9C9A3" opacity={0.6} />
+      <ellipse cx={0} cy={2} rx={112} ry={37} fill="#F1E6CC" stroke="#D9C9A3" strokeWidth={3} />
+      <ellipse cx={-18} cy={-8} rx={72} ry={24} fill="#F8F1DC" />
+      <g stroke="#E3D3AC" strokeWidth={4} strokeLinecap="round">
+        <path d="M -70 8 l 16 -4" />
+        <path d="M -30 16 l 16 -4" />
+        <path d="M 14 6 l 16 -4" />
+        <path d="M -48 -2 l 14 -4" />
+      </g>
+    </g>
     <g transform="translate(88 -6)">
       <path d="M -52 10 a 54 30 0 1 1 108 0 a 54 26 0 1 1 -108 0" fill="#FFFFFF" stroke="#E4DCC8" strokeWidth={3} />
       <circle r={21} fill="#F2A03C" />
@@ -246,8 +261,12 @@ const S2: React.FC<ShotProps> = ({ t }) => {
       <WaterGlass x={872} y={1005} s={1.0} />
       <Steam x={470} y={880} t={t} n={3} s={1.3} />
       <g transform={`rotate(${scoop * 0.4} 420 950)`}>
-        <KokoArm x={398} y={946} rot={-12 + scoop * 0.3} len={760} />
+        {/* ROUND 9: the spoon is drawn FIRST, the arm over it — the handle's end now
+            disappears behind the hand disc (which spans x 361-435 over the handle's
+            start at 412), so the hand reads as gripping the spoon instead of the
+            handle piercing the ball of the hand. */}
         <Spoon x={420} y={956} rot={18} s={1.05} />
+        <KokoArm x={398} y={946} rot={-12 + scoop * 0.3} len={760} />
       </g>
     </Frame>
   );
@@ -479,6 +498,15 @@ const S7: React.FC<ShotProps> = ({ t }) => {
 
 // ---------------------------------------------------------------- S8: the warteg; the friend eats
 const S8: React.FC<ShotProps> = ({ t }) => {
+  // ROUND 9 — Teman's feet plant on the floor and his shadow sits under them. His
+  // legs were {80,-80}: ankle at local y 80.5, shoe bottom at world 1557 — near the
+  // floor, but his Tokoh shadow (the standing formula, pose.y + LEG_LEN*scale) pooled
+  // at (828, 1631), ~95 units right of his shoes and below the floor line: a stray
+  // dark ellipse with nothing standing in it, while the shoes themselves had no
+  // contact shadow at all. Now the shin hangs vertical ({79,-79}: ankle local y
+  // 81.7, shoe bottom 1559.3 — on the floor line 1560), the Tokoh shadow is off,
+  // and a contact ellipse is drawn under the shoes (world x ~716, computed from the
+  // same joints math: ankle x = 828 - 70.7*1.42 ≈ 727, shoe centre ~715).
   const temanPose: Pose = {
     ...basePose,
     x: 828,
@@ -487,8 +515,8 @@ const S8: React.FC<ShotProps> = ({ t }) => {
     yaw: 0.92,
     facing: -1,
     ...faceAt(t, [[0, 'happy']]),
-    legL: { a: 80, b: -80 },
-    legR: { a: 80, b: -80 },
+    legL: { a: 79, b: -79 },
+    legR: { a: 79, b: -79 },
     armL: { a: 52, b: -30 },
     armR: { a: 58 + Math.sin(t * 0.18) * 6, b: -52 },
   };
@@ -506,7 +534,8 @@ const S8: React.FC<ShotProps> = ({ t }) => {
   return (
     <Frame cam={camV(540, 1030, 1.15)}>
       <WartegV t={t} id="s8" />
-      <Tokoh pose={temanPose} look={TEMAN} />
+      <ellipse cx={716} cy={1564} rx={58} ry={9} fill="#000000" opacity={0.22} />
+      <Tokoh pose={temanPose} look={TEMAN} shadow={0} />
       <g transform={`translate(${handL.x} ${handL.y + 16})`}>
         <ellipse rx={86} ry={24} fill="#E9E2D2" />
         <ellipse rx={62} ry={17} fill="#FFFFFF" />
@@ -559,8 +588,11 @@ const S8b: React.FC<ShotProps> = ({ t }) => {
       <Steam x={480} y={830} t={t} n={3} s={1.5} />
       <Steam x={640} y={850} t={t + 7} n={2} s={1.2} />
       <g transform={`rotate(${scoop * 0.35} 350 830)`}>
-        <TemanArm x={345} y={838} rot={-24 + scoop * 0.25} len={720} />
+        {/* ROUND 10 (v5): same swap as S2 in round 9 — the spoon is drawn FIRST, the
+            arm over it, so the handle's end disappears behind the hand disc and the
+            hand reads as gripping the spoon instead of it piercing the hand. */}
         <Spoon x={368} y={850} rot={14} s={1.3} />
+        <TemanArm x={345} y={838} rot={-24 + scoop * 0.25} len={720} />
       </g>
     </Frame>
   );
@@ -596,7 +628,23 @@ const S9b: React.FC<ShotProps> = ({ t }) => {
     look: -0.5,
     armL: { a: 36, b: -14 },
     armR: { a: 36, b: -14 },
+    // ROUND 9: a standing stagger so the two sandals read as two. basePose's ±5°
+    // legs land the feet 11 local units apart and the sandal ellipses (rx 22)
+    // merge into one blob under the sarung; the stagger lands them ~42 apart
+    // (shoe centres at local +25.7 / -15.9, sandal bottoms 1569.7 / 1567.5 —
+    // the standing convention), still inside the frozen sarung's hem (half-width
+    // 43.5 at the hem line — the shins cross it at |x| ≈ 14-19). He is standing,
+    // not walking, so the round-6 walk harness is untouched.
+    legL: { a: 12, b: -5 },
+    legR: { a: -12, b: -2 },
   };
+  // ROUND 9 — same dangling-foot fix as S8, worse here: at scale 1.34 the old
+  // {80,-80} legs put Teman's shoe bottom at world 1550, ~10 above the floor, and
+  // his Tokoh shadow pooled at (845, 1620), ~95 units right of the shoes — the
+  // disconnected mid-floor ellipse. The legs now reach the floor (legL {70,-49}:
+  // ankle local y 88.1, shoe bottom 1560.2; legR {69,-47}: 88.8, bottom 1561.1),
+  // the Tokoh shadow is off, and a contact ellipse sits under the shoes (world
+  // x ~710: ankle x = 845 - 92*1.34 ≈ 722, shoe centre ~710).
   const temanPose: Pose = {
     ...basePose,
     x: 845,
@@ -605,16 +653,17 @@ const S9b: React.FC<ShotProps> = ({ t }) => {
     yaw: 0.92,
     facing: -1,
     ...faceAt(t, [[0, 'happy']]),
-    legL: { a: 80, b: -80 },
-    legR: { a: 80, b: -80 },
+    legL: { a: 70, b: -49 },
+    legR: { a: 69, b: -47 },
     armL: { a: 52, b: -30 },
     armR: { a: 58, b: -52 },
   };
   return (
     <Frame cam={camV(560, 1010, 1.22)}>
       <WartegV t={t} id="s9b" />
+      <ellipse cx={712} cy={1564} rx={58} ry={9} fill="#000000" opacity={0.22} />
       <g opacity={0.88}>
-        <Tokoh pose={temanPose} look={TEMAN} />
+        <Tokoh pose={temanPose} look={TEMAN} shadow={0} />
       </g>
       <Tokoh pose={utama} look={UTAMA_PUTIH} />
     </Frame>
@@ -1057,7 +1106,14 @@ const S21: React.FC<ShotProps> = ({ t }) => {
         <rect x={-70} y={-52} width={140} height={104} rx={6} fill="#31473C" stroke="#241A20" strokeWidth={8} />
         <path d="M -70 22 L -24 -14 L 8 8 L 34 -20 L 70 16 L 70 52 L -70 52 Z" fill="#47685A" />
       </g>
-      {/* the wall calendar */}
+      {/* the wall calendar — ROUND 9: the day grid is rescaled to fit INSIDE the
+          board. The old pitch (54.5, cells 47 wide from x -164) put the last
+          column's right edge at +210 against the board's +196: the whole Minggu
+          column stuck out past the paper. Now pitch 50, cells 44 wide from
+          x -172: the grid spans -172..+172, an even 24 units of margin inside
+          the board on both sides; rows end at +198, 38 above the board's bottom
+          edge. Header letters and the SENIN/KAMIS labels sit on the same column
+          centres (-150 for Senin, 0 for Kamis). */}
       <g transform="translate(762 596)">
         <rect x={-196} y={-236} width={392} height={472} rx={14} fill="#EFE9DA" stroke="#241A20" strokeWidth={8} />
         <rect x={-196} y={-236} width={392} height={62} fill="#C65F2E" />
@@ -1065,20 +1121,20 @@ const S21: React.FC<ShotProps> = ({ t }) => {
           <circle key={x} cx={x} cy={-205} r={9} fill="#EFE9DA" />
         ))}
         {['S', 'S', 'R', 'K', 'J', 'S', 'M'].map((d, j) => (
-          <text key={j} x={-164 + j * 54.5 + 23} y={-128} textAnchor="middle" fontFamily={FONT.ui} fontSize={25} fill="#8A7A66">
+          <text key={j} x={-172 + j * 50 + 22} y={-128} textAnchor="middle" fontFamily={FONT.ui} fontSize={25} fill="#8A7A66">
             {d}
           </text>
         ))}
         {Array.from({ length: 5 }).map((_, i) =>
           Array.from({ length: 7 }).map((_, j) => {
-            const cx = -164 + j * 54.5;
+            const cx = -172 + j * 50;
             const cy = -104 + i * 62;
             const hit = circled[`${i},${j}`];
             return (
               <g key={`${i}-${j}`}>
-                <rect x={cx} y={cy} width={47} height={54} rx={7} fill={hit ? '#FFE3C2' : '#FFFFFF'} stroke="#D8CFB8" strokeWidth={2.5} />
-                <circle cx={cx + 23} cy={cy + 27} r={7} fill="#C9BBA0" opacity={0.8} />
-                {hit && <ellipse cx={cx + 23} cy={cy + 27} rx={31} ry={35} fill="none" stroke="#FF8A3D" strokeWidth={7} />}
+                <rect x={cx} y={cy} width={44} height={54} rx={7} fill={hit ? '#FFE3C2' : '#FFFFFF'} stroke="#D8CFB8" strokeWidth={2.5} />
+                <circle cx={cx + 22} cy={cy + 27} r={7} fill="#C9BBA0" opacity={0.8} />
+                {hit && <ellipse cx={cx + 22} cy={cy + 27} rx={28} ry={33} fill="none" stroke="#FF8A3D" strokeWidth={7} />}
               </g>
             );
           }),
@@ -1086,7 +1142,7 @@ const S21: React.FC<ShotProps> = ({ t }) => {
         {Object.entries(circled).map(([k, label]) => {
           const [i, j] = k.split(',').map(Number);
           return (
-            <text key={k} x={-164 + j * 54.5 + 23} y={282} textAnchor="middle" fontFamily={FONT.ui} fontSize={31} fill="#FF8A3D" letterSpacing={2}>
+            <text key={k} x={-172 + j * 50 + 22} y={282} textAnchor="middle" fontFamily={FONT.ui} fontSize={31} fill="#FF8A3D" letterSpacing={2}>
               {label}
             </text>
           );

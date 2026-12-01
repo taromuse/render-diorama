@@ -106,11 +106,32 @@ export const DiningRoomV: React.FC<{ t: number; id: string; mode: 'sahur' | 'mag
       <ellipse cx={871} cy={1565} rx={46} ry={9} fill="#000000" opacity={0.25} />
       <rect x={196} y={1270} width={26} height={290} fill={woodDark} />
       <rect x={858} y={1270} width={26} height={290} fill={woodDark} />
-      <rect x={150} y={1236} width={780} height={34} rx={10} fill={woodLight} />
-      <rect x={150} y={1266} width={780} height={10} fill={wood} opacity={0.7} />
+      <TableTopBand />
     </g>
   );
 };
+
+/** The dining table's top, drawn as a visible SURFACE, not a thin edge: a lighter
+ *  wood plane (1218-1264) with two plank seams, over a darker front edge (1264-1276)
+ *  that meets the front panel. ROUND 9 — the old slab was a 34-unit edge band whose
+ *  top line sat at 1236, so the plates (centred 1248, back rims at 1222) and the
+ *  glasses (bases at 1236) printed against the seated figures' bellies with no
+ *  surface under them and read as stuck ON the bodies ("gelas melayang"). Now the
+ *  whole band 1218-1276 is tabletop: every plate disc (1222-1274) and every glass
+ *  base (1236) lands inside it. DiningRoomV draws it behind the figures (S1, where
+ *  he stands beside the table); TableFrontV draws the same band AFTER the seated
+ *  figures, so in S3/S18/S20 its top edge cuts across their bellies at table
+ *  height — the way a real table occludes people sitting at it — and the food,
+ *  drawn after that again, visibly sits on the surface in front of them. */
+export const TableTopBand: React.FC = () => (
+  <g>
+    <rect x={150} y={1218} width={780} height={46} fill={woodLight} />
+    {[1233, 1249].map((y) => (
+      <line key={y} x1={158} y1={y} x2={922} y2={y} stroke={wood} strokeWidth={3} opacity={0.35} />
+    ))}
+    <rect x={150} y={1264} width={780} height={12} fill={wood} />
+  </g>
+);
 
 /** The dining table's front panel, drawn over seated figures' legs. A soft
  *  shadow pools on the floor under the panel and a darker contact strip runs
@@ -119,6 +140,9 @@ export const DiningRoomV: React.FC<{ t: number; id: string; mode: 'sahur' | 'mag
 export const TableFrontV: React.FC = () => (
   <g>
     <ellipse cx={540} cy={1568} rx={400} ry={14} fill="#000000" opacity={0.3} />
+    {/* ROUND 9: the tabletop surface band first (see TableTopBand) — drawn over the
+        seated figures' bellies, under the food — then the front panel as before. */}
+    <TableTopBand />
     <rect x={168} y={1276} width={744} height={284} fill={wood} />
     <rect x={168} y={1276} width={744} height={284} fill="none" stroke={woodDark} strokeWidth={6} />
     {[300, 500, 700].map((x) => (
@@ -136,18 +160,41 @@ export const TableFrontV: React.FC = () => (
  *  spills just under each rim. (They used to be centred at 1224, above the
  *  tabletop line, with no shadow — the discs hung in mid-air in front of the
  *  seated figures' bellies.) */
+/** Rice + a fried egg on one of the dining plates (local coords, plate centre at
+ *  the origin). ROUND 9 — the rice used to be a pure-white ellipse on the white
+ *  plate: invisible ("nasi gk keliatan"). The mound is now a warm off-white with a
+ *  shaded underside and a soft rim, so it reads as a pile of rice at phone size. */
+const RiceEggOnPlate: React.FC<{ eggSide?: 1 | -1 }> = ({ eggSide = 1 }) => (
+  <g>
+    <ellipse cx={-14 * eggSide} cy={-3} rx={54} ry={16} fill="#D9C9A3" opacity={0.55} />
+    <ellipse cx={-14 * eggSide} cy={-6} rx={54} ry={16} fill="#F1E6CC" />
+    <ellipse cx={-26 * eggSide} cy={-10} rx={30} ry={9} fill="#F8F1DC" />
+    <g transform={`translate(${40 * eggSide} -2)`}>
+      <ellipse rx={27} ry={12} fill="#FFFFFF" stroke="#E4DCC8" strokeWidth={2.5} />
+      <circle r={8.5} fill="#F2A03C" />
+      <circle cx={-2.5} cy={-2.5} r={3} fill="#FFC978" />
+    </g>
+  </g>
+);
+
 export const TableFood: React.FC<{ t: number; mode: 'sahur' | 'maghrib' }> = ({ t, mode }) => (
   <g>
-    {/* a glass pitcher and glasses */}
+    {/* a glass pitcher and glasses — ROUND 9: a soft contact shadow under each base
+        (bases on the tabletop line 1236, on the visible surface), so they stand on
+        the table instead of floating over whatever is behind them */}
+    <ellipse cx={838} cy={1241} rx={42} ry={7} fill="#20130B" opacity={0.18} />
     <g transform="translate(838 1158)">
       <path d="M -34 0 L 34 0 L 26 78 L -26 78 Z" fill="#BFE0EA" opacity={0.5} stroke="#E8F4F8" strokeWidth={4} />
       <path d="M -30 26 L 30 26 L 26 78 L -26 78 Z" fill="#7FC4DE" opacity={0.65} />
       <path d="M 34 8 q 26 10 6 34" fill="none" stroke="#E8F4F8" strokeWidth={6} />
     </g>
     {[352, 560].map((x) => (
-      <g key={x} transform={`translate(${x} 1184)`}>
-        <path d="M -24 0 L 24 0 L 19 52 L -19 52 Z" fill="#BFE0EA" opacity={0.45} stroke="#E8F4F8" strokeWidth={3.5} />
-        <path d="M -21 16 L 21 16 L 19 52 L -19 52 Z" fill="#7FC4DE" opacity={0.6} />
+      <g key={x}>
+        <ellipse cx={x} cy={1241} rx={30} ry={6} fill="#20130B" opacity={0.18} />
+        <g transform={`translate(${x} 1184)`}>
+          <path d="M -24 0 L 24 0 L 19 52 L -19 52 Z" fill="#BFE0EA" opacity={0.45} stroke="#E8F4F8" strokeWidth={3.5} />
+          <path d="M -21 16 L 21 16 L 19 52 L -19 52 Z" fill="#7FC4DE" opacity={0.6} />
+        </g>
       </g>
     ))}
     {mode === 'sahur' ? (
@@ -156,12 +203,13 @@ export const TableFood: React.FC<{ t: number; mode: 'sahur' | 'maghrib' }> = ({ 
           <ellipse cy={20} rx={114} ry={10} fill="#20130B" opacity={0.25} />
           <ellipse rx={104} ry={26} fill="#E9E2D2" />
           <ellipse rx={78} ry={19} fill="#FBF7EA" />
-          <ellipse cx={-8} cy={-6} rx={52} ry={15} fill="#FFFFFF" />
+          <RiceEggOnPlate />
         </g>
         <g transform="translate(648 1248)">
           <ellipse cy={20} rx={102} ry={10} fill="#20130B" opacity={0.25} />
           <ellipse rx={92} ry={23} fill="#E9E2D2" />
           <ellipse rx={66} ry={16} fill="#FBF7EA" />
+          <RiceEggOnPlate eggSide={-1} />
         </g>
         <Steam x={430} y={1192} t={t} n={2} s={0.8} />
       </g>
@@ -182,7 +230,10 @@ export const TableFood: React.FC<{ t: number; mode: 'sahur' | 'maghrib' }> = ({ 
           <ellipse cy={20} rx={98} ry={10} fill="#20130B" opacity={0.25} />
           <ellipse rx={88} ry={22} fill="#E9E2D2" />
           <ellipse rx={62} ry={15} fill="#FBF7EA" />
-          <ellipse cx={0} cy={-4} rx={40} ry={11} fill="#FFFFFF" />
+          {/* ROUND 9: same invisible-white fix as the sahur plates — a warm rice mound */}
+          <ellipse cx={0} cy={-2} rx={44} ry={13} fill="#D9C9A3" opacity={0.55} />
+          <ellipse cx={0} cy={-5} rx={44} ry={13} fill="#F1E6CC" />
+          <ellipse cx={-10} cy={-8} rx={24} ry={7} fill="#F8F1DC" />
         </g>
       </g>
     )}
@@ -368,7 +419,11 @@ export const WartegV: React.FC<{ t: number; id: string }> = ({ t, id }) => (
         </g>
       ))}
       <rect x={110} y={1010} width={620} height={230} rx={10} fill="none" stroke="#EAF6FA" strokeWidth={6} />
-      <line x1={420} y1={1010} x2={420} y2={1240} stroke="#EAF6FA" strokeWidth={5} opacity={0.8} />
+      {/* ROUND 9 — no centre post: the old divider at x 420 ran down exactly where Utama
+          stands in S8/S9b, so its segments above his peci and below his chin lined up
+          through his neck/shoulder and read as piercing his head ("kepala nembus"). The
+          case reads fine on its border frame alone, and with no post anywhere, no case
+          element can ever align with a character again. */}
       <Steam x={330} y={990} t={t} n={3} s={0.9} />
       <Steam x={560} y={990} t={t + 9} n={2} s={0.8} />
     </g>
