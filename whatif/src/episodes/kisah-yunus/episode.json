@@ -1,0 +1,573 @@
+{
+ "id": "KisahYunus",
+ "slug": "kisah-yunus",
+ "topic": "The story of Prophet Yunus and the great fish (Indonesian, vertical 9:16, Kisah Nabi sub-format)",
+ "title": [
+  "KISAH NABI YUNUS",
+  "DAN IKAN BESAR"
+ ],
+ "cast": [],
+ "tail": 1.2,
+ "script": [
+  {
+   "beat": "1 Niniwe: a great desert city; Yunus is sent to its people",
+   "text": "Di kota Niniwe, Allah mengutus Nabi Yunus."
+  },
+  {
+   "beat": "2 the people reject the call",
+   "text": "Kaumnya menolak seruannya."
+  },
+  {
+   "beat": "3 he leaves in anger (footprints at the city gate, dusk)",
+   "text": "Yunus pergi dalam keadaan marah."
+  },
+  {
+   "beat": "4 he runs to the laden ship (title card over the harbour)",
+   "text": "Ia berlari ke kapal yang penuh muatan."
+  },
+  {
+   "beat": "5 the storm rises; the ship nearly sinks",
+   "text": "Badai besar datang. Kapal hampir tenggelam."
+  },
+  {
+   "beat": "6 the sailors cast lots to lighten the ship",
+   "text": "Awak kapal mengundi siapa yang turun."
+  },
+  {
+   "beat": "7 the lot falls on Yunus, again and again",
+   "text": "Undian jatuh pada Yunus. Diundi lagi, tetap Yunus."
+  },
+  {
+   "beat": "8 he casts himself into the raging sea",
+   "text": "Yunus terjun ke laut yang mengamuk."
+  },
+  {
+   "beat": "9 a great fish swallows him",
+   "text": "Seekor ikan besar menelannya."
+  },
+  {
+   "beat": "10 darkness upon darkness inside the fish",
+   "text": "Kegelapan yang berlapis-lapis."
+  },
+  {
+   "beat": "11 in the darkness, he prays",
+   "text": "Di dalam gelap, Yunus berdoa:"
+  },
+  {
+   "beat": "12 the doa, line 1 (Kemenag verbatim)",
+   "text": "Tidak ada tuhan selain Engkau."
+  },
+  {
+   "beat": "13 the doa, line 2",
+   "text": "Maha Suci Engkau."
+  },
+  {
+   "beat": "14 the doa, line 3",
+   "text": "Sesungguhnya aku termasuk orang-orang zalim."
+  },
+  {
+   "beat": "15 Allah answers; the sea calms",
+   "text": "Allah mengabulkan doanya. Laut pun tenang."
+  },
+  {
+   "beat": "16 cast onto the barren shore, weak and sick",
+   "text": "Ikan melemparkannya ke daratan yang tandus. Ia terbaring sakit."
+  },
+  {
+   "beat": "17 a gourd plant grows to shade him",
+   "text": "Lalu tumbuhlah pohon labu menaunginya."
+  },
+  {
+   "beat": "18 he recovers and returns to Niniwe",
+   "text": "Yunus pulih dan kembali ke Niniwe."
+  },
+  {
+   "beat": "19 the whole city believes; the punishment is lifted",
+   "text": "Kali ini, seluruh kota beriman, dan azab diangkat dari mereka."
+  },
+  {
+   "beat": "20 the hero number: a hundred thousand or more (QS 37:147)",
+   "text": "Seratus ribu orang, atau lebih."
+  },
+  {
+   "beat": "21 coda (modern science, separate): the largest fish alive today",
+   "text": "Ikan terbesar yang dikenal sains adalah hiu paus."
+  },
+  {
+   "beat": "22 coda: its length",
+   "text": "Panjangnya bisa mencapai dua belas meter."
+  },
+  {
+   "beat": "23 closing question to the audience",
+   "text": "Kisah nabi apa lagi yang mau kamu dengar?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "note": "Niniwe at day: sandstone walls and domed roofs, tiny townspeople, desert light",
+   "set": "niniwe (vertical)"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "note": "three townspeople in plain robes: arms crossed, one turns away — the rejection",
+   "set": "niniwe street (vertical)"
+  },
+  {
+   "id": "S3",
+   "size": "wide",
+   "note": "the city gate at dusk; a trail of footprints leads away from it into the desert (no figure)",
+   "set": "niniwe gate (vertical)"
+  },
+  {
+   "id": "S4",
+   "size": "title, wide",
+   "note": "the Zamrud E3 title over the harbour: the laden ship at the dock, sailors loading crates below",
+   "set": "harbour (vertical)"
+  },
+  {
+   "id": "S5",
+   "size": "wide",
+   "note": "the ship at open sea under a sky that darkens; the first big waves rise",
+   "set": "open sea (vertical)"
+  },
+  {
+   "id": "S6",
+   "size": "wide",
+   "note": "the storm: the ship tilts hard on huge waves, rain streaks, black sky",
+   "set": "storm sea (vertical)"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "note": "on deck in the storm: sailors grip the mast and rail; a wave breaks over the bow",
+   "set": "ship deck (vertical)"
+  },
+  {
+   "id": "S8",
+   "size": "macro insert",
+   "note": "hands over a bowl of marked lot-sticks; one stick is drawn out",
+   "set": "ship deck (vertical)"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "note": "the sailors' shocked faces, all looking off-frame (toward Yunus, never shown)",
+   "set": "ship deck (vertical)"
+  },
+  {
+   "id": "S10",
+   "size": "wide",
+   "note": "the ship's rail and a great splash below it; the sea rages (no figure, no silhouette)",
+   "set": "storm sea (vertical)"
+  },
+  {
+   "id": "S11",
+   "size": "wide",
+   "note": "underwater: a huge fish glides in through deep blue, mouth closed",
+   "set": "underwater (vertical)"
+  },
+  {
+   "id": "S12",
+   "size": "medium",
+   "note": "the fish's mouth opens and closes; the water swirls; darkness takes the frame",
+   "set": "underwater (vertical)"
+  },
+  {
+   "id": "S13",
+   "size": "dark",
+   "note": "inside the fish: near-black, faint rib arcs, one small soft light; a slow push-in",
+   "set": "inside the fish (vertical)"
+  },
+  {
+   "id": "S14",
+   "size": "dark",
+   "note": "the darkness; the light steadies; the doa's first Latin line fades in under it",
+   "set": "inside the fish (vertical)"
+  },
+  {
+   "id": "S15",
+   "size": "dark",
+   "note": "the doa complete: three Latin lines under the growing light",
+   "set": "inside the fish (vertical)"
+  },
+  {
+   "id": "S16",
+   "size": "dark to light",
+   "note": "the light expands and brightens — the answer; darkness lifts at the edges",
+   "set": "inside the fish (vertical)"
+  },
+  {
+   "id": "S17",
+   "size": "wide",
+   "note": "dawn: a flat calm sea; the great fish's back breaks the surface",
+   "set": "calm sea (vertical)"
+  },
+  {
+   "id": "S18",
+   "size": "wide",
+   "note": "the shoreline: the fish at the waterline casts forth — a soft light rests on the wet sand as it slides back",
+   "set": "shore (vertical)"
+  },
+  {
+   "id": "S19",
+   "size": "medium",
+   "note": "the empty shore in weak morning light; the soft light rests low on the sand (he lies there, unseen)",
+   "set": "shore (vertical)"
+  },
+  {
+   "id": "S20",
+   "size": "medium",
+   "note": "a sprout pushes up beside the light; vines run; big gourd leaves scale in and shade it",
+   "set": "shore (vertical)"
+  },
+  {
+   "id": "S21",
+   "size": "wide",
+   "note": "footprints lead away from the gourd plant, across the sand toward the city on the hill",
+   "set": "shore to city (vertical)"
+  },
+  {
+   "id": "S22",
+   "size": "wide",
+   "note": "the city gate in the morning: a crowd of townspeople, heads bowed, hands raised — the city believes",
+   "set": "niniwe gate (vertical)"
+  },
+  {
+   "id": "S23",
+   "size": "wide",
+   "note": "over the city the dark cloud band lifts and morning light spreads — the punishment removed",
+   "set": "niniwe (vertical)"
+  },
+  {
+   "id": "S24",
+   "size": "readout",
+   "note": "the hero readout over the city: 100.000+ ORANG ATAU LEBIH",
+   "set": "niniwe (vertical)"
+  },
+  {
+   "id": "S25",
+   "size": "schematic",
+   "note": "coda: a whale shark glides across deep blue; label IKAN TERBESAR HARI INI",
+   "set": "deep blue schematic (vertical)"
+  },
+  {
+   "id": "S26",
+   "size": "schematic",
+   "note": "the whale shark held with a measuring bracket: 12 METER; a tiny boat above for scale",
+   "set": "deep blue schematic (vertical)"
+  },
+  {
+   "id": "S27",
+   "size": "wide",
+   "note": "closing wide: Niniwe and the calm sea under a gentle morning sky",
+   "set": "niniwe + sea (vertical)"
+  }
+ ],
+ "edit": [
+  {
+   "shot": "S1",
+   "at": "f:0"
+  },
+  {
+   "shot": "S2",
+   "at": "Kaumnya"
+  },
+  {
+   "shot": "S3",
+   "at": "pergi"
+  },
+  {
+   "shot": "S4",
+   "at": "Ia"
+  },
+  {
+   "shot": "S5",
+   "at": "Badai"
+  },
+  {
+   "shot": "S6",
+   "at": "Kapal"
+  },
+  {
+   "shot": "S7",
+   "at": "Awak"
+  },
+  {
+   "shot": "S8",
+   "at": "Undian"
+  },
+  {
+   "shot": "S9",
+   "at": "Diundi"
+  },
+  {
+   "shot": "S10",
+   "at": "terjun"
+  },
+  {
+   "shot": "S11",
+   "at": "Seekor"
+  },
+  {
+   "shot": "S12",
+   "at": "menelannya"
+  },
+  {
+   "shot": "S13",
+   "at": "Gelap"
+  },
+  {
+   "shot": "S14",
+   "at": "Tidak"
+  },
+  {
+   "shot": "S15",
+   "at": "Maha"
+  },
+  {
+   "shot": "S16",
+   "at": "mengabulkan"
+  },
+  {
+   "shot": "S17",
+   "at": "Laut"
+  },
+  {
+   "shot": "S18",
+   "at": "melemparkannya"
+  },
+  {
+   "shot": "S19",
+   "at": "terbaring"
+  },
+  {
+   "shot": "S20",
+   "at": "tumbuhlah"
+  },
+  {
+   "shot": "S21",
+   "at": "pulih"
+  },
+  {
+   "shot": "S22",
+   "at": "Kali"
+  },
+  {
+   "shot": "S23",
+   "at": "azab"
+  },
+  {
+   "shot": "S24",
+   "at": "Seratus"
+  },
+  {
+   "shot": "S25",
+   "at": "terbesar"
+  },
+  {
+   "shot": "S26",
+   "at": "Panjangnya"
+  },
+  {
+   "shot": "S27",
+   "at": "Kisah"
+  }
+ ],
+ "fx": [
+  {
+   "at": "S6",
+   "kind": "shake",
+   "amp": 6,
+   "len": 10
+  },
+  {
+   "at": "S16",
+   "kind": "flash",
+   "color": "#FFE9BB",
+   "o": 0.45
+  }
+ ],
+ "gaps": {
+  "word": 0.1,
+  "comma": 0.16,
+  "sentence": 0.24,
+  "question": 0.36,
+  "pairs": {
+   "Engkau|Maha": 0.34,
+   "Engkau|Sungguh": 0.3,
+   "berdoa|Tidak": 0.3,
+   "tandus|Ia": 0.2,
+   "sakit|Lalu": 0.3,
+   "mereka|Seratus": 0.34,
+   "lebih|Ikan": 0.45,
+   "meter|Kisah": 0.4,
+   "marah|Ia": 0.3,
+   "Yunus|Diundi": 0.18,
+   "gelap|Yunus": 0.2
+  }
+ },
+ "voice": {
+  "note": "Muse TTS Enthused Chalkboard (avocado_v2:vg_id_m28), language id, via tools/voice_muse.py; no ElevenLabs"
+ },
+ "sound": {
+  "clips": {
+   "title_boom": [
+    "a cinematic whoosh rising into a deep boom impact",
+    1.6
+   ],
+   "roof_wind": [
+    "a gentle evening breeze on a city rooftop, distant traffic",
+    7.0
+   ],
+   "drone_hit": [
+    "a dark ominous low drone hit, deep cinematic horror sting",
+    2.6
+   ],
+   "fall_whoosh": [
+    "a small object falling fast through the air, short soft whoosh",
+    0.6
+   ],
+   "land": [
+    "a heavy body landing flat on a wooden floor, cartoon thud",
+    0.6
+   ],
+   "gasp": [
+    "two young people gasping in surprise at the same moment, cartoon, short",
+    0.8
+   ],
+   "class_murmur": [
+    "a quiet classroom murmur, kids whispering, chairs shuffling",
+    2.0
+   ],
+   "sparkle": [
+    "a short bright magical sparkle twinkle, cartoon",
+    0.8
+   ],
+   "pop": [
+    "a cartoon speech bubble pop, short and bright",
+    0.5
+   ],
+   "ding": [
+    "a correct answer ding, bright bell chime",
+    0.8
+   ],
+   "step": [
+    "a single sneaker footstep on a wooden stair, close",
+    0.5
+   ]
+  },
+  "events": [
+   [
+    "S4",
+    "title_boom",
+    0.4,
+    "peak"
+   ],
+   [
+    "S5+4",
+    "roof_wind",
+    0.32,
+    "onset",
+    "S8"
+   ],
+   [
+    "S5",
+    "drone_hit",
+    0.14
+   ],
+   [
+    "terjun+2",
+    "fall_whoosh",
+    0.4
+   ],
+   [
+    "menelannya+2",
+    "drone_hit",
+    0.2
+   ],
+   [
+    "Diundi+4",
+    "gasp",
+    0.28
+   ],
+   [
+    "S14+6",
+    "sparkle",
+    0.26
+   ],
+   [
+    "S16+4",
+    "sparkle",
+    0.38
+   ],
+   [
+    "S18+6",
+    "land",
+    0.22
+   ],
+   [
+    "S20+8",
+    "pop",
+    0.28
+   ],
+   [
+    "S20+22",
+    "pop",
+    0.24
+   ],
+   [
+    "S20+14",
+    "sparkle",
+    0.18
+   ],
+   [
+    "S22+6",
+    "class_murmur",
+    0.16
+   ],
+   [
+    "Seratus+2",
+    "ding",
+    0.3
+   ],
+   [
+    "S3+8",
+    "step",
+    0.22
+   ],
+   [
+    "S3+24",
+    "step",
+    0.2
+   ],
+   [
+    "S21+8",
+    "step",
+    0.22
+   ],
+   [
+    "S21+24",
+    "step",
+    0.2
+   ]
+  ],
+  "levels": {
+   "sfx_lu": 0.5
+  }
+ },
+ "science": [
+  {
+   "claim": "Ikan terbesar yang hidup saat ini adalah hiu paus (Rhincodon typus); panjangnya bisa mencapai sekitar 12 meter.",
+   "source": "Smithsonian Ocean (ocean.si.edu), 'Sharks': the largest shark and largest fish is the whale shark, which can reach lengths of 39 feet (12 meters); supported by Encyclopaedia Britannica, 'whale shark' (largest living fish; studied specimens averaged about 12 m).",
+   "working": "Koda sains yang terpisah dari kisah; TIDAK mengklaim ikan dalam kisah Yunus adalah hiu paus. Angka yang diucapkan: 'dua belas meter'; di layar: '12 METER'."
+  },
+  {
+   "claim": "Kisah mengikuti Al-Qur'an: QS As-Saffat 37:139-148, QS Al-Anbiya 21:87-88, QS Yunus 10:98; rincian naratif dari Tafsir Ibnu Katsir; doa dikutip persis dari terjemahan Kemenag QS 21:87.",
+   "source": "Terjemahan Kemenag via API equran.id v2 (dicek 2026-12-01); Tafsir Ibnu Katsir (ringkas) quran.com untuk QS 37:141 dan 21:88; alim.org untuk QS 10:98.",
+   "working": "Lihat FACTS.md untuk ayat per beat, teks doa terverifikasi, dan daftar rincian yang sengaja disingkirkan (termasuk lama di perut ikan: diperselisihkan, tidak disebut)."
+  }
+ ]
+}
