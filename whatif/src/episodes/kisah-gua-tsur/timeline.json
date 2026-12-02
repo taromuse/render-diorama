@@ -1,0 +1,366 @@
+{
+ "slug": "kisah-gua-tsur",
+ "title": "KISAH GUA TSUR DAN LABA-LABA KECIL",
+ "fps": 30,
+ "total": 1831,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 91,
+   "t0": 0,
+   "t1": 91,
+   "line": "Malam itu, kaum Quraisy mengepung rumah Rasulullah."
+  },
+  {
+   "shot": "S2",
+   "a": 91,
+   "b": 166,
+   "t0": 0,
+   "t1": 75,
+   "line": "Beliau keluar menuju rumah Abu Bakar."
+  },
+  {
+   "shot": "S3",
+   "a": 166,
+   "b": 252,
+   "t0": 0,
+   "t1": 86,
+   "line": "Mereka berjalan ke selatan menuju gua di Jabal Tsur."
+  },
+  {
+   "shot": "S4",
+   "a": 252,
+   "b": 309,
+   "t0": 0,
+   "t1": 57,
+   "line": "Di gua itu mereka bersembunyi."
+  },
+  {
+   "shot": "S5",
+   "a": 309,
+   "b": 429,
+   "t0": 0,
+   "t1": 120,
+   "line": "Para pengejar mengikuti jejak sampai ke kaki gunung— lalu jejak itu berhenti."
+  },
+  {
+   "shot": "S6",
+   "a": 429,
+   "b": 515,
+   "t0": 0,
+   "t1": 86,
+   "line": "Mereka memanjat gunung dan melewati mulut gua."
+  },
+  {
+   "shot": "S7",
+   "a": 515,
+   "b": 629,
+   "t0": 0,
+   "t1": 114,
+   "line": "Dalam kisah sirah diceritakan, laba- laba membuat sarang di mulut gua."
+  },
+  {
+   "shot": "S8",
+   "a": 629,
+   "b": 700,
+   "t0": 0,
+   "t1": 71,
+   "line": "Dua merpati pun bersarang di sampingnya."
+  },
+  {
+   "shot": "S9",
+   "a": 700,
+   "b": 797,
+   "t0": 0,
+   "t1": 97,
+   "line": "Kata mereka: sarang ini pasti rusak kalau ada yang masuk."
+  },
+  {
+   "shot": "S10",
+   "a": 797,
+   "b": 863,
+   "t0": 0,
+   "t1": 66,
+   "line": "Mereka pun pergi, tidak jadi masuk."
+  },
+  {
+   "shot": "S11",
+   "a": 863,
+   "b": 953,
+   "t0": 0,
+   "t1": 90,
+   "line": "Abu Bakar melihat kaki para pengejar di atas mereka."
+  },
+  {
+   "shot": "S12",
+   "a": 953,
+   "b": 1063,
+   "t0": 0,
+   "t1": 110,
+   "line": "Ia berbisik: kalau mereka menunduk, mereka melihat kita."
+  },
+  {
+   "shot": "S13",
+   "a": 1063,
+   "b": 1128,
+   "t0": 0,
+   "t1": 65,
+   "line": "Rasulullah menjawab dengan tenang:"
+  },
+  {
+   "shot": "S14",
+   "a": 1128,
+   "b": 1241,
+   "t0": 0,
+   "t1": 113,
+   "line": "Janganlah engkau bersedih, sesungguhnya Allah bersama kita."
+  },
+  {
+   "shot": "S15",
+   "a": 1241,
+   "b": 1374,
+   "t0": 0,
+   "t1": 133,
+   "line": "Apa pendapatmu, wahai Abu Bakar, tentang dua orang yang ketiganya adalah Allah?"
+  },
+  {
+   "shot": "S16",
+   "a": 1374,
+   "b": 1451,
+   "t0": 0,
+   "t1": 77,
+   "line": "Mereka tinggal di gua itu tiga malam."
+  },
+  {
+   "shot": "S17",
+   "a": 1451,
+   "b": 1531,
+   "t0": 0,
+   "t1": 80,
+   "line": "Allah menurunkan ketenangan- Nya kepada mereka."
+  },
+  {
+   "shot": "S18",
+   "a": 1531,
+   "b": 1613,
+   "t0": 0,
+   "t1": 82,
+   "line": "Dua orang, dan yang ketiga adalah Allah."
+  },
+  {
+   "shot": "S19",
+   "a": 1613,
+   "b": 1746,
+   "t0": 0,
+   "t1": 133,
+   "line": "Gua itu ada di puncak Jabal Tsur, tujuh ratus lima puluh meter tingginya."
+  },
+  {
+   "shot": "S20",
+   "a": 1746,
+   "b": 1831,
+   "t0": 0,
+   "t1": 85,
+   "line": "Kisah apa lagi yang mau kamu dengar?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 45,
+   "len": 91,
+   "first": 0,
+   "line": "Malam itu, kaum Quraisy mengepung rumah Rasulullah.",
+   "note": "night: generic Quraysh men ring a house in a dark street, two torches, crescent moon — no names, no faces of note"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "key": 37,
+   "len": 75,
+   "first": 91,
+   "line": "Beliau keluar menuju rumah Abu Bakar.",
+   "note": "the door ajar, warm light spilling out; a trail of footprints leads away down the empty street — nobody is drawn"
+  },
+  {
+   "id": "S3",
+   "size": "title, wide",
+   "key": 43,
+   "len": 86,
+   "first": 166,
+   "line": "Mereka berjalan ke selatan menuju gua di Jabal Tsur.",
+   "note": "the Zamrud E3 title over the night road south: the rocky dome, a winding path, footprints, stars"
+  },
+  {
+   "id": "S4",
+   "size": "wide",
+   "key": 28,
+   "len": 57,
+   "first": 252,
+   "line": "Di gua itu mereka bersembunyi.",
+   "note": "first light: the small cave mouth high on the slope; the footprints climb to it and stop — the cave is empty and dark inside"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "key": 60,
+   "len": 120,
+   "first": 309,
+   "line": "Para pengejar mengikuti jejak sampai ke kaki gunung— lalu jejak itu berhenti.",
+   "note": "morning: trackers follow the footprints across the sand — at the bare rock the trail ends; one bends over the last print"
+  },
+  {
+   "id": "S6",
+   "size": "wide",
+   "key": 43,
+   "len": 86,
+   "first": 429,
+   "line": "Mereka memanjat gunung dan melewati mulut gua.",
+   "note": "the trackers climb the winding rocky path, seen from behind, the cave mouth small above them"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 57,
+   "len": 114,
+   "first": 515,
+   "line": "Dalam kisah sirah diceritakan, laba- laba membuat sarang di mulut gua.",
+   "note": "SIRAH-FRAMED: the web spans the cave mouth and the small spider (locked variant E) hangs at its upper right; the cave stays empty"
+  },
+  {
+   "id": "S8",
+   "size": "medium",
+   "key": 35,
+   "len": 71,
+   "first": 629,
+   "line": "Dua merpati pun bersarang di sampingnya.",
+   "note": "SIRAH-FRAMED: two doves nesting on the rock ledge beside the web; the spider small at the web's upper right"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 48,
+   "len": 97,
+   "first": 700,
+   "line": "Kata mereka: sarang ini pasti rusak kalau ada yang masuk.",
+   "note": "SIRAH-FRAMED: the pursuers stand on the terrace before the mouth, looking at the unbroken web; one points at it"
+  },
+  {
+   "id": "S10",
+   "size": "wide",
+   "key": 33,
+   "len": 66,
+   "first": 797,
+   "line": "Mereka pun pergi, tidak jadi masuk.",
+   "note": "they turn away and walk off down the slope, backs to the cave; the web stays whole behind them"
+  },
+  {
+   "id": "S11",
+   "size": "medium",
+   "key": 45,
+   "len": 90,
+   "first": 863,
+   "line": "Abu Bakar melihat kaki para pengejar di atas mereka.",
+   "note": "SAHIH moment: the pursuers stand on the rock ledge directly above the cave, their feet at its edge; below them only cliff and shadow"
+  },
+  {
+   "id": "S12",
+   "size": "medium",
+   "key": 55,
+   "len": 110,
+   "first": 953,
+   "line": "Ia berbisik: kalau mereka menunduk, mereka melihat kita.",
+   "note": "one pursuer bows his head at the edge, peering down; the others wait behind him — a held, tense beat"
+  },
+  {
+   "id": "S13",
+   "size": "wide",
+   "key": 32,
+   "len": 65,
+   "first": 1063,
+   "line": "Rasulullah menjawab dengan tenang:",
+   "note": "the mountain still again: a soft calm glow gathers around the cave mouth as the answer begins"
+  },
+  {
+   "id": "S14",
+   "size": "wide",
+   "key": 56,
+   "len": 113,
+   "first": 1128,
+   "line": "Janganlah engkau bersedih, sesungguhnya Allah bersama kita.",
+   "note": "the verse: the sakinah glow at its warmest over the cave mouth; everything is quiet"
+  },
+  {
+   "id": "S15",
+   "size": "wide",
+   "key": 66,
+   "len": 133,
+   "first": 1241,
+   "line": "Apa pendapatmu, wahai Abu Bakar, tentang dua orang yang ketiganya adalah Allah?",
+   "note": "the calm holds: clear sky, soft light resting on the slope, the cave at peace"
+  },
+  {
+   "id": "S16",
+   "size": "wide",
+   "key": 38,
+   "len": 77,
+   "first": 1374,
+   "line": "Mereka tinggal di gua itu tiga malam.",
+   "note": "three nights pass over the mountain: the moon crosses the sky, fades, and returns — three times"
+  },
+  {
+   "id": "S17",
+   "size": "wide",
+   "key": 40,
+   "len": 80,
+   "first": 1451,
+   "line": "Allah menurunkan ketenangan- Nya kepada mereka.",
+   "note": "dawn after the third night: sakinah light washes over the mountain, the sky brightens"
+  },
+  {
+   "id": "S18",
+   "size": "readout",
+   "key": 41,
+   "len": 82,
+   "first": 1531,
+   "line": "Dua orang, dan yang ketiga adalah Allah.",
+   "note": "the hero line over the mountain: DUA ORANG / DAN YANG KETIGA ADALAH ALLAH, with the hadith source pill"
+  },
+  {
+   "id": "S19",
+   "size": "schematic",
+   "key": 66,
+   "len": 133,
+   "first": 1613,
+   "line": "Gua itu ada di puncak Jabal Tsur, tujuh ratus lima puluh meter tingginya.",
+   "note": "coda, separate from the story: Jabal Tsur in profile, the cave marked near its top, a measuring bracket: 750 M; chip JABAL TSUR"
+  },
+  {
+   "id": "S20",
+   "size": "wide",
+   "key": 42,
+   "len": 85,
+   "first": 1746,
+   "line": "Kisah apa lagi yang mau kamu dengar?",
+   "note": "closing wide: the mountain in fresh morning light, all calm, the cave safe on its face"
+  }
+ ],
+ "fx": [
+  {
+   "color": "#FFE9BB",
+   "kind": "flash",
+   "o": 0.25,
+   "f": 1451
+  }
+ ],
+ "audio": {
+  "voice": "kisah-gua-tsur/voice.wav",
+  "sfx": "kisah-gua-tsur/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.6282,
+  "music": "kisah-gua-tsur/music.wav",
+  "musicVol": 0
+ }
+}
