@@ -5,5 +5,6 @@ import { tembusDinding } from './tembus-dinding';
 import puasa from './puasa';
 import kisahYunus from './kisah-yunus';
 import kisahAbabil from './kisah-ababil';
+import kisahGuaTsur from './kisah-gua-tsur';
 
-export const EPISODES = [rewind, copyPaste, tembusDinding, puasa, kisahYunus, kisahAbabil];
+export const EPISODES = [rewind, copyPaste, tembusDinding, puasa, kisahYunus, kisahAbabil, kisahGuaTsur];
