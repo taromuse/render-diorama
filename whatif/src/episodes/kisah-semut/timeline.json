@@ -1,0 +1,355 @@
+{
+ "slug": "kisah-semut",
+ "title": "KISAH SEMUT KECIL DAN PASUKAN RAJA",
+ "fps": 30,
+ "total": 1800,
+ "segments": [
+  {
+   "shot": "S1",
+   "a": 0,
+   "b": 130,
+   "t0": 0,
+   "t1": 130,
+   "line": "Sepuluh langkah lagi dan sarang kami rata dengan tanah. Aku cuma seekor semut."
+  },
+  {
+   "shot": "S2",
+   "a": 130,
+   "b": 219,
+   "t0": 0,
+   "t1": 89,
+   "line": "Pagi itu, tanah bergetar di bawah kakiku."
+  },
+  {
+   "shot": "S3",
+   "a": 219,
+   "b": 337,
+   "t0": 0,
+   "t1": 118,
+   "line": "Itu pasukan Nabi Sulaiman— berbaris tertib, burung- burung di atasnya."
+  },
+  {
+   "shot": "S4",
+   "a": 337,
+   "b": 397,
+   "t0": 0,
+   "t1": 60,
+   "line": "Aku berlari pulang dan berteriak:"
+  },
+  {
+   "shot": "S5",
+   "a": 397,
+   "b": 470,
+   "t0": 0,
+   "t1": 73,
+   "line": "Wahai para semut, masuklah ke dalam sarangmu"
+  },
+  {
+   "shot": "S19",
+   "a": 470,
+   "b": 565,
+   "t0": 0,
+   "t1": 95,
+   "line": "agar kamu tidak diinjak oleh Sulaiman dan bala tentaranya,"
+  },
+  {
+   "shot": "S6",
+   "a": 565,
+   "b": 617,
+   "t0": 0,
+   "t1": 52,
+   "line": "sedangkan mereka tidak menyadarinya."
+  },
+  {
+   "shot": "S7",
+   "a": 617,
+   "b": 685,
+   "t0": 0,
+   "t1": 68,
+   "line": "Semuanya berlari masuk ke dalam sarang."
+  },
+  {
+   "shot": "S8",
+   "a": 685,
+   "b": 742,
+   "t0": 0,
+   "t1": 57,
+   "line": "Di dalam gelap, kami menunggu."
+  },
+  {
+   "shot": "S9",
+   "a": 742,
+   "b": 877,
+   "t0": 0,
+   "t1": 135,
+   "line": "Derap di atas makin keras. Tanah bergetar, pasir berjatuhan."
+  },
+  {
+   "shot": "S10",
+   "a": 877,
+   "b": 936,
+   "t0": 0,
+   "t1": 59,
+   "line": "Lalu… semuanya berhenti."
+  },
+  {
+   "shot": "S11",
+   "a": 936,
+   "b": 1012,
+   "t0": 0,
+   "t1": 76,
+   "line": "Nabi Sulaiman mendengarnya— dan tersenyum."
+  },
+  {
+   "shot": "S12",
+   "a": 1012,
+   "b": 1162,
+   "t0": 0,
+   "t1": 150,
+   "line": "Lalu ia berdoa: Ya Tuhanku, anugerahkanlah aku ilham dan kemampuan untuk tetap"
+  },
+  {
+   "shot": "S18",
+   "a": 1162,
+   "b": 1271,
+   "t0": 0,
+   "t1": 109,
+   "line": "mensyukuri nikmat- Mu yang telah Engkau anugerahkan kepadaku, dan kepada"
+  },
+  {
+   "shot": "S13",
+   "a": 1271,
+   "b": 1396,
+   "t0": 0,
+   "t1": 125,
+   "line": "kedua orang tuaku dan untuk tetap mengerjakan kebajikan yang Engkau ridai."
+  },
+  {
+   "shot": "S14",
+   "a": 1396,
+   "b": 1502,
+   "t0": 0,
+   "t1": 106,
+   "line": "Derap itu menjauh. Kami keluar— semua selamat."
+  },
+  {
+   "shot": "S15",
+   "a": 1502,
+   "b": 1583,
+   "t0": 0,
+   "t1": 81,
+   "line": "Wahai para semut, masuklah ke dalam sarangmu."
+  },
+  {
+   "shot": "S16",
+   "a": 1583,
+   "b": 1740,
+   "t0": 0,
+   "t1": 157,
+   "line": "Fakta terpisah dari kisahku: semut pengangkut daun membawa beban sembilan kali berat badannya."
+  },
+  {
+   "shot": "S17",
+   "a": 1740,
+   "b": 1800,
+   "t0": 0,
+   "t1": 60,
+   "line": "Kisah apa lagi yang mau kamu dengar?"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S1",
+   "size": "wide",
+   "key": 65,
+   "len": 130,
+   "first": 0,
+   "line": "Sepuluh langkah lagi dan sarang kami rata dengan tanah. Aku cuma seekor semut.",
+   "note": "the APPROVED opening composition (locked): ant's-eye valley, sand grains as boulders, the ant at her nest mouth in the light at the shadow's edge, two giant blurred legs in the dust haze, the army's shadow over the nest; the Hook 3 pill rides on top and fades at the end; slow push-in"
+  },
+  {
+   "id": "S2",
+   "size": "medium",
+   "key": 44,
+   "len": 89,
+   "first": 130,
+   "line": "Pagi itu, tanah bergetar di bawah kakiku.",
+   "note": "close on the valley floor: the grains tremble harder and harder, dust puffs, the ant braced at her post as the shadow's edge creeps in at the top of frame"
+  },
+  {
+   "id": "S3",
+   "size": "title, wide",
+   "key": 59,
+   "len": 118,
+   "first": 219,
+   "line": "Itu pasukan Nabi Sulaiman— berbaris tertib, burung- burung di atasnya.",
+   "note": "the Zamrud E3 title over the wide valley: giant legs in the haze, distant birds of the host crossing the sky, the nest small below"
+  },
+  {
+   "id": "S4",
+   "size": "medium",
+   "key": 30,
+   "len": 60,
+   "first": 337,
+   "line": "Aku berlari pulang dan berteriak:",
+   "note": "the ant runs home: she crosses the valley floor toward the nest at the left, bobbing, dust puffs at her feet"
+  },
+  {
+   "id": "S5",
+   "size": "medium",
+   "key": 36,
+   "len": 73,
+   "first": 397,
+   "line": "Wahai para semut, masuklah ke dalam sarangmu",
+   "note": "the warning: the ant rears at the nest mouth and cries out; the colony ants around her turn toward her"
+  },
+  {
+   "id": "S19",
+   "size": "medium",
+   "key": 47,
+   "len": 95,
+   "first": 470,
+   "line": "agar kamu tidak diinjak oleh Sulaiman dan bala tentaranya,",
+   "note": "the warning, part 1b (cut inside the beat at 'agar'): the colony ants nearest the queen start moving for the hole while she still cries out"
+  },
+  {
+   "id": "S6",
+   "size": "wide",
+   "key": 26,
+   "len": 52,
+   "first": 565,
+   "line": "sedangkan mereka tidak menyadarinya.",
+   "note": "a giant foot descends at the frame's edge, unaware — below it the colony streams in a line toward the nest hole"
+  },
+  {
+   "id": "S7",
+   "size": "medium",
+   "key": 34,
+   "len": 68,
+   "first": 617,
+   "line": "Semuanya berlari masuk ke dalam sarang.",
+   "note": "the last ants enter: a small queue slips into the dark hole one by one; the narrator ant walks to the rim last and looks back"
+  },
+  {
+   "id": "S8",
+   "size": "medium",
+   "key": 28,
+   "len": 57,
+   "first": 685,
+   "line": "Di dalam gelap, kami menunggu.",
+   "note": "inside the nest: darkness, one shaft of light from the entrance hole, the colony huddled in silhouette, dust motes in the shaft"
+  },
+  {
+   "id": "S9",
+   "size": "medium",
+   "key": 67,
+   "len": 135,
+   "first": 742,
+   "line": "Derap di atas makin keras. Tanah bergetar, pasir berjatuhan.",
+   "note": "the pass overhead: the shaft flickers and narrows, sand sifts down from the ceiling in streams, the whole dark trembles, the colony pressed low"
+  },
+  {
+   "id": "S10",
+   "size": "medium",
+   "key": 29,
+   "len": 59,
+   "first": 877,
+   "line": "Lalu… semuanya berhenti.",
+   "note": "the halt: total stillness inside — the shaft thin and steady, one last grain of sand falls, nobody moves"
+  },
+  {
+   "id": "S11",
+   "size": "medium",
+   "key": 38,
+   "len": 76,
+   "first": 936,
+   "line": "Nabi Sulaiman mendengarnya— dan tersenyum.",
+   "note": "the smile, unseen: the entrance light slowly brightens and widens again; the ants lift their heads toward it"
+  },
+  {
+   "id": "S12",
+   "size": "wide",
+   "key": 75,
+   "len": 150,
+   "first": 1012,
+   "line": "Lalu ia berdoa: Ya Tuhanku, anugerahkanlah aku ilham dan kemampuan untuk tetap",
+   "note": "the prayer, part 1: outside again — the giant foot stands planted and still, its shadow stopped short of the nest; a warm glow gathers over the nest where the ant stands in the light"
+  },
+  {
+   "id": "S18",
+   "size": "medium",
+   "key": 54,
+   "len": 109,
+   "first": 1162,
+   "line": "mensyukuri nikmat- Mu yang telah Engkau anugerahkan kepadaku, dan kepada",
+   "note": "the prayer, part 1b (cut inside the beat at 'mensyukuri'): closer on the nest and the ant in the gathering warm glow; the planted foot is out of frame"
+  },
+  {
+   "id": "S13",
+   "size": "wide",
+   "key": 62,
+   "len": 125,
+   "first": 1271,
+   "line": "kedua orang tuaku dan untuk tetap mengerjakan kebajikan yang Engkau ridai.",
+   "note": "the prayer, part 2: the glow widens over the valley, the shadow's edge begins to recede, the dust settles"
+  },
+  {
+   "id": "S14",
+   "size": "medium",
+   "key": 53,
+   "len": 106,
+   "first": 1396,
+   "line": "Derap itu menjauh. Kami keluar— semua selamat.",
+   "note": "they come out: ants emerge from the hole one by one into bright light, the narrator first, standing at the rim — the opening composition without the threat"
+  },
+  {
+   "id": "S15",
+   "size": "readout",
+   "key": 40,
+   "len": 81,
+   "first": 1502,
+   "line": "Wahai para semut, masuklah ke dalam sarangmu.",
+   "note": "the hero line over the bright nest scene: MASUKLAH KE DALAM SARANGMU, with the source pill QS AN-NAML · 18"
+  },
+  {
+   "id": "S16",
+   "size": "schematic",
+   "key": 78,
+   "len": 157,
+   "first": 1583,
+   "line": "Fakta terpisah dari kisahku: semut pengangkut daun membawa beban sembilan kali berat badannya.",
+   "note": "coda, separate from the story: deep teal schematic — the ant carrying a big leaf, the readout ±9× BERAT BADAN, chip SEGre & Taylor · 2019, a small leaf-cutter trail below"
+  },
+  {
+   "id": "S17",
+   "size": "wide",
+   "key": 30,
+   "len": 60,
+   "first": 1740,
+   "line": "Kisah apa lagi yang mau kamu dengar?",
+   "note": "closing wide: the valley in fresh morning light, the nest safe, a few ants out on the ground, no shadow, no legs — calm"
+  }
+ ],
+ "fx": [
+  {
+   "amp": 7,
+   "kind": "shake",
+   "len": 48,
+   "f": 742
+  },
+  {
+   "color": "#FFE9BB",
+   "kind": "flash",
+   "o": 0.22,
+   "f": 1396
+  }
+ ],
+ "audio": {
+  "voice": "kisah-semut/voice.wav",
+  "sfx": "kisah-semut/sfx.wav",
+  "voiceVol": 0.8,
+  "sfxVol": 0.5999,
+  "music": "kisah-semut/music.wav",
+  "musicVol": 0
+ }
+}
